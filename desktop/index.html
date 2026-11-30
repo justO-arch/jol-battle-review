@@ -6758,6 +6758,9 @@ function parsePlayerRow(row) {
   keys.forEach((key, idx) => {
     if (idx < 2) {
       player[key] = String(row[idx] || '').trim();
+    } else if (key === 'kill') {
+      // 2026-11-28 起遊戲把「擊敗」欄改成「擊敗/清泉」，值寫成「 20/3」；擊敗取斜線前的數字，斜線後的意思未確認，不存
+      player[key] = Number(String(row[idx] || 0).split('/')[0]);
     } else {
       player[key] = Number(row[idx] || 0);
     }
