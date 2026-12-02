@@ -28,8 +28,8 @@
   - 由主倉執行 `node tools/publish_pages_desktop.js` 產生：`battle_review.html` 去掉私有的「數據估算」
   - 作為桌機版入口
 - `calculator/index.html`
-  - 由 `calculator.html` 複製而來
-  - 傷害計算器
+  - 由 `calculator_20261128.html` 複製而來，公開網址為 https://justo-arch.github.io/jol-battle-review/calculator/
+  - 收益頁的 Excel 下載沿用計算機內的相對路徑，發布時一併複製
 - `desktop/public-data/latest.json`
   - 公開唯讀模式的資料來源
   - 直接沿用 `battle_review_export_*.json` 格式
@@ -57,7 +57,7 @@
 
 - `/home/shen/JusticeOL/battle_review_mobile.html`
 - `/home/shen/JusticeOL/battle_review.html`
-- `/home/shen/JusticeOL/calculator.html`
+- `/home/shen/JusticeOL/calculator_20261128.html`
 - `/home/shen/JusticeOL/幫戰/battle_review_export_*.json`
 - `/home/shen/JusticeOL/幫戰覆盤新頁規格.md`
 - `/home/shen/JusticeOL/版本內容.md`
@@ -90,6 +90,7 @@
    - `git add index.html`
    - `git add desktop/index.html`
    - `git add calculator/index.html`
+   - `git add "calculator/掃描/20261128_2249/3.1賽季初_破防21500收益比較.xlsx"`
    - `git add desktop/public-data/latest.json`
    - `git add docs/*.md`
    - `git commit -m "update mobile page"`
