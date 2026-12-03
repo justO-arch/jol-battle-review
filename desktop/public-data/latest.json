@@ -1,7 +1,7 @@
 {
   "app": "battle_review",
   "version": 1,
-  "exported_at": "2026-12-02T15:56:57.505Z",
+  "exported_at": "2026-12-03T00:43:00.529Z",
   "state": {
     "battles": [
       {
@@ -1230,9 +1230,10 @@
             "death": 4,
             "saveCount": 12,
             "burnCount": 0,
-            "groupType": "unknown",
-            "subgroup": "",
-            "specialRoles": []
+            "groupType": "attack",
+            "subgroup": "進攻一-2隊",
+            "specialRoles": [],
+            "assignmentConfidence": "medium"
           },
           {
             "name": "欸追",
@@ -2135,6 +2136,7 @@
           "瑾宸",
           "淘氣鬼丶",
           "冖灬冖",
+          "圆谎",
           "天才少女笑笑",
           "紫電比卡丘",
           "美味清泉",
@@ -4257,9 +4259,10 @@
             "death": 8,
             "saveCount": 13,
             "burnCount": 0,
-            "groupType": "unknown",
-            "subgroup": "",
-            "specialRoles": []
+            "groupType": "attack",
+            "subgroup": "進攻一-2隊",
+            "specialRoles": [],
+            "assignmentConfidence": "medium"
           },
           {
             "name": "沐離",
@@ -4300,6 +4303,7 @@
           "瑾宸",
           "淘氣鬼丶",
           "冖灬冖",
+          "圆谎",
           "天才少女笑笑",
           "紫電比卡丘",
           "美味清泉",
