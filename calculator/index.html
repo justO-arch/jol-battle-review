@@ -5983,7 +5983,7 @@ function renderSeasonPanelSummary(current, alternate) {
   const cls = tpl.cls.map(k => TEMPLATE_CLS_LABELS[k]).join('、') || '無';
   const zhou = getNgZhoutianBonusParts(getNgZhoutianBonus(current.counts), 'pvp').join('、');
   document.getElementById('ng-season-settings').textContent =
-    `我方職業標籤：${cls}。用藥：${tpl.buffs.buff ? '開' : '關'}；同心一力：${tpl.buffs.tongxin ? '開' : '關'}。我方周天：${zhou || '無'}。`;
+    `我方職業標籤：${cls}。用藥：${tpl.buffs.buff ? '開' : '關'}；同心一力：${tpl.buffs.tongxin ? '開' : '關'}。我方周天：${zhou || '無'}；對手周天：${getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').join('、') || '無'}。`;
   const output = ctx => {
     const params = templatePvpParams(ctx.tpl, ctx.panel, getNgZhoutianBonus(ctx.counts));
     return calcPVPSideExpected(params.myAtk, params.oppDef);
@@ -10885,7 +10885,8 @@ function describeOptimizeBase(mode, source) {
   const buffs = [source.tpl.buffs.buff && '藥', source.tpl.buffs.tongxin && '同心一力'].filter(Boolean);
   const what = OPTIMIZE_SECTION_BASE_TEXT[source.section] || OPTIMIZE_SECTION_BASE_TEXT.final;
   const zhoutian = getNgZhoutianBonusParts(source.zhoutian, mode);
-  return `${TEMPLATE_MODE_LABELS[mode]} 模板${what}${buffs.map(name => `＋${name}`).join('')}（${numbers}${zhoutian.length ? `，含保留內功的周天：${zhoutian.join('、')}` : ''}）`;
+  const enemyZhoutian = mode === 'pvp' ? getNgZhoutianBonusParts(templateEnemyZhoutianBonus(source.tpl), 'pvp') : [];
+  return `${TEMPLATE_MODE_LABELS[mode]} 模板${what}${buffs.map(name => `＋${name}`).join('')}（${numbers}${zhoutian.length ? `，含保留內功的周天：${zhoutian.join('、')}` : ''}${enemyZhoutian.length ? `，對手周天：${enemyZhoutian.join('、')}` : ''}）`;
 }
 
 // 每區結果上方記下執行時的基底，存進快照；之後改了模板，看得出結果是用哪個基底算的
@@ -13831,7 +13832,12 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   const zero = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
   if (mode === 'pvp') {
     write(DB_SET_FULL_ID_MAPS.ng_my, panel, true);
-    write(DB_SET_FULL_ID_MAPS.ng_opp, tpl.enemy, true);
+    const ez = templateEnemyZhoutianBonus(tpl);
+    write(DB_SET_FULL_ID_MAPS.ng_opp, {
+      ...tpl.enemy, critRatePct: tpl.enemy.critRatePct + ez.critRateAdd * 100, critDmg: tpl.enemy.critDmg + ez.critDmg,
+      traitAtkPct: tpl.enemy.traitAtkPct + ez.traitAtk * 100, stylePct: tpl.enemy.stylePct + ez.stylePct,
+      traitDefPct: tpl.enemy.traitDefPct + ez.traitDef * 100, styleResPct: tpl.enemy.styleResPct + ez.styleResPct,
+    }, true);
     zero(['ng_bossover', 'ng_ebossover', 'ng_mybossres', 'ng_bbossres']);
   } else {
     // PVE 模板的「首領克制」存在套裝的 styleOver（和 PVE 頁載入套裝相同）
@@ -13851,6 +13857,7 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   enforceNgCls();
   calcNeigong();
   const notes = [`已帶入 ${label} 模板的${kind === 'bare' ? '裸面板' : '數值面板'}與${mode === 'pvp' ? '敵方' : '首領'}，職業標籤也改成模板的`];
+  if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制(%)、防禦特性、流派抵禦(%)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
   if (tpl.buffs.buff || tpl.buffs.tongxin) notes.push(`模板勾的藥、同心一力已直接加進數值${mode === 'pve' ? '（只加我方）' : ''}`);
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
   const multipliers = [panel, mode === 'pvp' ? tpl.enemy : null].some(p => p && (p.lei || p.xinsui));
@@ -14369,6 +14376,8 @@ const TEMPLATE_MODES = ['pvp', 'pve'];
 const TEMPLATE_MODE_LABELS = { pvp: 'PVP', pve: 'PVE' };
 const TEMPLATE_CLS_KEYS = ['shenxiang', 'longyin', 'suimeng', 'xuanji', 'jiuling', 'xuehe', 'chaoguang'];
 const TEMPLATE_CLS_LABELS = { shenxiang: '神相', longyin: '龍吟', suimeng: '碎夢', xuanji: '玄機', jiuling: '九靈', xuehe: '血河', chaoguang: '潮光' };
+// 對手周天：對手的內功看不到，由使用者在 PVP 模板直接填各五行的周天級數（水沒有效果不列），單格 0～3、合計最多 7（2026-12-04 使用者決定）
+const TEMPLATE_ENEMY_ZHOUTIAN_KEYS = ['metal', 'wood', 'fire', 'earth'];
 const TEMPLATE_BOSS_KEYS = ['bDef', 'bBlock', 'bCritRes', 'bQiShield', 'bElemRes', 'bBossRes'];
 const TEMPLATE_BOSS_LABELS = { bDef: '防禦力', bBlock: '格檔', bCritRes: '會心抗性', bQiShield: '氣盾', bElemRes: '元素抗性', bBossRes: '首領抵禦' };
 const TEMPLATE_BOSS_BUTTON_ORDER = [5, 0, 4, 1, 2, 3];
@@ -14416,6 +14425,7 @@ function defaultTemplate(mode) {
     gear: [],
     ng: [],
     buffs: { buff: false, tongxin: false },
+    ...(mode === 'pvp' ? { enemyZhoutian: normalizeTemplateEnemyZhoutian(null) } : {}),
     enemy: mode === 'pvp'
       ? templateSetPanel({})
       : {
@@ -14435,12 +14445,34 @@ function normalizeTemplate(mode, data) {
   out.buffs = { buff: !!data.buffs?.buff, tongxin: !!data.buffs?.tongxin };
   if (mode === 'pvp') {
     out.enemy = templateSetPanel(data.enemy);
+    out.enemyZhoutian = normalizeTemplateEnemyZhoutian(data.enemyZhoutian);
   } else if (data.enemy && typeof data.enemy === 'object') {
     TEMPLATE_BOSS_KEYS.forEach(key => {
       if (data.enemy[key] !== undefined) out.enemy[key] = templateNumber(data.enemy[key]);
     });
   }
   return out;
+}
+
+// 依金木火土的順序收：單格 0～3，前面的格子用掉的級數從合計 7 裡扣
+function normalizeTemplateEnemyZhoutian(raw) {
+  const out = {};
+  let total = 0;
+  TEMPLATE_ENEMY_ZHOUTIAN_KEYS.forEach(key => {
+    out[key] = Math.max(0, Math.min(3, Math.floor(templateNumber(raw?.[key])), 7 - total));
+    total += out[key];
+  });
+  return out;
+}
+
+// 效果數值和我方一樣取「周天效果微調」
+function templateEnemyZhoutianBonus(tpl) {
+  const bonus = { ...NG_ZHOUTIAN_NONE };
+  TEMPLATE_ENEMY_ZHOUTIAN_KEYS.forEach(key => {
+    const tier = ngZhoutianEffects[key][(tpl.enemyZhoutian?.[key] || 0) - 1] || {};
+    Object.entries(tier).forEach(([field, value]) => { bonus[field] += value; });
+  });
+  return bonus;
 }
 
 function normalizeTemplateState(data) {
@@ -14676,6 +14708,21 @@ function renderTemplateBossInputs() {
     </div>`;
 }
 
+// 選項只列不會讓合計超過 7 的級數
+function renderTemplateEnemyZhoutian() {
+  const tpl = getTemplateState().pvp;
+  const levels = tpl.enemyZhoutian;
+  const total = TEMPLATE_ENEMY_ZHOUTIAN_KEYS.reduce((sum, key) => sum + levels[key], 0);
+  const selects = TEMPLATE_ENEMY_ZHOUTIAN_KEYS.map(key => {
+    const max = Math.min(3, 7 - total + levels[key]);
+    const options = Array.from({ length: max + 1 }, (_, level) => `<option value="${level}"${level === levels[key] ? ' selected' : ''}>${level}</option>`).join('');
+    return `<label>${NG_ELEMENT_LABELS[key]} <select class="db-sel" id="tpl_pvp_enemy_zhoutian_${key}" onchange="setTemplateEnemyZhoutian('${key}',this.value)">${options}</select></label>`;
+  }).join('');
+  const effects = getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').join('、') || '無';
+  return `<div class="tpl-subtitle" style="margin-top:12px;">對手周天 <span class="tpl-note">各五行 0～3、合計最多 7；面板不含周天，計算時另外加</span></div>
+    <div class="tpl-check-row">${selects}<span class="tpl-note">合計 ${total}；周天效果：${effects}</span></div>`;
+}
+
 function renderTemplateBox(mode) {
   const tpl = getTemplateState()[mode];
   const label = TEMPLATE_MODE_LABELS[mode];
@@ -14690,7 +14737,7 @@ function renderTemplateBox(mode) {
         <button type="button" class="db-btn" onclick="loadTemplatePanelFromDB('pvp','enemy','tpl_pvp_enemy_sel')">← 載入套裝</button>
         <button type="button" class="db-btn" onclick="saveTemplatePanelToDB('pvp','enemy')">存入套裝</button>
         <button type="button" class="db-btn" onclick="loadTemplatePanelFromNeigong('pvp','enemy')">← 從內功/裝備比較的對手帶入</button>
-      </div>${renderTemplatePanelInputs('pvp', 'enemy')}`
+      </div>${renderTemplatePanelInputs('pvp', 'enemy')}${renderTemplateEnemyZhoutian()}`
     : renderTemplateBossInputs();
   return `
   <div class="section" style="margin-bottom:16px;">
@@ -14791,6 +14838,15 @@ function setTemplateCls(mode, key, checked) {
   if (checked) set.add(key);
   else set.delete(key);
   tpl.cls = TEMPLATE_CLS_KEYS.filter(k => set.has(k)).slice(0, 2);
+  saveTemplates();
+  renderTemplatePage();
+}
+
+// 改的那格超過合計 7 時收在剩下的級數，其他格不動
+function setTemplateEnemyZhoutian(key, value) {
+  const tpl = getTemplateState().pvp;
+  const others = TEMPLATE_ENEMY_ZHOUTIAN_KEYS.reduce((sum, k) => sum + (k === key ? 0 : tpl.enemyZhoutian[k]), 0);
+  tpl.enemyZhoutian = normalizeTemplateEnemyZhoutian({ ...tpl.enemyZhoutian, [key]: Math.min(templateNumber(value), 7 - others) });
   saveTemplates();
   renderTemplatePage();
 }
@@ -15058,14 +15114,15 @@ function templatePveParams(tpl, panel, zhoutian = NG_ZHOUTIAN_NONE) {
   };
 }
 
-// 格式和 getOptimizePVPBase 相同；zhoutian 是身上內功的周天效果（面板不含周天）
+// 格式和 getOptimizePVPBase 相同；zhoutian 是身上內功的周天效果，對手的周天照模板填的級數（面板都不含周天）
 function templatePvpParams(tpl, panel, zhoutian = NG_ZHOUTIAN_NONE) {
   const buff = getCombatBuffDeltaForToggles(tpl.buffs);
   const enemy = tpl.enemy;
+  const enemyZhoutian = templateEnemyZhoutianBonus(tpl);
   return {
     myAtk: addNgZhoutianAttack({ ...templateAttackParams(panel, buff), styleOver: panel.styleOver, stylePct: panel.stylePct }, zhoutian),
-    oppDef: templateDefenseParams(enemy, buff),
-    oppAtk: { ...templateAttackParams(enemy, buff), styleOver: enemy.styleOver, stylePct: enemy.stylePct },
+    oppDef: addNgZhoutianDefense(templateDefenseParams(enemy, buff), enemyZhoutian),
+    oppAtk: addNgZhoutianAttack({ ...templateAttackParams(enemy, buff), styleOver: enemy.styleOver, stylePct: enemy.stylePct }, enemyZhoutian),
     myDef: addNgZhoutianDefense(templateDefenseParams(panel, buff), zhoutian),
     myHp: panel.hp + buff.hp,
     enemyHp: enemy.hp + buff.hp,
