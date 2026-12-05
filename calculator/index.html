@@ -2120,6 +2120,8 @@
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:8px;letter-spacing:0.5px;">攻方防禦屬性（供守方反擊計算用）</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="atk_bdef" value="12030" oninput="calcPVP()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="atk_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="atk_bcritres" value="2325" oninput="calcPVP()"></div>
             <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="atk_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="atk_bqishield" value="500" oninput="calcPVP()"></div>
@@ -2128,8 +2130,6 @@
             <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="atk_styleResPct" value="0" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="atk_skillRed" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="atk_hp" value="150000" oninput="calcPVP()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="atk_bdef" value="12030" oninput="calcPVP()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="atk_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="atk_traitDefPct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
         </div>
@@ -2197,6 +2197,8 @@
           </div>
           <div class="divider"></div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="def_bdef" value="12030" oninput="calcPVP()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="def_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="def_bcritres" value="2325" oninput="calcPVP()"></div>
             <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="def_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="def_bqishield" value="500" oninput="calcPVP()"></div>
@@ -2205,8 +2207,6 @@
             <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="def_styleResPct" value="0" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="def_skillRed" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="def_hp" value="150000" oninput="calcPVP()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="def_bdef" value="12030" oninput="calcPVP()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="def_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="def_traitDefPct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
         </div>
@@ -2449,6 +2449,8 @@
       <div class="divider"></div>
       <div class="pvpcmp-subtitle">— 防禦 —</div>
       <div class="form-grid">
+        <div class="field"><label>防禦力</label><input type="number" id="pvpcmp_bdef" value="12030" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>格檔</label><input type="number" id="pvpcmp_bblock" value="2556" oninput="calcPVPCmp()"></div>
         <div class="field"><label>會心抗性</label><input type="number" id="pvpcmp_bcritres" value="2325" oninput="calcPVPCmp()"></div>
         <div class="field"><label>抗會傷（倍率）</label><input type="number" id="pvpcmp_anticrit" value="0.1" step="0.01" oninput="calcPVPCmp()"></div>
         <div class="field"><label>氣盾</label><input type="number" id="pvpcmp_bqishield" value="500" oninput="calcPVPCmp()"></div>
@@ -2457,8 +2459,6 @@
         <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="pvpcmp_bstyleresPct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
         <div class="field"><label>技能減免</label><input type="number" id="pvpcmp_bskillred" value="0" oninput="calcPVPCmp()"></div>
         <div class="field"><label>氣血上限</label><input type="number" id="pvpcmp_ohp" value="150000" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>防禦力</label><input type="number" id="pvpcmp_bdef" value="12030" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>格檔</label><input type="number" id="pvpcmp_bblock" value="2556" oninput="calcPVPCmp()"></div>
         <div class="field"><label>防禦特性 (小數)</label><input type="number" id="pvpcmp_otraitDefPct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
       </div>
     </div>
@@ -2522,6 +2522,8 @@
           <div class="divider"></div>
           <div class="pvpcmp-subtitle">— 防禦 —</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="sw_a_def" value="12030" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="sw_a_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="sw_a_critRes" value="2325" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_a_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="sw_a_qiShield" value="500" oninput="calcSuWenCompare()"></div>
@@ -2530,8 +2532,6 @@
             <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_a_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="sw_a_skillRed" value="0" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="sw_a_hp" value="150000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="sw_a_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_a_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技巧克制</label><input type="number" id="sw_a_techOver" value="0" oninput="calcSuWenCompare()"></div>
           </div>
         </div>
@@ -2563,6 +2563,8 @@
           <div class="divider"></div>
           <div class="pvpcmp-subtitle">— 防禦 —</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="sw_b_def" value="12030" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="sw_b_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="sw_b_critRes" value="2325" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_b_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="sw_b_qiShield" value="500" oninput="calcSuWenCompare()"></div>
@@ -2571,8 +2573,6 @@
             <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_b_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="sw_b_skillRed" value="0" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="sw_b_hp" value="150000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="sw_b_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_b_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技巧克制</label><input type="number" id="sw_b_techOver" value="0" oninput="calcSuWenCompare()"></div>
           </div>
         </div>
@@ -2712,6 +2712,8 @@
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="mgn_mydef" value="17182" oninput="calcMarginal()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="mgn_myblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="mgn_mycritres" value="3280" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_myanticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="mgn_myqishield" value="0" oninput="calcMarginal()"></div>
@@ -2720,8 +2722,6 @@
             <div class="field"><label>首領抵禦</label><input type="number" id="mgn_mybossres" value="14040" oninput="calcMarginal()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="mgn_myskillred" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="mgn_myhp" value="150000" oninput="calcMarginal()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="mgn_mydef" value="17182" oninput="calcMarginal()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="mgn_myblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="mgn_myTraitDefPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
         </div>
@@ -2756,6 +2756,8 @@
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（作為我方攻擊目標）—</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="mgn_bdef" value="17182" oninput="calcMarginal()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="mgn_bblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="mgn_bcritres" value="3280" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_banticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="mgn_bqishield" value="0" oninput="calcMarginal()"></div>
@@ -2764,8 +2766,6 @@
             <div class="field"><label>首領抵禦</label><input type="number" id="mgn_bbossres" value="14040" oninput="calcMarginal()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="mgn_bskillred" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="mgn_bhp" value="150000" oninput="calcMarginal()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="mgn_bdef" value="17182" oninput="calcMarginal()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="mgn_bblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="mgn_bTraitDefPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
         </div>
@@ -2973,6 +2973,8 @@
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="ng_mydef" value="17182" oninput="calcNeigong()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="ng_myblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="ng_mycritres" value="3280" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_myanticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="ng_myqishield" value="0" oninput="calcNeigong()"></div>
@@ -2982,8 +2984,6 @@
             <div class="field"><label>首領抵禦</label><input type="number" id="ng_mybossres" value="14040" oninput="calcNeigong()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="ng_myskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_myhp" value="150000" oninput="calcNeigong()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="ng_mydef" value="17182" oninput="calcNeigong()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="ng_myblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_myTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
         </div>
@@ -3020,6 +3020,8 @@
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（作為我方攻擊目標）—</div>
           <div class="form-grid">
+            <div class="field"><label>防禦力</label><input type="number" id="ng_bdef" value="17182" oninput="calcNeigong()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="ng_bblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="ng_bcritres" value="3280" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_banticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="ng_bqishield" value="0" oninput="calcNeigong()"></div>
@@ -3029,8 +3031,6 @@
             <div class="field"><label>首領抵禦</label><input type="number" id="ng_bbossres" value="14040" oninput="calcNeigong()"></div>
             <div class="field"><label>技能減免</label><input type="number" id="ng_bskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_bhp" value="150000" oninput="calcNeigong()"></div>
-            <div class="field"><label>防禦力</label><input type="number" id="ng_bdef" value="17182" oninput="calcNeigong()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="ng_bblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_bTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
         </div>
@@ -6873,11 +6873,11 @@ function renderPVPCmpAttackers() {
         <div class="divider"></div>
         <div class="pvpcmp-subtitle">— 防禦 —</div>
         <div class="form-grid">
+          ${fld('bDef','防禦力',a.bDef)} ${fld('bBlock','格檔',a.bBlock)}
           ${fld('bCritRes','會心抗性',a.bCritRes)} ${fld('antiCrit','抗會傷(倍率)',a.antiCrit,'0.01')}
           ${fld('bQiShield','氣盾',a.bQiShield)} ${fld('bElemRes','元素抗性',a.bElemRes)}
           ${fld('bStyleRes','流派抵禦',a.bStyleRes)} ${fld('styleResPct','流派抵禦(小數)',a.styleResPct??0,'0.001')}
           ${fld('skillRed','技能減免',a.skillRed||0)} ${fld('hp','氣血上限',a.hp)}
-          ${fld('bDef','防禦力',a.bDef)} ${fld('bBlock','格檔',a.bBlock)}
           ${fld('traitDefPct','防禦特性(小數)',a.traitDefPct||0,'0.001')}
         </div>
       </div>
@@ -7404,6 +7404,8 @@ function calcMarginal() {
     atkRow('首領克制',  'bossover',   {bossOver:  MGN_DELTAS.bossover}),
     atkRow('忽視元素抗','ignoreelem', {ignoreElem:MGN_DELTAS.ignoreelem}),
     atkRow('破防',      'breakdef',   {breakDef:  MGN_DELTAS.breakdef}),
+    defRow('防禦力',    'def',        {bDef:      MGN_DELTAS.def}),
+    defRow('格擋',      'block',      {bBlock:    MGN_DELTAS.block}),
     defRow('抗會心',    'critres',    {bCritRes:  MGN_DELTAS.critres}),
     defRow('抗會心傷害','anticrit',   {antiCrit:  MGN_DELTAS.anticrit}),
     defRow('氣盾',      'qishield',   {bQiShield: MGN_DELTAS.qishield}),
@@ -7411,8 +7413,6 @@ function calcMarginal() {
     defRow('流派抵禦',  'styleres',   {bStyleRes: MGN_DELTAS.styleres}),
     defRow('首領抵禦',  'bossres',    {bBossRes:  MGN_DELTAS.bossres}),
     hpRow ('氣血',      'hp',         MGN_DELTAS.hp),
-    defRow('防禦力',    'def',        {bDef:      MGN_DELTAS.def}),
-    defRow('格擋',      'block',      {bBlock:    MGN_DELTAS.block}),
   ];
 
   // Base stat rows from class tags
@@ -12382,7 +12382,7 @@ function carryOptimizeResultToPveCompare(section, result, rank) {
       atk: panel.atk + buff.atk, skillEnh: panel.skillEnh, traitAtkPct: panel.traitAtkPct, critRatePct: panel.critRatePct || 0, hit: panel.hit + buff.hit,
       crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan), critdmg: panel.critDmg, breakshield: panel.breakShield, elemAtk: panel.elemAtk + buff.elemAtk,
       elemBonus: panel.elemBonus, breachBonus: panel.breachBonus || 0, bossOver: panel.styleOver, ignoreElem: panel.ignoreElem, breakDef: panel.breakDef + buff.breakDef,
-      techOver: panel.techOver, lei: panel.lei, xinsui: panel.xinsui, bossOverPct: 0,
+      techOver: panel.techOver, lei: panel.lei, xinsui: panel.xinsui, bossOverPct: panel.stylePct || 0,
     };
     Object.entries(values).forEach(([key, value]) => {
       const el = document.getElementById(`${prefix}_${key}`);
@@ -12980,6 +12980,8 @@ const NG_ATTR_ROWS = [
   { key: 'breakdef',    label: '破防',          type: 'atk', amod: k => ({breakDef: k}),                  step: '1' },
   { key: 'skillenh',   label: '全技能增強',    type: 'atk', amod: k => ({atk: k}),                       step: '1' },
   { key: 'critrate',   label: '會心率 (小數)', type: 'atk', amod: k => ({critRateAdd: k / 100}), pct: true, step: '0.001' },
+  { key: 'def',         label: '防禦力',        type: 'def', dmod: k => ({bDef: k}),                      step: '1' },
+  { key: 'block',       label: '格擋',          type: 'def', dmod: k => ({bBlock: k}),                    step: '1' },
   { key: 'critres',     label: '抗會心',        type: 'def', dmod: k => ({bCritRes: k}),                  step: '1' },
   { key: 'anticrit',   label: '抗會心傷害',    type: 'def', dmod: k => ({antiCrit: k}),                  step: '0.01' },
   { key: 'qishield',    label: '氣盾',          type: 'def', dmod: k => ({bQiShield: k}),                 step: '1' },
@@ -12987,8 +12989,6 @@ const NG_ATTR_ROWS = [
   { key: 'styleres',   label: '流派抵禦',      type: 'def', dmod: k => ({bStyleRes: k}),                 step: '1' },
   { key: 'bossres',    label: '首領抵禦',      type: 'def', dmod: k => ({bBossRes: k}),                  step: '1' },
   { key: 'hp',         label: '氣血',          type: 'hp',                                                step: '1' },
-  { key: 'def',         label: '防禦力',        type: 'def', dmod: k => ({bDef: k}),                      step: '1' },
-  { key: 'block',       label: '格擋',          type: 'def', dmod: k => ({bBlock: k}),                    step: '1' },
   { key: 'base_qihai',  label: '氣海/力量',     type: 'base',      baseKey: 'qihai',  display: 'atk', step: '1' },
   { key: 'base_shenfa', label: '身法',          type: 'base',      baseKey: 'shenfa', display: 'atk', step: '1' },
   { key: 'base_naili',  label: '耐力',          type: 'base',      baseKey: 'naili',  display: 'def', step: '1' },
@@ -14454,8 +14454,8 @@ const TEMPLATE_PANEL_FIELDS = [
   ['styleOver', '流派克制'], ['stylePct', '流派克制(小數)', '0.001'], ['techOver', '技巧克制'], ['ignoreElem', '忽視元素抗性'], ['breakDef', '破防'], ['skillEnh', '全技能增強'],
   ['breachBonus', '內功傷害加成(小數)', '0.001'], ['elemBonus', '元素傷害加成(小數)', '0.001'], ['critRatePct', '會心率(小數)', '0.001'],
   ['traitAtkPct', '攻擊特性(小數)', '0.001'], ['lei', '乘區1(小數)', '0.001'], ['xinsui', '乘區2(小數)', '0.001'],
-  ['bCritRes', '會心抗性'], ['antiCrit', '抗會傷(倍率)', '0.01'], ['bQiShield', '氣盾'], ['bElemRes', '元素抗性'], ['bStyleRes', '流派抵禦'], ['styleResPct', '流派抵禦(小數)', '0.001'],
-  ['skillRed', '技能減免'], ['hp', '氣血上限'], ['bDef', '防禦力'], ['bBlock', '格檔'], ['traitDefPct', '防禦特性(小數)', '0.001'],
+  ['bDef', '防禦力'], ['bBlock', '格檔'], ['bCritRes', '會心抗性'], ['antiCrit', '抗會傷(倍率)', '0.01'], ['bQiShield', '氣盾'], ['bElemRes', '元素抗性'], ['bStyleRes', '流派抵禦'], ['styleResPct', '流派抵禦(小數)', '0.001'],
+  ['skillRed', '技能減免'], ['hp', '氣血上限'], ['traitDefPct', '防禦特性(小數)', '0.001'],
 ];
 
 let templateState = null;
@@ -14463,8 +14463,10 @@ let templateSaveFailed = false;
 let templatePicker = null;
 
 function templateFieldLabel(mode, key, label) {
-  // 套裝的 styleOver 在 PVE 頁對應首領克制
-  return mode === 'pve' && key === 'styleOver' ? '首領克制' : label;
+  // PVE 套裝把首領克制、首領克制% 存在 styleOver、stylePct，PVE 模板照同樣對應
+  if (mode === 'pve' && key === 'styleOver') return '首領克制';
+  if (mode === 'pve' && key === 'stylePct') return '首領克制(小數)';
+  return label;
 }
 
 function templateNumber(value) {
@@ -15181,7 +15183,7 @@ function templateDefenseParams(p, delta) {
 function templatePveParams(tpl, panel, zhoutian = NG_ZHOUTIAN_NONE) {
   const boss = tpl.enemy;
   return {
-    ...addNgZhoutianAttack(templateAttackParams(panel, getCombatBuffDeltaForToggles(tpl.buffs)), zhoutian), bossOver: panel.styleOver, bossOverPct: 0,
+    ...addNgZhoutianAttack(templateAttackParams(panel, getCombatBuffDeltaForToggles(tpl.buffs)), zhoutian), bossOver: panel.styleOver, bossOverPct: panel.stylePct || 0,
     bDef: boss.bDef, bBlock: boss.bBlock, bCritRes: boss.bCritRes, bQiShield: boss.bQiShield, bElemRes: boss.bElemRes, bBossRes: boss.bBossRes,
   };
 }
