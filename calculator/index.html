@@ -12377,10 +12377,15 @@ function carryOptimizeResultToPveCompare(section, result, rank) {
   after.traitAtkPct = (after.traitAtkPct || 0) + adjust.traitAtk * 100;
   const before = templateBeforeCoreEffects(tpl);
   const buff = getCombatBuffDeltaForToggles(tpl.buffs);
-  const write = (prefix, panel) => {
+  // 裝備比較頁沒有周天欄：周天的會心率、會心傷害、攻擊特性併進這三格（PVE 不吃流派克制、流派抵禦）。更換後的周天照最佳化：
+  // 內功、最終用推薦組合的五行，下半、上半、聯合用模板身上保留的內功（使用者 12/6 要求帶過去）
+  const beforeZhoutian = computeTemplateStatus('pve', tpl).zhoutianBonus;
+  const afterZhoutian = section === 'ng' || section === 'final' ? getNgZhoutianBonus(result.elementCounts) : source.zhoutian;
+  const write = (prefix, panel, zhoutian) => {
     const values = {
-      atk: panel.atk + buff.atk, skillEnh: panel.skillEnh, traitAtkPct: panel.traitAtkPct, critRatePct: panel.critRatePct || 0, hit: panel.hit + buff.hit,
-      crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan), critdmg: panel.critDmg, breakshield: panel.breakShield, elemAtk: panel.elemAtk + buff.elemAtk,
+      atk: panel.atk + buff.atk, skillEnh: panel.skillEnh, traitAtkPct: panel.traitAtkPct + zhoutian.traitAtk * 100,
+      critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100, hit: panel.hit + buff.hit,
+      crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan), critdmg: panel.critDmg + zhoutian.critDmg, breakshield: panel.breakShield, elemAtk: panel.elemAtk + buff.elemAtk,
       elemBonus: panel.elemBonus, breachBonus: panel.breachBonus || 0, bossOver: panel.styleOver, ignoreElem: panel.ignoreElem, breakDef: panel.breakDef + buff.breakDef,
       techOver: panel.techOver, lei: panel.lei, xinsui: panel.xinsui, bossOverPct: panel.stylePct || 0,
     };
@@ -12389,8 +12394,8 @@ function carryOptimizeResultToPveCompare(section, result, rank) {
       setInputValue(el, Number((Number(value) || 0).toFixed(6)));
     });
   };
-  write('cmp_a', before);
-  write('cmp_b', after);
+  write('cmp_a', before, beforeZhoutian);
+  write('cmp_b', after, afterZhoutian);
   const boss = tpl.enemy;
   [['cmp_bdef', boss.bDef], ['cmp_bblock', boss.bBlock], ['cmp_bcritres', boss.bCritRes], ['cmp_bqishield', boss.bQiShield], ['cmp_belemres', boss.bElemRes], ['cmp_bbossdef', boss.bBossRes]]
     .forEach(([id, value]) => { const el = document.getElementById(id); if (el) el.value = Number(value) || 0; });
@@ -12401,7 +12406,7 @@ function carryOptimizeResultToPveCompare(section, result, rank) {
   const note = document.getElementById('cmp_carry_note');
   if (note) {
     note.hidden = false;
-    note.textContent = `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：更換前是 PVE 模板身上那套（數值面板），更換後是裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${adjust.traitAtk ? '＋核心微調' : ''}；兩邊都加了模板勾的增益，首領用模板的。更換後的輸出期望就是最佳化的數字，差異是和目前身上那套比。`;
+    note.textContent = `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：更換前是 PVE 模板身上那套（數值面板），更換後是裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${adjust.traitAtk ? '＋核心微調' : ''}；兩邊都加了模板勾的增益與各自的周天（併進會心率、會心傷害、攻擊特性），首領用模板的。更換後的輸出期望就是最佳化的數字，差異是和目前身上那套比。`;
   }
   switchTab('compare');
   return true;
