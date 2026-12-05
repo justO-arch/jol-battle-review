@@ -1962,19 +1962,20 @@
         <div class="section-body">
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="pve_atk" value="10293" oninput="calcPVE()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="pve_skillEnh" value="0" oninput="calcPVE()"></div>
             <div class="field"><label>命中</label><input type="number" id="pve_hit" value="3567" oninput="calcPVE()"></div>
             <div class="field"><label>會心</label><input type="number" id="pve_crit" value="5577" oninput="calcPVE()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="pve_critRatePct" value="0" step="0.1" oninput="calcPVE()"></div>
             <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="pve_critdmg" value="1.803" step="0.001" oninput="calcPVE()"></div>
             <div class="field"><label>破盾</label><input type="number" id="pve_breakshield" value="0" oninput="calcPVE()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="pve_elemAtk" value="5729" oninput="calcPVE()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="pve_elemBonus" value="0" step="0.001" oninput="calcPVE()"></div>
             <div class="field"><label>首領克制</label><input type="number" id="pve_bossOver" value="15935" oninput="calcPVE()"></div>
+            <div class="field"><label>首領克制 (小數)</label><input type="number" id="pve_bossOverPct" value="0.612" step="0.001" oninput="calcPVE()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="pve_techOver" value="0" oninput="calcPVE()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="pve_ignoreElem" value="3081" oninput="calcPVE()"></div>
             <div class="field"><label>破防</label><input type="number" id="pve_breakDef" value="5765" oninput="calcPVE()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="pve_techOver" value="0" oninput="calcPVE()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="pve_traitAtkPct" value="0" step="0.1" oninput="calcPVE()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="pve_skillEnh" value="0" oninput="calcPVE()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="pve_breachBonus" value="0" step="0.001" oninput="calcPVE()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="pve_elemBonus" value="0" step="0.001" oninput="calcPVE()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="pve_critRatePct" value="0" step="0.001" oninput="calcPVE()"></div>
           </div>
         </div>
       </div>
@@ -1983,9 +1984,9 @@
         <div class="section-title">獨立乘區</div>
         <div class="section-body">
           <div class="form-grid-3">
-            <div class="field"><label>乘區1 (%)</label><input type="number" id="pve_lei" value="0" step="0.1" oninput="calcPVE()"></div>
-            <div class="field"><label>乘區2 (%)</label><input type="number" id="pve_xinsui" value="0" step="0.1" oninput="calcPVE()"></div>
-            <div class="field"><label>首領克制 (%)</label><input type="number" id="pve_bossOverPct" value="61.2" step="0.1" oninput="calcPVE()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="pve_traitAtkPct" value="0" step="0.001" oninput="calcPVE()"></div>
+            <div class="field"><label>乘區1 (小數)</label><input type="number" id="pve_lei" value="0" step="0.001" oninput="calcPVE()"></div>
+            <div class="field"><label>乘區2 (小數)</label><input type="number" id="pve_xinsui" value="0" step="0.001" oninput="calcPVE()"></div>
           </div>
         </div>
       </div>
@@ -2095,39 +2096,41 @@
         <div class="section-body">
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="atk_atk" value="10697" oninput="calcPVP()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="atk_skillEnh" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>命中</label><input type="number" id="atk_hit" value="2911" oninput="calcPVP()"></div>
             <div class="field"><label>會心</label><input type="number" id="atk_crit" value="4361" oninput="calcPVP()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="atk_critRatePct" value="0" step="0.1" oninput="calcPVP()"></div>
             <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="atk_critdmg" value="1.693" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>破盾</label><input type="number" id="atk_breakshield" value="389" oninput="calcPVP()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="atk_elemAtk" value="6187" oninput="calcPVP()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="atk_elemBonus" value="0" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="atk_styleOver" value="6610" oninput="calcPVP()"></div>
+            <div class="field"><label>流派克制 (小數)</label><input type="number" id="atk_stylePct" value="-0.082" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="atk_techOver" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="atk_ignoreElem" value="2922" oninput="calcPVP()"></div>
             <div class="field"><label>破防</label><input type="number" id="atk_breakDef" value="5540" oninput="calcPVP()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="atk_techOver" value="0" oninput="calcPVP()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="atk_traitAtkPct" value="0" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="atk_skillEnh" value="0" oninput="calcPVP()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="atk_breachBonus" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="atk_elemBonus" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="atk_critRatePct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
           <div class="divider"></div>
           <div class="form-grid-3">
-            <div class="field"><label>乘區1 (%)</label><input type="number" id="atk_lei" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>乘區2 (%)</label><input type="number" id="atk_xinsui" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>流派克制 (%)</label><input type="number" id="atk_stylePct" value="-8.2" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="atk_traitAtkPct" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>乘區1 (小數)</label><input type="number" id="atk_lei" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>乘區2 (小數)</label><input type="number" id="atk_xinsui" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:8px;letter-spacing:0.5px;">攻方防禦屬性（供守方反擊計算用）</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="atk_bdef" value="12030" oninput="calcPVP()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="atk_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="atk_bcritres" value="2325" oninput="calcPVP()"></div>
+            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="atk_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="atk_bqishield" value="500" oninput="calcPVP()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="atk_belemres" value="2500" oninput="calcPVP()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="atk_styleRes" value="7406" oninput="calcPVP()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="atk_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="atk_traitDefPct" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="atk_styleResPct" value="0" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="atk_styleResPct" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="atk_skillRed" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="atk_hp" value="150000" oninput="calcPVP()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="atk_bdef" value="12030" oninput="calcPVP()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="atk_bblock" value="2556" oninput="calcPVP()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="atk_traitDefPct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
         </div>
       </div>
@@ -2171,38 +2174,40 @@
         <div class="section-body">
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="def_atk" value="10697" oninput="calcPVP()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="def_skillEnh" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>命中</label><input type="number" id="def_hit" value="2911" oninput="calcPVP()"></div>
             <div class="field"><label>會心</label><input type="number" id="def_crit" value="4361" oninput="calcPVP()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="def_critRatePct" value="0" step="0.1" oninput="calcPVP()"></div>
             <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="def_critdmg" value="1.693" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>破盾</label><input type="number" id="def_breakshield" value="389" oninput="calcPVP()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="def_elemAtk" value="6187" oninput="calcPVP()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="def_elemBonus" value="0" step="0.001" oninput="calcPVP()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="def_styleOver" value="6610" oninput="calcPVP()"></div>
+            <div class="field"><label>流派克制 (小數)</label><input type="number" id="def_stylePct" value="-0.082" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="def_techOver" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="def_ignoreElem" value="2922" oninput="calcPVP()"></div>
             <div class="field"><label>破防</label><input type="number" id="def_breakDef" value="5540" oninput="calcPVP()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="def_techOver" value="0" oninput="calcPVP()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="def_traitAtkPct" value="0" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="def_skillEnh" value="0" oninput="calcPVP()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="def_breachBonus" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="def_elemBonus" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="def_critRatePct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
           <div class="divider"></div>
           <div class="form-grid-3">
-            <div class="field"><label>乘區1 (%)</label><input type="number" id="def_lei" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>乘區2 (%)</label><input type="number" id="def_xinsui" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>流派克制 (%)</label><input type="number" id="def_stylePct" value="-8.2" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="def_traitAtkPct" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>乘區1 (小數)</label><input type="number" id="def_lei" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>乘區2 (小數)</label><input type="number" id="def_xinsui" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
           <div class="divider"></div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="def_bdef" value="12030" oninput="calcPVP()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="def_bblock" value="2556" oninput="calcPVP()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="def_bcritres" value="2325" oninput="calcPVP()"></div>
+            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="def_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="def_bqishield" value="500" oninput="calcPVP()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="def_belemres" value="2500" oninput="calcPVP()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="def_styleRes" value="7406" oninput="calcPVP()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="def_antiCrit" value="0.1" step="0.01" oninput="calcPVP()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="def_traitDefPct" value="0" step="0.1" oninput="calcPVP()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="def_styleResPct" value="0" step="0.1" oninput="calcPVP()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="def_styleResPct" value="0" step="0.001" oninput="calcPVP()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="def_skillRed" value="0" oninput="calcPVP()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="def_hp" value="150000" oninput="calcPVP()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="def_bdef" value="12030" oninput="calcPVP()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="def_bblock" value="2556" oninput="calcPVP()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="def_traitDefPct" value="0" step="0.001" oninput="calcPVP()"></div>
           </div>
         </div>
       </div>
@@ -2269,25 +2274,26 @@
         <div class="section-body">
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="cmp_a_atk" value="10293" oninput="calcCompare()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="cmp_a_skillEnh" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>命中</label><input type="number" id="cmp_a_hit" value="3567" oninput="calcCompare()"></div>
             <div class="field"><label>會心</label><input type="number" id="cmp_a_crit" value="5577" oninput="calcCompare()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="cmp_a_critRatePct" value="0" step="0.1" oninput="calcCompare()"></div>
             <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="cmp_a_critdmg" value="1.803" step="0.001" oninput="calcCompare()"></div>
             <div class="field"><label>破盾</label><input type="number" id="cmp_a_breakshield" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="cmp_a_elemAtk" value="5729" oninput="calcCompare()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="cmp_a_elemBonus" value="0" step="0.001" oninput="calcCompare()"></div>
             <div class="field"><label>首領克制</label><input type="number" id="cmp_a_bossOver" value="15935" oninput="calcCompare()"></div>
+            <div class="field"><label>首領克制 (小數)</label><input type="number" id="cmp_a_bossOverPct" value="0.612" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="cmp_a_techOver" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="cmp_a_ignoreElem" value="3081" oninput="calcCompare()"></div>
             <div class="field"><label>破防</label><input type="number" id="cmp_a_breakDef" value="5765" oninput="calcCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="cmp_a_techOver" value="0" oninput="calcCompare()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="cmp_a_traitAtkPct" value="0" step="0.1" oninput="calcCompare()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="cmp_a_skillEnh" value="0" oninput="calcCompare()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="cmp_a_breachBonus" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="cmp_a_elemBonus" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="cmp_a_critRatePct" value="0" step="0.001" oninput="calcCompare()"></div>
           </div>
           <div class="divider"></div>
           <div class="form-grid-3">
-            <div class="field"><label>乘區1 (%)</label><input type="number" id="cmp_a_lei" value="0" step="0.1" oninput="calcCompare()"></div>
-            <div class="field"><label>乘區2 (%)</label><input type="number" id="cmp_a_xinsui" value="0" step="0.1" oninput="calcCompare()"></div>
-            <div class="field"><label>首領克制 (%)</label><input type="number" id="cmp_a_bossOverPct" value="61.2" step="0.1" oninput="calcCompare()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="cmp_a_traitAtkPct" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>乘區1 (小數)</label><input type="number" id="cmp_a_lei" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>乘區2 (小數)</label><input type="number" id="cmp_a_xinsui" value="0" step="0.001" oninput="calcCompare()"></div>
           </div>
         </div>
       </div>
@@ -2309,25 +2315,26 @@
         <div class="section-body">
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="cmp_b_atk" value="10473" oninput="calcCompare()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="cmp_b_skillEnh" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>命中</label><input type="number" id="cmp_b_hit" value="3567" oninput="calcCompare()"></div>
             <div class="field"><label>會心</label><input type="number" id="cmp_b_crit" value="5577" oninput="calcCompare()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="cmp_b_critRatePct" value="0" step="0.1" oninput="calcCompare()"></div>
             <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="cmp_b_critdmg" value="1.803" step="0.001" oninput="calcCompare()"></div>
             <div class="field"><label>破盾</label><input type="number" id="cmp_b_breakshield" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="cmp_b_elemAtk" value="5729" oninput="calcCompare()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="cmp_b_elemBonus" value="0" step="0.001" oninput="calcCompare()"></div>
             <div class="field"><label>首領克制</label><input type="number" id="cmp_b_bossOver" value="15935" oninput="calcCompare()"></div>
+            <div class="field"><label>首領克制 (小數)</label><input type="number" id="cmp_b_bossOverPct" value="0.612" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="cmp_b_techOver" value="0" oninput="calcCompare()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="cmp_b_ignoreElem" value="3081" oninput="calcCompare()"></div>
             <div class="field"><label>破防</label><input type="number" id="cmp_b_breakDef" value="5765" oninput="calcCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="cmp_b_techOver" value="0" oninput="calcCompare()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="cmp_b_traitAtkPct" value="0" step="0.1" oninput="calcCompare()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="cmp_b_skillEnh" value="0" oninput="calcCompare()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="cmp_b_breachBonus" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="cmp_b_elemBonus" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="cmp_b_critRatePct" value="0" step="0.001" oninput="calcCompare()"></div>
           </div>
           <div class="divider"></div>
           <div class="form-grid-3">
-            <div class="field"><label>乘區1 (%)</label><input type="number" id="cmp_b_lei" value="0" step="0.1" oninput="calcCompare()"></div>
-            <div class="field"><label>乘區2 (%)</label><input type="number" id="cmp_b_xinsui" value="0" step="0.1" oninput="calcCompare()"></div>
-            <div class="field"><label>首領克制 (%)</label><input type="number" id="cmp_b_bossOverPct" value="61.2" step="0.1" oninput="calcCompare()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="cmp_b_traitAtkPct" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>乘區1 (小數)</label><input type="number" id="cmp_b_lei" value="0" step="0.001" oninput="calcCompare()"></div>
+            <div class="field"><label>乘區2 (小數)</label><input type="number" id="cmp_b_xinsui" value="0" step="0.001" oninput="calcCompare()"></div>
           </div>
         </div>
       </div>
@@ -2418,39 +2425,41 @@
       <div class="pvpcmp-subtitle">— 進攻 —</div>
       <div class="form-grid">
         <div class="field"><label>攻擊</label><input type="number" id="pvpcmp_oatk" value="10697" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>全技能增強</label><input type="number" id="pvpcmp_oskillEnh" value="0" oninput="calcPVPCmp()"></div>
         <div class="field"><label>命中</label><input type="number" id="pvpcmp_ohit" value="2911" oninput="calcPVPCmp()"></div>
         <div class="field"><label>會心</label><input type="number" id="pvpcmp_ocrit" value="4361" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>會心率 (%)</label><input type="number" id="pvpcmp_ocritRatePct" value="0" step="0.1" oninput="calcPVPCmp()"></div>
         <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="pvpcmp_ocritdmg" value="1.693" step="0.001" oninput="calcPVPCmp()"></div>
         <div class="field"><label>破盾</label><input type="number" id="pvpcmp_obreakshield" value="389" oninput="calcPVPCmp()"></div>
         <div class="field"><label>元素攻擊</label><input type="number" id="pvpcmp_oelemAtk" value="6187" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="pvpcmp_oelemBonus" value="0" step="0.001" oninput="calcPVPCmp()"></div>
         <div class="field"><label>流派克制</label><input type="number" id="pvpcmp_ostyleOver" value="6610" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>流派克制 (小數)</label><input type="number" id="pvpcmp_ostylePct" value="-0.082" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>技巧克制</label><input type="number" id="pvpcmp_otechOver" value="0" oninput="calcPVPCmp()"></div>
         <div class="field"><label>忽視元素抗性</label><input type="number" id="pvpcmp_oignoreElem" value="2922" oninput="calcPVPCmp()"></div>
         <div class="field"><label>破防</label><input type="number" id="pvpcmp_obreakDef" value="5540" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>技巧克制</label><input type="number" id="pvpcmp_otechOver" value="0" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>攻擊特性 (%)</label><input type="number" id="pvpcmp_otraitAtkPct" value="0" step="0.1" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>全技能增強</label><input type="number" id="pvpcmp_oskillEnh" value="0" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="pvpcmp_obreachBonus" value="0" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="pvpcmp_oelemBonus" value="0" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>會心率 (小數)</label><input type="number" id="pvpcmp_ocritRatePct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
       </div>
       <div class="divider"></div>
       <div class="form-grid-3">
-        <div class="field"><label>乘區1 (%)</label><input type="number" id="pvpcmp_olei" value="0" step="0.1" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>乘區2 (%)</label><input type="number" id="pvpcmp_oxinsui" value="0" step="0.1" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>流派克制 (%)</label><input type="number" id="pvpcmp_ostylePct" value="-8.2" step="0.1" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="pvpcmp_otraitAtkPct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>乘區1 (小數)</label><input type="number" id="pvpcmp_olei" value="0" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>乘區2 (小數)</label><input type="number" id="pvpcmp_oxinsui" value="0" step="0.001" oninput="calcPVPCmp()"></div>
       </div>
       <div class="divider"></div>
       <div class="pvpcmp-subtitle">— 防禦 —</div>
       <div class="form-grid">
-        <div class="field"><label>防禦力</label><input type="number" id="pvpcmp_bdef" value="12030" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>格檔</label><input type="number" id="pvpcmp_bblock" value="2556" oninput="calcPVPCmp()"></div>
         <div class="field"><label>會心抗性</label><input type="number" id="pvpcmp_bcritres" value="2325" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>抗會傷（倍率）</label><input type="number" id="pvpcmp_anticrit" value="0.1" step="0.01" oninput="calcPVPCmp()"></div>
         <div class="field"><label>氣盾</label><input type="number" id="pvpcmp_bqishield" value="500" oninput="calcPVPCmp()"></div>
         <div class="field"><label>元素抗性</label><input type="number" id="pvpcmp_belemres" value="2500" oninput="calcPVPCmp()"></div>
         <div class="field"><label>流派抵禦</label><input type="number" id="pvpcmp_bstyleres" value="9000" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>抗會傷（倍率）</label><input type="number" id="pvpcmp_anticrit" value="0.1" step="0.01" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>防禦特性 (%)</label><input type="number" id="pvpcmp_otraitDefPct" value="0" step="0.1" oninput="calcPVPCmp()"></div>
-        <div class="field"><label>流派抵禦 (%)</label><input type="number" id="pvpcmp_bstyleresPct" value="0" step="0.1" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="pvpcmp_bstyleresPct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>技能減免</label><input type="number" id="pvpcmp_bskillred" value="0" oninput="calcPVPCmp()"></div>
         <div class="field"><label>氣血上限</label><input type="number" id="pvpcmp_ohp" value="150000" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>防禦力</label><input type="number" id="pvpcmp_bdef" value="12030" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>格檔</label><input type="number" id="pvpcmp_bblock" value="2556" oninput="calcPVPCmp()"></div>
+        <div class="field"><label>防禦特性 (小數)</label><input type="number" id="pvpcmp_otraitDefPct" value="0" step="0.001" oninput="calcPVPCmp()"></div>
       </div>
     </div>
   </div>
@@ -2503,26 +2512,27 @@
           <div class="pvpcmp-subtitle">— 治療 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="sw_a_atk" value="12000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>療強</label><input type="number" id="sw_a_healPower" value="1500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心</label><input type="number" id="sw_a_crit" value="3000" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會傷 (倍率)</label><input type="number" id="sw_a_critDmg" value="1.8" step="0.001" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技能增強數值</label><input type="number" id="sw_a_skillFlat" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強百分比</label><input type="number" id="sw_a_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>額外會心率</label><input type="number" id="sw_a_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技能增強百分比 (小數)</label><input type="number" id="sw_a_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>療強</label><input type="number" id="sw_a_healPower" value="1500" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>額外會心率 (小數)</label><input type="number" id="sw_a_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
           </div>
           <div class="divider"></div>
           <div class="pvpcmp-subtitle">— 防禦 —</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="sw_a_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_a_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="sw_a_critRes" value="2325" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_a_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="sw_a_qiShield" value="500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="sw_a_elemRes" value="2500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="sw_a_styleRes" value="7406" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_a_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="sw_a_techOver" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="sw_a_styleResPct" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_a_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="sw_a_skillRed" value="0" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="sw_a_hp" value="150000" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="sw_a_def" value="12030" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="sw_a_block" value="2556" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="sw_a_techOver" value="0" oninput="calcSuWenCompare()"></div>
           </div>
         </div>
       </div>
@@ -2543,26 +2553,27 @@
           <div class="pvpcmp-subtitle">— 治療 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="sw_b_atk" value="12000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>療強</label><input type="number" id="sw_b_healPower" value="1500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心</label><input type="number" id="sw_b_crit" value="3000" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會傷 (倍率)</label><input type="number" id="sw_b_critDmg" value="1.8" step="0.001" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>技能增強數值</label><input type="number" id="sw_b_skillFlat" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強百分比</label><input type="number" id="sw_b_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>額外會心率</label><input type="number" id="sw_b_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技能增強百分比 (小數)</label><input type="number" id="sw_b_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>療強</label><input type="number" id="sw_b_healPower" value="1500" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>額外會心率 (小數)</label><input type="number" id="sw_b_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
           </div>
           <div class="divider"></div>
           <div class="pvpcmp-subtitle">— 防禦 —</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="sw_b_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_b_block" value="2556" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>會心抗性</label><input type="number" id="sw_b_critRes" value="2325" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_b_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="sw_b_qiShield" value="500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="sw_b_elemRes" value="2500" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="sw_b_styleRes" value="7406" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_b_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="sw_b_techOver" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="sw_b_styleResPct" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_b_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="sw_b_skillRed" value="0" oninput="calcSuWenCompare()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="sw_b_hp" value="150000" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="sw_b_def" value="12030" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>格檔</label><input type="number" id="sw_b_block" value="2556" oninput="calcSuWenCompare()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="sw_b_techOver" value="0" oninput="calcSuWenCompare()"></div>
           </div>
         </div>
       </div>
@@ -2582,22 +2593,23 @@
     <div class="section-body">
       <div class="form-grid">
         <div class="field"><label>攻擊</label><input type="number" id="sw_opp_atk" value="10697" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>全技能增強</label><input type="number" id="sw_opp_skillEnh" value="0" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>命中</label><input type="number" id="sw_opp_hit" value="2911" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>會心</label><input type="number" id="sw_opp_crit" value="4361" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>會心率 (%)</label><input type="number" id="sw_opp_critRatePct" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="sw_opp_critdmg" value="1.693" step="0.001" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>破盾</label><input type="number" id="sw_opp_breakshield" value="389" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>元素攻擊</label><input type="number" id="sw_opp_elemAtk" value="6187" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="sw_opp_elemBonus" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>流派克制</label><input type="number" id="sw_opp_styleOver" value="6610" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>流派克制 (小數)</label><input type="number" id="sw_opp_stylePct" value="-0.082" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>技巧克制</label><input type="number" id="sw_opp_techOver" value="0" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>忽視元素抗性</label><input type="number" id="sw_opp_ignoreElem" value="2922" oninput="calcSuWenCompare()"></div>
         <div class="field"><label>破防</label><input type="number" id="sw_opp_breakDef" value="5540" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>技巧克制</label><input type="number" id="sw_opp_techOver" value="0" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>攻擊特性 (%)</label><input type="number" id="sw_opp_traitAtkPct" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>乘區1 (%)</label><input type="number" id="sw_opp_lei" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>乘區2 (%)</label><input type="number" id="sw_opp_xinsui" value="0" step="0.1" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>流派克制 (%)</label><input type="number" id="sw_opp_stylePct" value="-8.2" step="0.1" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>全技能增強</label><input type="number" id="sw_opp_skillEnh" value="0" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="sw_opp_breachBonus" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="sw_opp_elemBonus" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>會心率 (小數)</label><input type="number" id="sw_opp_critRatePct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="sw_opp_traitAtkPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>乘區1 (小數)</label><input type="number" id="sw_opp_lei" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
+        <div class="field"><label>乘區2 (小數)</label><input type="number" id="sw_opp_xinsui" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
       </div>
     </div>
   </div>
@@ -2682,33 +2694,35 @@
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="mgn_atk" value="10293" oninput="calcMarginal()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="mgn_skillenh" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>命中</label><input type="number" id="mgn_hit" value="3567" oninput="calcMarginal()"></div>
             <div class="field"><label>會心</label><input type="number" id="mgn_crit" value="5577" oninput="calcMarginal()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="mgn_critRatePct" value="0" step="0.1" oninput="calcMarginal()"></div>
             <div class="field"><label>會心傷害（倍率）</label><input type="number" id="mgn_critdmg" value="1.803" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>破盾</label><input type="number" id="mgn_breakshield" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="mgn_elementatk" value="5729" oninput="calcMarginal()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="mgn_elemBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
-            <div class="field"><label>首領克制</label><input type="number" id="mgn_bossover" value="15935" oninput="calcMarginal()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="mgn_styleover" value="0" oninput="calcMarginal()"></div>
+            <div class="field"><label>首領克制</label><input type="number" id="mgn_bossover" value="15935" oninput="calcMarginal()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="mgn_ignoreelem" value="3081" oninput="calcMarginal()"></div>
             <div class="field"><label>破防</label><input type="number" id="mgn_breakdef" value="5765" oninput="calcMarginal()"></div>
-            <div class="field"><label>破盾</label><input type="number" id="mgn_breakshield" value="0" oninput="calcMarginal()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="mgn_traitAtkPct" value="0" step="0.1" oninput="calcMarginal()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="mgn_skillenh" value="0" oninput="calcMarginal()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="mgn_breachBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="mgn_elemBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="mgn_critRatePct" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="mgn_traitAtkPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="mgn_mydef" value="17182" oninput="calcMarginal()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="mgn_myblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="mgn_mycritres" value="3280" oninput="calcMarginal()"></div>
+            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_myanticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="mgn_myqishield" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="mgn_myelemres" value="3310" oninput="calcMarginal()"></div>
-            <div class="field"><label>首領抵禦</label><input type="number" id="mgn_mybossres" value="14040" oninput="calcMarginal()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="mgn_mystyleres" value="0" oninput="calcMarginal()"></div>
-            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_myanticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="mgn_myTraitDefPct" value="0" step="0.1" oninput="calcMarginal()"></div>
+            <div class="field"><label>首領抵禦</label><input type="number" id="mgn_mybossres" value="14040" oninput="calcMarginal()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="mgn_myskillred" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="mgn_myhp" value="150000" oninput="calcMarginal()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="mgn_mydef" value="17182" oninput="calcMarginal()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="mgn_myblock" value="3568" oninput="calcMarginal()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="mgn_myTraitDefPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
         </div>
         <!-- 對手 -->
@@ -2724,33 +2738,35 @@
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="mgn_eatk" value="10293" oninput="calcMarginal()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="mgn_eskillenh" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>命中</label><input type="number" id="mgn_ehit" value="3567" oninput="calcMarginal()"></div>
             <div class="field"><label>會心</label><input type="number" id="mgn_ecrit" value="5577" oninput="calcMarginal()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="mgn_ecritRatePct" value="0" step="0.1" oninput="calcMarginal()"></div>
             <div class="field"><label>會心傷害（倍率）</label><input type="number" id="mgn_ecritdmg" value="1.803" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>破盾</label><input type="number" id="mgn_ebreakshield" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="mgn_eelemAtk" value="5729" oninput="calcMarginal()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="mgn_eelemBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
-            <div class="field"><label>首領克制</label><input type="number" id="mgn_ebossover" value="15935" oninput="calcMarginal()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="mgn_estyleover" value="0" oninput="calcMarginal()"></div>
+            <div class="field"><label>首領克制</label><input type="number" id="mgn_ebossover" value="15935" oninput="calcMarginal()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="mgn_eignoreelem" value="3081" oninput="calcMarginal()"></div>
             <div class="field"><label>破防</label><input type="number" id="mgn_ebreakdef" value="5765" oninput="calcMarginal()"></div>
-            <div class="field"><label>破盾</label><input type="number" id="mgn_ebreakshield" value="0" oninput="calcMarginal()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="mgn_eTraitAtkPct" value="0" step="0.1" oninput="calcMarginal()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="mgn_eskillenh" value="0" oninput="calcMarginal()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="mgn_ebreachBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="mgn_eelemBonus" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="mgn_ecritRatePct" value="0" step="0.001" oninput="calcMarginal()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="mgn_eTraitAtkPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（作為我方攻擊目標）—</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="mgn_bdef" value="17182" oninput="calcMarginal()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="mgn_bblock" value="3568" oninput="calcMarginal()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="mgn_bcritres" value="3280" oninput="calcMarginal()"></div>
+            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_banticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="mgn_bqishield" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="mgn_belemres" value="3310" oninput="calcMarginal()"></div>
-            <div class="field"><label>首領抵禦</label><input type="number" id="mgn_bbossres" value="14040" oninput="calcMarginal()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="mgn_bstyleres" value="0" oninput="calcMarginal()"></div>
-            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="mgn_banticrit" value="0.1" step="0.01" oninput="calcMarginal()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="mgn_bTraitDefPct" value="0" step="0.1" oninput="calcMarginal()"></div>
+            <div class="field"><label>首領抵禦</label><input type="number" id="mgn_bbossres" value="14040" oninput="calcMarginal()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="mgn_bskillred" value="0" oninput="calcMarginal()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="mgn_bhp" value="150000" oninput="calcMarginal()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="mgn_bdef" value="17182" oninput="calcMarginal()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="mgn_bblock" value="3568" oninput="calcMarginal()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="mgn_bTraitDefPct" value="0" step="0.001" oninput="calcMarginal()"></div>
           </div>
         </div>
       </div>
@@ -2937,39 +2953,38 @@
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="ng_atk" value="10293" oninput="calcNeigong()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="ng_skillenh" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>命中</label><input type="number" id="ng_hit" value="3567" oninput="calcNeigong()"></div>
             <div class="field"><label>會心</label><input type="number" id="ng_crit" value="5577" oninput="calcNeigong()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="ng_critRatePct" value="0" step="0.1" oninput="calcNeigong()"></div>
             <div class="field"><label>會心傷害（倍率）</label><input type="number" id="ng_critdmg" value="1.803" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>破盾</label><input type="number" id="ng_breakshield" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="ng_elementatk" value="5729" oninput="calcNeigong()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_elemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
-            <div class="field"><label>首領克制</label><input type="number" id="ng_bossover" value="15935" oninput="calcNeigong()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="ng_styleover" value="0" oninput="calcNeigong()"></div>
+            <div class="field"><label>流派克制 (小數)</label><input type="number" id="ng_stylePct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>首領克制</label><input type="number" id="ng_bossover" value="15935" oninput="calcNeigong()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="ng_techover" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="ng_ignoreelem" value="3081" oninput="calcNeigong()"></div>
             <div class="field"><label>破防</label><input type="number" id="ng_breakdef" value="5765" oninput="calcNeigong()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="ng_techover" value="0" oninput="calcNeigong()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="ng_traitAtkPct" value="0" step="0.1" oninput="calcNeigong()"></div>
-            <div class="field"><label>破盾</label><input type="number" id="ng_breakshield" value="0" oninput="calcNeigong()"></div>
-          </div>
-          <div class="divider"></div>
-          <div class="form-grid-2">
-            <div class="field"><label>流派克制 (%)</label><input type="number" id="ng_stylePct" value="0" step="0.1" oninput="calcNeigong()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="ng_myStyleResPct" value="0" step="0.1" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="ng_skillenh" value="0" oninput="calcNeigong()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="ng_breachBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_elemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_critRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_traitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="ng_mydef" value="17182" oninput="calcNeigong()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="ng_myblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="ng_mycritres" value="3280" oninput="calcNeigong()"></div>
+            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_myanticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="ng_myqishield" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="ng_myelemres" value="3310" oninput="calcNeigong()"></div>
-            <div class="field"><label>首領抵禦</label><input type="number" id="ng_mybossres" value="14040" oninput="calcNeigong()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="ng_mystyleres" value="0" oninput="calcNeigong()"></div>
-            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_myanticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="ng_myTraitDefPct" value="0" step="0.1" oninput="calcNeigong()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="ng_myStyleResPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>首領抵禦</label><input type="number" id="ng_mybossres" value="14040" oninput="calcNeigong()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="ng_myskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_myhp" value="150000" oninput="calcNeigong()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="ng_mydef" value="17182" oninput="calcNeigong()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="ng_myblock" value="3568" oninput="calcNeigong()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_myTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
         </div>
         <!-- 對手 -->
@@ -2985,39 +3000,38 @@
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
             <div class="field"><label>攻擊</label><input type="number" id="ng_eatk" value="10293" oninput="calcNeigong()"></div>
-            <div class="field"><label>全技能增強</label><input type="number" id="ng_eskillenh" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>命中</label><input type="number" id="ng_ehit" value="3567" oninput="calcNeigong()"></div>
             <div class="field"><label>會心</label><input type="number" id="ng_ecrit" value="5577" oninput="calcNeigong()"></div>
-            <div class="field"><label>會心率 (%)</label><input type="number" id="ng_ecritRatePct" value="0" step="0.1" oninput="calcNeigong()"></div>
             <div class="field"><label>會心傷害（倍率）</label><input type="number" id="ng_ecritdmg" value="1.803" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>破盾</label><input type="number" id="ng_ebreakshield" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>元素攻擊</label><input type="number" id="ng_eelemAtk" value="5729" oninput="calcNeigong()"></div>
-            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_eelemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
-            <div class="field"><label>首領克制</label><input type="number" id="ng_ebossover" value="15935" oninput="calcNeigong()"></div>
             <div class="field"><label>流派克制</label><input type="number" id="ng_estyleover" value="0" oninput="calcNeigong()"></div>
+            <div class="field"><label>流派克制 (小數)</label><input type="number" id="ng_eStylePct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>首領克制</label><input type="number" id="ng_ebossover" value="15935" oninput="calcNeigong()"></div>
+            <div class="field"><label>技巧克制</label><input type="number" id="ng_etechover" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>忽視元素抗性</label><input type="number" id="ng_eignoreelem" value="3081" oninput="calcNeigong()"></div>
             <div class="field"><label>破防</label><input type="number" id="ng_ebreakdef" value="5765" oninput="calcNeigong()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="ng_etechover" value="0" oninput="calcNeigong()"></div>
-            <div class="field"><label>攻擊特性 (%)</label><input type="number" id="ng_eTraitAtkPct" value="0" step="0.1" oninput="calcNeigong()"></div>
-            <div class="field"><label>破盾</label><input type="number" id="ng_ebreakshield" value="0" oninput="calcNeigong()"></div>
-          </div>
-          <div class="divider"></div>
-          <div class="form-grid-2">
-            <div class="field"><label>流派克制 (%)</label><input type="number" id="ng_eStylePct" value="0" step="0.1" oninput="calcNeigong()"></div>
-            <div class="field"><label>流派抵禦 (%)</label><input type="number" id="ng_bStyleResPct" value="0" step="0.1" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能增強</label><input type="number" id="ng_eskillenh" value="0" oninput="calcNeigong()"></div>
+            <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="ng_ebreachBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_eelemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_ecritRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_eTraitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（作為我方攻擊目標）—</div>
           <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="ng_bdef" value="17182" oninput="calcNeigong()"></div>
-            <div class="field"><label>格擋</label><input type="number" id="ng_bblock" value="3568" oninput="calcNeigong()"></div>
             <div class="field"><label>抗會心</label><input type="number" id="ng_bcritres" value="3280" oninput="calcNeigong()"></div>
+            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_banticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
             <div class="field"><label>氣盾</label><input type="number" id="ng_bqishield" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>元素抗性</label><input type="number" id="ng_belemres" value="3310" oninput="calcNeigong()"></div>
-            <div class="field"><label>首領抵禦</label><input type="number" id="ng_bbossres" value="14040" oninput="calcNeigong()"></div>
             <div class="field"><label>流派抵禦</label><input type="number" id="ng_bstyleres" value="0" oninput="calcNeigong()"></div>
-            <div class="field"><label>抗會傷（倍率）</label><input type="number" id="ng_banticrit" value="0.1" step="0.01" oninput="calcNeigong()"></div>
-            <div class="field"><label>防禦特性 (%)</label><input type="number" id="ng_bTraitDefPct" value="0" step="0.1" oninput="calcNeigong()"></div>
+            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="ng_bStyleResPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>首領抵禦</label><input type="number" id="ng_bbossres" value="14040" oninput="calcNeigong()"></div>
+            <div class="field"><label>技能減免</label><input type="number" id="ng_bskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_bhp" value="150000" oninput="calcNeigong()"></div>
+            <div class="field"><label>防禦力</label><input type="number" id="ng_bdef" value="17182" oninput="calcNeigong()"></div>
+            <div class="field"><label>格擋</label><input type="number" id="ng_bblock" value="3568" oninput="calcNeigong()"></div>
+            <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_bTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
         </div>
       </div>
@@ -3445,7 +3459,7 @@
     </div>
     <div class="section-body">
       <p>每次只在我方增加一條詞條。會心傷害與會心率各以增加 1 個百分點、忽視元素抗性以增加 85 點試算，其餘參考值取自內功庫中位數。</p>
-      <p>在「試算增量」輸入想增加的數值，即可查看該列收益。會心傷害與會心率填 1 均代表增加 1 個百分點。</p>
+      <p>在「試算增量」輸入想增加的數值，即可查看該列收益。會心傷害與會心率填小數：0.01 代表增加 1 個百分點。</p>
       <div class="form-grid-2">
         <div class="tplcmp-table-wrap" role="region" tabindex="0" aria-label="攻擊詞條試算">
           <table class="tplcmp-table" data-side="attack">
@@ -3461,10 +3475,10 @@
               <tr><td>身法</td><td>102</td><td>—</td><td><input type="number" name="shenfa" step="any" inputmode="decimal" aria-label="身法增量（點數）" data-stat="base_shenfa" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="身法試算收益">—</output></td></tr>
               <tr><td>大小攻</td><td>659</td><td>—</td><td><input type="number" name="attack_range" step="any" inputmode="decimal" aria-label="大小攻增量（點數）" data-stat="atk" data-factor="0.5" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="大小攻試算收益">—</output></td></tr>
               <tr><td>元素・藥王谷</td><td>260</td><td>—</td><td><input type="number" name="yaowang" step="any" inputmode="decimal" aria-label="元素・藥王谷增量（點數）" data-stat="elemAtk" data-factor="0.75" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="元素・藥王谷試算收益">—</output></td></tr>
-              <tr><td>會心率</td><td>—</td><td>—</td><td><input type="number" name="crit_rate" step="any" inputmode="decimal" aria-label="會心率增量（百分點）" data-stat="critrate" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心率試算收益">—</output></td></tr>
+              <tr><td>會心率</td><td>—</td><td>—</td><td><input type="number" name="crit_rate" step="any" inputmode="decimal" aria-label="會心率增量（小數，0.01 = 1%）" data-stat="critrate" data-factor="100" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心率試算收益">—</output></td></tr>
               <tr><td>內外功克制</td><td>442</td><td>—</td><td><input type="number" name="school_over" step="any" inputmode="decimal" aria-label="內外功克制增量（點數）" data-stat="styleover" data-factor="0.5" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="內外功克制試算收益">—</output></td></tr>
               <tr><td>木攻擊</td><td>260</td><td>—</td><td><input type="number" name="wood_atk" step="any" inputmode="decimal" aria-label="木攻擊增量（點數）" data-stat="elemAtk" data-factor="0.66" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="木攻擊試算收益">—</output></td></tr>
-              <tr><td>會心傷害</td><td>—</td><td>—</td><td><input type="number" name="crit_damage" step="any" inputmode="decimal" aria-label="會心傷害增量（百分點）" data-stat="critdmg" data-factor="0.01" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心傷害試算收益">—</output></td></tr>
+              <tr><td>會心傷害</td><td>—</td><td>—</td><td><input type="number" name="crit_damage" step="any" inputmode="decimal" aria-label="會心傷害增量（小數，0.01 = 1%）" data-stat="critdmg" data-factor="1" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心傷害試算收益">—</output></td></tr>
               <tr><td>職業克制</td><td>386</td><td>—</td><td><input type="number" name="class_over" step="any" inputmode="decimal" aria-label="職業克制增量（點數）" data-stat="styleover" data-factor="0.125" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="職業克制試算收益">—</output></td></tr>
               <tr><td>忽視元素抗性</td><td>85</td><td>—</td><td><input type="number" name="ignore_element" step="any" inputmode="decimal" aria-label="忽視元素抗性增量（點數）" data-stat="ignoreelem" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="忽視元素抗性試算收益">—</output></td></tr>
               <tr><td>命中</td><td>220</td><td>—</td><td><input type="number" name="hit" step="any" inputmode="decimal" aria-label="命中增量（點數）" data-stat="hit" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="命中試算收益">—</output></td></tr>
@@ -4070,7 +4084,7 @@
     </div>
     <div class="section-body">
       <div class="formula-note" style="margin-bottom:10px;">
-        同五行 4／8／12 顆是一、二、三周天，數字是該級的總值（不逐級累加），單位 %。水不計；木、火的攻擊特性相加；火的流派克制只影響 PVP 輸出，土只影響 PVP 承傷。改了立刻存，內功最佳化、最終最佳化、模板、模板比較與內功/裝備比較的 PVP 整套重算都用這組；已經跑出的最佳化結果要重新執行才會更新。
+        同五行 4／8／12 顆是一、二、三周天，數字是該級的總值（不逐級累加），填小數（0.1 = 10%）。水不計；木、火的攻擊特性相加；火的流派克制只影響 PVP 輸出，土只影響 PVP 承傷。改了立刻存，內功最佳化、最終最佳化、模板、模板比較與內功/裝備比較的 PVP 整套重算都用這組；已經跑出的最佳化結果要重新執行才會更新。
       </div>
       <div id="opt_ng_zhoutian_table" style="overflow:auto;"></div>
     </div>
@@ -4609,9 +4623,9 @@
         <span style="color:#666666;">── 傷害 ────────────────────────────────────────</span><br>
         <b style="color:#0066cc;">氣盾衰減</b>　　= 若 氣盾 ≥ 3×破盾：剩 氣盾−2×破盾；否則：剩 0.5×(氣盾−破盾)；下限 0<br>
         <b style="color:#0066cc;">元素傷害</b>　　= k₃ × 元素攻擊 × 元素穿透率 × (1 + 元素傷害加成)<br>
-        <b style="color:#0066cc;">PVE 攻克基底</b>　= max(攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制 − 首領抵禦, (攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制) ÷ 6, 0)<br>
-        <b style="color:#0066cc;">PVE 攻克傷害</b>　= k₁ + k₂ × PVE 攻克基底 × 防禦穿透率<br>
-        <b style="color:#0066cc;">PVP 攻克傷害</b>　= k₁ + k₂ × max(攻擊 − 剩餘氣盾 + 流派克制 − 流派抵禦 + 技巧差, 0) × 防禦穿透率<br>
+        <b style="color:#0066cc;">PVE 攻克基底</b>　= max(4465 + 攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制 − 首領抵禦, (4465 + 攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制) ÷ 6, 0)<br>
+        <b style="color:#0066cc;">PVE 攻克傷害</b>　= (k₁ + k₂ × PVE 攻克基底 × 防禦穿透率) × (1 + 內功傷害加成)<br>
+        <b style="color:#0066cc;">PVP 攻克傷害</b>　= (k₁ + k₂ × max(4465 + 攻擊 − 剩餘氣盾 + 流派克制 − 流派抵禦 − 技能減免 + 技巧差, 0) × 防禦穿透率) × (1 + 內功傷害加成)<br>
         <b style="color:#0066cc;">PVE 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 首領克制%) × (1 + 攻擊特性%)<br>
         <b style="color:#0066cc;">PVP 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 流派克制% − 對方流派抵禦%) × (1 + 攻擊特性% − 對方防禦特性%)<br>
         <b style="color:#0066cc;">PVE 期望</b>　　= (攻克 + 元素) × [ 命中率×(會心率×會心倍率 + (1−會心率)) + 0.5×(1−命中率) ] × PVE 獨立乘區<br>
@@ -5045,13 +5059,62 @@ const PVE_BOSSES = [
 ];
 
 const SUWEN_HEAL_BASE = 2868;
+// 攻克括號內的固定基底：2026-12-05 用兩組 PVP 面板的元素占比反推（第一組要 4467～4601、第二組 4345～4463），取交會的 4465；PVE 依使用者決定用同一個值
+const PVP_BREACH_BASE = 4465;
+const PVE_BREACH_BASE = 4465;
 const PVE_BREACH_FLOOR_RATE = 1 / 6;
 
 
 // ===================== HELPERS =====================
+// 百分比欄位全頁改填小數（2026-12-05 使用者要求，0.1 = 10%）：輸入框顯示小數；公式、存檔、資料庫、模板、備份與掃描匯入仍是百分比數字（10 = 10%）。
+// 數字進出這些輸入框時一律換算；只移動小數點、不經過浮點乘除，存檔來回轉換不會多出 20.299999999999997 這類尾數
+function shiftDecimalString(value, places) {
+  const s = String(value ?? '').trim();
+  const m = s.match(/^([+-]?)(\d*)(?:\.(\d*))?$/);
+  if (!m || m[2] + (m[3] || '') === '') {
+    const num = parseFloat(s);
+    return Number.isFinite(num) ? String(num * Math.pow(10, places)) : s;
+  }
+  let digits = m[2] + (m[3] || '');
+  let point = m[2].length + places;
+  if (point < 0) { digits = '0'.repeat(-point) + digits; point = 0; }
+  if (point > digits.length) digits += '0'.repeat(point - digits.length);
+  const intPart = digits.slice(0, point).replace(/^0+(?=\d)/, '') || '0';
+  const fracPart = digits.slice(point).replace(/0+$/, '');
+  const out = fracPart ? `${intPart}.${fracPart}` : intPart;
+  return m[1] === '-' && /[1-9]/.test(out) ? '-' + out : out;
+}
+function pctToBox(value) { return shiftDecimalString(value, -2); }
+function boxToPct(value) { return shiftDecimalString(value, 2); }
+const PCT_INPUT_IDS = new Set([
+  'pve_critRatePct', 'atk_critRatePct', 'def_critRatePct', 'cmp_a_critRatePct', 'cmp_b_critRatePct', 'pvpcmp_ocritRatePct', 'sw_opp_critRatePct',
+  'mgn_critRatePct', 'mgn_ecritRatePct', 'ng_critRatePct', 'ng_ecritRatePct',
+  'pve_traitAtkPct', 'atk_traitAtkPct', 'def_traitAtkPct', 'cmp_a_traitAtkPct', 'cmp_b_traitAtkPct', 'pvpcmp_otraitAtkPct', 'sw_opp_traitAtkPct',
+  'mgn_traitAtkPct', 'mgn_eTraitAtkPct', 'ng_traitAtkPct', 'ng_eTraitAtkPct',
+  'atk_traitDefPct', 'def_traitDefPct', 'pvpcmp_otraitDefPct', 'mgn_myTraitDefPct', 'mgn_bTraitDefPct', 'ng_myTraitDefPct', 'ng_bTraitDefPct',
+  'pve_lei', 'atk_lei', 'def_lei', 'cmp_a_lei', 'cmp_b_lei', 'pvpcmp_olei', 'sw_opp_lei',
+  'pve_xinsui', 'atk_xinsui', 'def_xinsui', 'cmp_a_xinsui', 'cmp_b_xinsui', 'pvpcmp_oxinsui', 'sw_opp_xinsui',
+  'atk_stylePct', 'def_stylePct', 'pvpcmp_ostylePct', 'sw_opp_stylePct', 'ng_stylePct', 'ng_eStylePct',
+  'pve_bossOverPct', 'cmp_a_bossOverPct', 'cmp_b_bossOverPct',
+  'atk_styleResPct', 'def_styleResPct', 'pvpcmp_bstyleresPct', 'sw_a_styleResPct', 'sw_b_styleResPct', 'ng_myStyleResPct', 'ng_bStyleResPct',
+]);
+// 沒有固定 id 的百分比欄位（模板欄位、PVP 裝備比較各套裝欄位）用欄位鍵判斷；內功屬性列的會心率是 ng_d_<欄>_critrate
+const PCT_FIELD_KEYS = new Set(['critRatePct', 'traitAtkPct', 'traitDefPct', 'lei', 'xinsui', 'stylePct', 'styleResPct', 'bossOverPct']);
+function isPctInputId(id) {
+  if (!id) return false;
+  if (PCT_INPUT_IDS.has(id) || /^ng_d_[a-d]_critrate$/.test(id) || /^opt_gear_value_.+_critrate$/.test(id)) return true;
+  const tpl = String(id).match(/^tpl_(?:pvp|pve)_(?:self|enemy)_(\w+)$/);
+  return !!tpl && PCT_FIELD_KEYS.has(tpl[1]);
+}
+// 把程式裡的數字寫進輸入框；百分比欄位寫成小數
+function setInputValue(el, value) {
+  if (el) el.value = isPctInputId(el.id) ? pctToBox(value) : value;
+}
+
 function n(id) {
   const el = document.getElementById(id);
-  return el ? (parseFloat(el.value) || 0) : 0;
+  if (!el) return 0;
+  return parseFloat(isPctInputId(id) ? boxToPct(el.value) : el.value) || 0;
 }
 function pct(v) { return v.toFixed(2) + '%'; }
 function fmt(v) { return Math.round(v).toLocaleString('zh-TW'); }
@@ -5432,14 +5495,14 @@ function calcElemDmg(elemAtk, bElemRes, ignoreElem, C) {
 
 // PVE 攻克傷害
 function calcBreachDmgPVE(atk, qiShieldRem, bossOver, techOver, bossRes, penetration, C) {
-  const preResist = atk - qiShieldRem + bossOver + techOver;
+  const preResist = PVE_BREACH_BASE + atk - qiShieldRem + bossOver + techOver;
   const totalOver = Math.max(preResist - bossRes, preResist * PVE_BREACH_FLOOR_RATE, 0);
   return C.k1 + C.k2 * totalOver * penetration;
 }
 
 // PVP 攻克傷害 (攻方 vs 守方)
-function calcBreachDmgPVP(atk, qiShieldRem, styleOver, styleRes, techDiff, penetration, C) {
-  const totalOver = Math.max(atk - qiShieldRem + styleOver - styleRes + techDiff, 0);
+function calcBreachDmgPVP(atk, qiShieldRem, styleOver, styleRes, techDiff, penetration, C, skillRed = 0) {
+  const totalOver = Math.max(PVP_BREACH_BASE + atk - qiShieldRem + styleOver - styleRes - skillRed + techDiff, 0);
   return C.k1 + C.k2 * totalOver * penetration;
 }
 
@@ -5463,14 +5526,14 @@ function calcPVEExpected(params) {
   const {atk, hit, crit, critDmg, breakShield, elemAtk, bossOver, ignoreElem, breakDef,
          techOver=0,
          lei, xinsui, bossOverPct, traitAtk=0,
-         bDef, bBlock, bCritRes, bQiShield, bElemRes, bBossRes, antiCrit=0, elemBonus=0} = params;
+         bDef, bBlock, bCritRes, bQiShield, bElemRes, bBossRes, antiCrit=0, elemBonus=0, breachBonus=0} = params;
 
   const qiRem = calcQiShield(bQiShield, breakShield);
   const pen = calcPenetration(bDef, breakDef, C);
   const critRate = calcCritRate(critWithJiChuan(crit, params.jiChuan), bCritRes, C, params.critRateAdd || 0);
   const hitRate = calcHitRate(hit, bBlock, C);
   const elemDmg = calcElemDmg(elemAtk, bElemRes, ignoreElem, C) * (1 + elemBonus);
-  const breachDmg = calcBreachDmgPVE(atk, qiRem, bossOver, techOver, bBossRes, pen, C);
+  const breachDmg = calcBreachDmgPVE(atk, qiRem, bossOver, techOver, bBossRes, pen, C) * (1 + breachBonus);
   const base = breachDmg + elemDmg;
 
   const bonus = (1 + lei/100) * (1 + xinsui/100) * (1 + bossOverPct/100) * (1 + traitAtk);
@@ -5485,8 +5548,8 @@ function calcPVEExpected(params) {
 // PVP expected damage (one side attacking the other)
 function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
   const {atk, hit, crit, critDmg, breakShield, elemAtk, styleOver, ignoreElem, breakDef, techOver,
-         lei, xinsui, stylePct=0, elemBonus=0, traitAtk=0} = attParams;
-  const {bDef, bBlock, bCritRes, bQiShield, bElemRes, bStyleRes, antiCrit=0, oppTechOver=0, bStyleResPct=0, traitDef=0} = defParams;
+         lei, xinsui, stylePct=0, elemBonus=0, breachBonus=0, traitAtk=0} = attParams;
+  const {bDef, bBlock, bCritRes, bQiShield, bElemRes, bStyleRes, antiCrit=0, oppTechOver=0, bStyleResPct=0, traitDef=0, skillRed=0} = defParams;
 
   const qiRem = calcQiShield(bQiShield, breakShield);
   const pen = calcPenetration(bDef, breakDef, C);
@@ -5494,7 +5557,7 @@ function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
   const hitRate = calcHitRate(hit, bBlock, C);
   const elemDmg = calcElemDmg(elemAtk, bElemRes, ignoreElem, C) * (1 + elemBonus);
   const techDiff = Math.max((techOver || 0) - (oppTechOver || 0), 0);
-  const breachDmg = calcBreachDmgPVP(atk, qiRem, styleOver, bStyleRes, techDiff, pen, C);
+  const breachDmg = calcBreachDmgPVP(atk, qiRem, styleOver, bStyleRes, techDiff, pen, C, skillRed) * (1 + breachBonus);
   const base = breachDmg + elemDmg;
 
   const netStylePct = stylePct - bStyleResPct;
@@ -5537,6 +5600,7 @@ function calcSuWenAgainstOpponent(healer, opponent) {
     antiCrit: healer.antiCrit,
     oppTechOver: healer.techOver,
     bStyleResPct: healer.styleResPct,
+    skillRed: healer.skillRed || 0,
   });
   const hitsCanTake = incoming.expected > 0 && healer.hp > 0 ? healer.hp / incoming.expected : Infinity;
   return { heal, incoming, hitsCanTake };
@@ -5555,7 +5619,7 @@ function calcPVE() {
   const params = {
     atk: n('pve_atk') + n('pve_skillEnh'), hit: n('pve_hit'), crit: n('pve_crit'), critRateAdd: n('pve_critRatePct')/100,
     critDmg: n('pve_critdmg'), breakShield: n('pve_breakshield'),
-    elemAtk: n('pve_elemAtk'), elemBonus: n('pve_elemBonus'), bossOver: n('pve_bossOver'),
+    elemAtk: n('pve_elemAtk'), elemBonus: n('pve_elemBonus'), breachBonus: n('pve_breachBonus'), bossOver: n('pve_bossOver'),
     ignoreElem: n('pve_ignoreElem'), breakDef: n('pve_breakDef'), techOver: n('pve_techOver'),
     traitAtk: n('pve_traitAtkPct')/100,
     lei: n('pve_lei'), xinsui: n('pve_xinsui'), bossOverPct: n('pve_bossOverPct'),
@@ -5606,7 +5670,7 @@ function calcPVP() {
   const attParams = {
     atk: n('atk_atk') + n('atk_skillEnh'), hit: n('atk_hit'), crit: n('atk_crit'), critRateAdd: n('atk_critRatePct')/100,
     critDmg: n('atk_critdmg'), breakShield: n('atk_breakshield'),
-    elemAtk: n('atk_elemAtk'), elemBonus: n('atk_elemBonus'), styleOver: n('atk_styleOver'),
+    elemAtk: n('atk_elemAtk'), elemBonus: n('atk_elemBonus'), breachBonus: n('atk_breachBonus'), styleOver: n('atk_styleOver'),
     ignoreElem: n('atk_ignoreElem'), breakDef: n('atk_breakDef'),
     techOver: n('atk_techOver'), traitAtk: n('atk_traitAtkPct')/100,
     lei: n('atk_lei'), xinsui: n('atk_xinsui'), stylePct: n('atk_stylePct')
@@ -5616,13 +5680,13 @@ function calcPVP() {
     bDef: n('def_bdef'), bBlock: n('def_bblock'), bCritRes: n('def_bcritres'),
     bQiShield: n('def_bqishield'), bElemRes: n('def_belemres'),
     bStyleRes: n('def_styleRes'), antiCrit: n('def_antiCrit'),
-    oppTechOver: n('def_techOver'), bStyleResPct: n('def_styleResPct'), traitDef: n('def_traitDefPct')/100
+    oppTechOver: n('def_techOver'), bStyleResPct: n('def_styleResPct'), traitDef: n('def_traitDefPct')/100, skillRed: n('def_skillRed')
   };
   // Defender's own attack stats
   const defAttParams = {
     atk: n('def_atk') + n('def_skillEnh'), hit: n('def_hit'), crit: n('def_crit'), critRateAdd: n('def_critRatePct')/100,
     critDmg: n('def_critdmg'), breakShield: n('def_breakshield'),
-    elemAtk: n('def_elemAtk'), elemBonus: n('def_elemBonus'), styleOver: n('def_styleOver'),
+    elemAtk: n('def_elemAtk'), elemBonus: n('def_elemBonus'), breachBonus: n('def_breachBonus'), styleOver: n('def_styleOver'),
     ignoreElem: n('def_ignoreElem'), breakDef: n('def_breakDef'),
     techOver: n('def_techOver'), traitAtk: n('def_traitAtkPct')/100,
     lei: n('def_lei'), xinsui: n('def_xinsui'), stylePct: n('def_stylePct')
@@ -5655,7 +5719,7 @@ function calcPVP() {
     bDef: n('atk_bdef'), bBlock: n('atk_bblock'), bCritRes: n('atk_bcritres'),
     bQiShield: n('atk_bqishield'), bElemRes: n('atk_belemres'),
     bStyleRes: n('atk_styleRes'), antiCrit: n('atk_antiCrit'),
-    oppTechOver: n('atk_techOver'), bStyleResPct: n('atk_styleResPct'), traitDef: n('atk_traitDefPct')/100
+    oppTechOver: n('atk_techOver'), bStyleResPct: n('atk_styleResPct'), traitDef: n('atk_traitDefPct')/100, skillRed: n('atk_skillRed')
   };
 
   const rAtk = calcPVPSideExpected(attParams, defAsTargetParams);
@@ -5715,7 +5779,7 @@ function calcPVP() {
 function loadPVEtoCmp(side) {
   const map = {
     atk: 'pve_atk', skillEnh: 'pve_skillEnh', traitAtkPct: 'pve_traitAtkPct', hit: 'pve_hit', crit: 'pve_crit', critRatePct: 'pve_critRatePct', critdmg: 'pve_critdmg',
-    breakshield: 'pve_breakshield', elemAtk: 'pve_elemAtk', elemBonus: 'pve_elemBonus', bossOver: 'pve_bossOver',
+    breakshield: 'pve_breakshield', elemAtk: 'pve_elemAtk', elemBonus: 'pve_elemBonus', breachBonus: 'pve_breachBonus', bossOver: 'pve_bossOver',
     ignoreElem: 'pve_ignoreElem', breakDef: 'pve_breakDef', techOver: 'pve_techOver',
     lei: 'pve_lei', xinsui: 'pve_xinsui', bossOverPct: 'pve_bossOverPct'
   };
@@ -5736,7 +5800,7 @@ function calcCompare() {
   const paramsA = {
     atk: n('cmp_a_atk') + n('cmp_a_skillEnh'), hit: n('cmp_a_hit'), crit: n('cmp_a_crit'), critRateAdd: n('cmp_a_critRatePct')/100,
     critDmg: n('cmp_a_critdmg'), breakShield: n('cmp_a_breakshield'),
-    elemAtk: n('cmp_a_elemAtk'), elemBonus: n('cmp_a_elemBonus'), bossOver: n('cmp_a_bossOver'),
+    elemAtk: n('cmp_a_elemAtk'), elemBonus: n('cmp_a_elemBonus'), breachBonus: n('cmp_a_breachBonus'), bossOver: n('cmp_a_bossOver'),
     ignoreElem: n('cmp_a_ignoreElem'), breakDef: n('cmp_a_breakDef'), techOver: n('cmp_a_techOver'), traitAtk: n('cmp_a_traitAtkPct')/100,
     lei: n('cmp_a_lei'), xinsui: n('cmp_a_xinsui'), bossOverPct: n('cmp_a_bossOverPct'),
     ...boss
@@ -5744,7 +5808,7 @@ function calcCompare() {
   const paramsB = {
     atk: n('cmp_b_atk') + n('cmp_b_skillEnh'), hit: n('cmp_b_hit'), crit: n('cmp_b_crit'), critRateAdd: n('cmp_b_critRatePct')/100,
     critDmg: n('cmp_b_critdmg'), breakShield: n('cmp_b_breakshield'),
-    elemAtk: n('cmp_b_elemAtk'), elemBonus: n('cmp_b_elemBonus'), bossOver: n('cmp_b_bossOver'),
+    elemAtk: n('cmp_b_elemAtk'), elemBonus: n('cmp_b_elemBonus'), breachBonus: n('cmp_b_breachBonus'), bossOver: n('cmp_b_bossOver'),
     ignoreElem: n('cmp_b_ignoreElem'), breakDef: n('cmp_b_breakDef'), techOver: n('cmp_b_techOver'), traitAtk: n('cmp_b_traitAtkPct')/100,
     lei: n('cmp_b_lei'), xinsui: n('cmp_b_xinsui'), bossOverPct: n('cmp_b_bossOverPct'),
     ...boss
@@ -5979,7 +6043,7 @@ function renderSeasonPanelSummary(current, alternate) {
   const num = v => v.toLocaleString('zh-TW', { maximumFractionDigits: 3 });
   const tpl = current.tpl;
   document.getElementById('ng-season-panels').innerHTML = TEMPLATE_PANEL_FIELDS.map(([k, label]) =>
-    seasonTableRow([label, num(tpl.self[k]), num(tpl.enemy[k])])).join('');
+    seasonTableRow([label, ...[tpl.self[k], tpl.enemy[k]].map(v => PCT_FIELD_KEYS.has(k) ? fmtTemplatePanelValue(k, v) : num(v))])).join('');
   const cls = tpl.cls.map(k => TEMPLATE_CLS_LABELS[k]).join('、') || '無';
   const zhou = getNgZhoutianBonusParts(getNgZhoutianBonus(current.counts), 'pvp').join('、');
   document.getElementById('ng-season-settings').textContent =
@@ -6017,7 +6081,7 @@ const SEASON_AFFIX_DRAFT_KEY = `${STORAGE_KEY}_season_affix_draft`;
 function saveSeasonAffixDraft() {
   const draft = {};
   for (const input of document.querySelectorAll('#ng-affix-gains input[name]')) {
-    if (Number.isFinite(input.valueAsNumber)) draft[input.name] = input.value;
+    if (Number.isFinite(input.valueAsNumber)) draft[input.name] = input.dataset.pct ? boxToPct(input.value) : input.value;
   }
   if (!trySetItem(SEASON_AFFIX_DRAFT_KEY, JSON.stringify(draft))) {
     alertStorageFull('詞條試算');
@@ -6028,7 +6092,8 @@ function saveSeasonAffixDraft() {
 
 function applySeasonAffixDraft(draft) {
   for (const input of document.querySelectorAll('#ng-affix-gains input[name]')) {
-    input.value = draft?.[input.name] ?? '';
+    const saved = draft?.[input.name] ?? '';
+    input.value = input.dataset.pct && saved !== '' ? pctToBox(saved) : saved;
     input.oninput();
   }
 }
@@ -6758,9 +6823,9 @@ const PVPCMP_LABELS = ['A','B','C','D'];
 function defaultAttacker(id, idx) {
   return { id, name: '套裝' + (PVPCMP_LABELS[idx] || idx+1), note: '',
     atk:10697, skillEnh:0, hit:2911, crit:4361, critRatePct:0, critDmg:1.693, breakShield:389,
-    elemAtk:6187, elemBonus:0, styleOver:6610, ignoreElem:2922, breakDef:5540,
+    elemAtk:6187, elemBonus:0, breachBonus:0, styleOver:6610, ignoreElem:2922, breakDef:5540,
     techOver:0, traitAtkPct:0, lei:0, xinsui:0, stylePct:-8.2,
-    bDef:12030, bBlock:2556, bCritRes:2325, bQiShield:500,
+    bDef:12030, bBlock:2556, bCritRes:2325, bQiShield:500, skillRed:0,
     bElemRes:2500, bStyleRes:7406, antiCrit:0.1, traitDefPct:0, styleResPct:0, hp:150000 };
 }
 
@@ -6780,7 +6845,7 @@ function renderPVPCmpAttackers() {
     const panelClass = panelClasses[idx] || panelClasses[panelClasses.length - 1];
     const canRemove = pvpCmpAttackers.length > 1;
     const fld = (field, label, val, step) =>
-      `<div class="field"><label>${label}</label><input type="number" value="${val}" ${step?`step="${step}"`:''}
+      `<div class="field"><label>${label}</label><input type="number" value="${PCT_FIELD_KEYS.has(field) ? pctToBox(val) : val}" ${step?`step="${step}"`:''}
         style="${pvpCmpInpStyle()}" oninput="pvpCmpUpdate(${a.id},'${field}',this.value)"></div>`;
     return `<div class="section pvpcmp-panel ${panelClass}" style="margin-bottom:12px;">
       <div class="section-title" style="justify-content:space-between;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
@@ -6805,26 +6870,24 @@ function renderPVPCmpAttackers() {
         </div>
         <div class="pvpcmp-subtitle">— 進攻 —</div>
         <div class="form-grid">
-          ${fld('atk','攻擊',a.atk)} ${fld('skillEnh','全技能增強',a.skillEnh||0)} ${fld('hit','命中',a.hit)} ${fld('crit','會心',a.crit)} ${fld('critRatePct','會心率(%)',a.critRatePct||0,'0.1')}
-          ${fld('critDmg','會心傷害(倍率)',a.critDmg,'0.001')} ${fld('breakShield','破盾',a.breakShield)}
-          ${fld('elemAtk','元素攻擊',a.elemAtk)} ${fld('elemBonus','元素傷害加成 (小數)',a.elemBonus||0,'0.001')} ${fld('styleOver','流派克制',a.styleOver)}
-          ${fld('ignoreElem','忽視元素抗性',a.ignoreElem)} ${fld('breakDef','破防',a.breakDef)}
-          ${fld('techOver','技巧克制',a.techOver)} ${fld('traitAtkPct','攻擊特性(%)',a.traitAtkPct||0,'0.1')}
+          ${fld('atk','攻擊',a.atk)} ${fld('hit','命中',a.hit)} ${fld('crit','會心',a.crit)} ${fld('critDmg','會心傷害(倍率)',a.critDmg,'0.001')}
+          ${fld('breakShield','破盾',a.breakShield)} ${fld('elemAtk','元素攻擊',a.elemAtk)} ${fld('styleOver','流派克制',a.styleOver)} ${fld('stylePct','流派克制(小數)',a.stylePct,'0.001')}
+          ${fld('techOver','技巧克制',a.techOver)} ${fld('ignoreElem','忽視元素抗性',a.ignoreElem)} ${fld('breakDef','破防',a.breakDef)} ${fld('skillEnh','全技能增強',a.skillEnh||0)}
+          ${fld('breachBonus','內功傷害加成 (小數)',a.breachBonus||0,'0.001')} ${fld('elemBonus','元素傷害加成 (小數)',a.elemBonus||0,'0.001')} ${fld('critRatePct','會心率(小數)',a.critRatePct||0,'0.001')}
         </div>
         <div class="divider"></div>
         <div class="form-grid-3">
-          ${fld('lei','乘區1(%)',a.lei,'0.1')} ${fld('xinsui','乘區2(%)',a.xinsui,'0.1')}
-          ${fld('stylePct','流派克制(%)',a.stylePct,'0.1')}
+          ${fld('traitAtkPct','攻擊特性(小數)',a.traitAtkPct||0,'0.001')} ${fld('lei','乘區1(小數)',a.lei,'0.001')} ${fld('xinsui','乘區2(小數)',a.xinsui,'0.001')}
         </div>
         <div class="divider"></div>
         <div class="pvpcmp-subtitle">— 防禦 —</div>
         <div class="form-grid">
+          ${fld('bCritRes','會心抗性',a.bCritRes)} ${fld('antiCrit','抗會傷(倍率)',a.antiCrit,'0.01')}
+          ${fld('bQiShield','氣盾',a.bQiShield)} ${fld('bElemRes','元素抗性',a.bElemRes)}
+          ${fld('bStyleRes','流派抵禦',a.bStyleRes)} ${fld('styleResPct','流派抵禦(小數)',a.styleResPct??0,'0.001')}
+          ${fld('skillRed','技能減免',a.skillRed||0)} ${fld('hp','氣血上限',a.hp)}
           ${fld('bDef','防禦力',a.bDef)} ${fld('bBlock','格檔',a.bBlock)}
-          ${fld('bCritRes','會心抗性',a.bCritRes)} ${fld('bQiShield','氣盾',a.bQiShield)}
-          ${fld('bElemRes','元素抗性',a.bElemRes)} ${fld('bStyleRes','流派抵禦',a.bStyleRes)}
-          ${fld('antiCrit','抗會傷(倍率)',a.antiCrit,'0.01')} ${fld('traitDefPct','防禦特性(%)',a.traitDefPct||0,'0.1')}
-          ${fld('styleResPct','流派抵禦(%)',a.styleResPct??0,'0.1')}
-          ${fld('hp','氣血上限',a.hp)}
+          ${fld('traitDefPct','防禦特性(小數)',a.traitDefPct||0,'0.001')}
         </div>
       </div>
     </div>`;
@@ -6854,7 +6917,7 @@ function pvpCmpUpdate(id, field, value) {
   const a = pvpCmpAttackers.find(x => x.id === id);
   if (!a) return;
   if (field === 'name' || field === 'note') { a[field] = value; return; }
-  a[field] = parseFloat(value) || 0;
+  a[field] = parseFloat(PCT_FIELD_KEYS.has(field) ? boxToPct(value) : value) || 0;
   calcPVPCmp();
 }
 
@@ -6888,6 +6951,7 @@ function loadPVPtoAttacker(id, side) {
   a.breakShield= n(p+'_breakshield');
   a.elemAtk    = n(p+'_elemAtk');
   a.elemBonus  = n(p+'_elemBonus');
+  a.breachBonus = n(p+'_breachBonus');
   a.styleOver  = n(p+'_styleOver');
   a.ignoreElem = n(p+'_ignoreElem');
   a.breakDef   = n(p+'_breakDef');
@@ -6900,6 +6964,7 @@ function loadPVPtoAttacker(id, side) {
   a.bBlock    = n(p+'_bblock');
   a.bCritRes  = n(p+'_bcritres');
   a.bQiShield = n(p+'_bqishield');
+  a.skillRed  = n(p+'_skillRed');
   a.bElemRes  = n(p+'_belemres');
   a.bStyleRes = n(p+'_styleRes');
   a.antiCrit    = n(p+'_antiCrit');
@@ -6914,13 +6979,13 @@ function loadPVPtoOpponent(side) {
   const map = {
     pvpcmp_oatk: p+'_atk', pvpcmp_oskillEnh: p+'_skillEnh', pvpcmp_otraitAtkPct: p+'_traitAtkPct', pvpcmp_ohit: p+'_hit', pvpcmp_ocrit: p+'_crit', pvpcmp_ocritRatePct: p+'_critRatePct',
     pvpcmp_ocritdmg: p+'_critdmg', pvpcmp_obreakshield: p+'_breakshield',
-    pvpcmp_oelemAtk: p+'_elemAtk', pvpcmp_oelemBonus: p+'_elemBonus', pvpcmp_ostyleOver: p+'_styleOver',
+    pvpcmp_oelemAtk: p+'_elemAtk', pvpcmp_oelemBonus: p+'_elemBonus', pvpcmp_obreachBonus: p+'_breachBonus', pvpcmp_ostyleOver: p+'_styleOver',
     pvpcmp_oignoreElem: p+'_ignoreElem', pvpcmp_obreakDef: p+'_breakDef',
     pvpcmp_otechOver: p+'_techOver', pvpcmp_olei: p+'_lei',
     pvpcmp_oxinsui: p+'_xinsui', pvpcmp_ostylePct: p+'_stylePct',
     pvpcmp_ohp: p+'_hp',
     pvpcmp_bdef: p+'_bdef', pvpcmp_bblock: p+'_bblock', pvpcmp_bcritres: p+'_bcritres',
-    pvpcmp_bqishield: p+'_bqishield', pvpcmp_belemres: p+'_belemres',
+    pvpcmp_bqishield: p+'_bqishield', pvpcmp_bskillred: p+'_skillRed', pvpcmp_belemres: p+'_belemres',
     pvpcmp_bstyleres: p+'_styleRes', pvpcmp_anticrit: p+'_antiCrit', pvpcmp_otraitDefPct: p+'_traitDefPct',
     pvpcmp_bstyleresPct: p+'_styleResPct'
   };
@@ -6938,17 +7003,17 @@ function loadAttackerToOpponent(id) {
   const map = {
     pvpcmp_oatk: a.atk, pvpcmp_oskillEnh: a.skillEnh || 0, pvpcmp_otraitAtkPct: a.traitAtkPct || 0, pvpcmp_ohit: a.hit, pvpcmp_ocrit: a.crit, pvpcmp_ocritRatePct: a.critRatePct || 0,
     pvpcmp_ocritdmg: a.critDmg, pvpcmp_obreakshield: a.breakShield,
-    pvpcmp_oelemAtk: a.elemAtk, pvpcmp_oelemBonus: a.elemBonus||0, pvpcmp_ostyleOver: a.styleOver,
+    pvpcmp_oelemAtk: a.elemAtk, pvpcmp_oelemBonus: a.elemBonus||0, pvpcmp_obreachBonus: a.breachBonus||0, pvpcmp_ostyleOver: a.styleOver,
     pvpcmp_oignoreElem: a.ignoreElem, pvpcmp_obreakDef: a.breakDef,
     pvpcmp_otechOver: a.techOver, pvpcmp_olei: a.lei,
     pvpcmp_oxinsui: a.xinsui, pvpcmp_ostylePct: a.stylePct,
     pvpcmp_bdef: a.bDef, pvpcmp_bblock: a.bBlock, pvpcmp_bcritres: a.bCritRes,
-    pvpcmp_bqishield: a.bQiShield, pvpcmp_belemres: a.bElemRes,
+    pvpcmp_bqishield: a.bQiShield, pvpcmp_bskillred: a.skillRed||0, pvpcmp_belemres: a.bElemRes,
     pvpcmp_bstyleres: a.bStyleRes, pvpcmp_anticrit: a.antiCrit, pvpcmp_otraitDefPct: a.traitDefPct || 0,
     pvpcmp_bstyleresPct: a.styleResPct||0, pvpcmp_ohp: a.hp
   };
   Object.entries(map).forEach(([dst, val]) => {
-    const el = document.getElementById(dst); if (el) el.value = val;
+    setInputValue(document.getElementById(dst), val);
   });
   calcPVPCmp();
 }
@@ -6958,12 +7023,12 @@ function loadOpponentToAttacker(id) {
   if (!a) return;
   a.atk = n('pvpcmp_oatk'); a.skillEnh = n('pvpcmp_oskillEnh'); a.traitAtkPct = n('pvpcmp_otraitAtkPct'); a.hit = n('pvpcmp_ohit'); a.crit = n('pvpcmp_ocrit'); a.critRatePct = n('pvpcmp_ocritRatePct');
   a.critDmg = n('pvpcmp_ocritdmg'); a.breakShield = n('pvpcmp_obreakshield');
-  a.elemAtk = n('pvpcmp_oelemAtk'); a.elemBonus = n('pvpcmp_oelemBonus'); a.styleOver = n('pvpcmp_ostyleOver');
+  a.elemAtk = n('pvpcmp_oelemAtk'); a.elemBonus = n('pvpcmp_oelemBonus'); a.breachBonus = n('pvpcmp_obreachBonus'); a.styleOver = n('pvpcmp_ostyleOver');
   a.ignoreElem = n('pvpcmp_oignoreElem'); a.breakDef = n('pvpcmp_obreakDef');
   a.techOver = n('pvpcmp_otechOver'); a.lei = n('pvpcmp_olei');
   a.xinsui = n('pvpcmp_oxinsui'); a.stylePct = n('pvpcmp_ostylePct');
   a.bDef = n('pvpcmp_bdef'); a.bBlock = n('pvpcmp_bblock'); a.bCritRes = n('pvpcmp_bcritres');
-  a.bQiShield = n('pvpcmp_bqishield'); a.bElemRes = n('pvpcmp_belemres');
+  a.bQiShield = n('pvpcmp_bqishield'); a.skillRed = n('pvpcmp_bskillred'); a.bElemRes = n('pvpcmp_belemres');
   a.bStyleRes = n('pvpcmp_bstyleres'); a.antiCrit = n('pvpcmp_anticrit'); a.traitDefPct = n('pvpcmp_otraitDefPct');
   a.styleResPct = n('pvpcmp_bstyleresPct'); a.hp = n('pvpcmp_ohp');
   renderPVPCmpAttackers();
@@ -6976,12 +7041,12 @@ function calcPVPCmp() {
     bDef: n('pvpcmp_bdef'), bBlock: n('pvpcmp_bblock'), bCritRes: n('pvpcmp_bcritres'),
     bQiShield: n('pvpcmp_bqishield'), bElemRes: n('pvpcmp_belemres'),
     bStyleRes: n('pvpcmp_bstyleres'), antiCrit: n('pvpcmp_anticrit'),
-    oppTechOver: n('pvpcmp_otechOver'), bStyleResPct: n('pvpcmp_bstyleresPct'), traitDef: n('pvpcmp_otraitDefPct')/100
+    oppTechOver: n('pvpcmp_otechOver'), bStyleResPct: n('pvpcmp_bstyleresPct'), traitDef: n('pvpcmp_otraitDefPct')/100, skillRed: n('pvpcmp_bskillred')
   };
   const oppAtkParams = {
     atk: n('pvpcmp_oatk') + n('pvpcmp_oskillEnh'), hit: n('pvpcmp_ohit'), crit: n('pvpcmp_ocrit'), critRateAdd: n('pvpcmp_ocritRatePct')/100,
     critDmg: n('pvpcmp_ocritdmg'), breakShield: n('pvpcmp_obreakshield'),
-    elemAtk: n('pvpcmp_oelemAtk'), elemBonus: n('pvpcmp_oelemBonus'), styleOver: n('pvpcmp_ostyleOver'),
+    elemAtk: n('pvpcmp_oelemAtk'), elemBonus: n('pvpcmp_oelemBonus'), breachBonus: n('pvpcmp_obreachBonus'), styleOver: n('pvpcmp_ostyleOver'),
     ignoreElem: n('pvpcmp_oignoreElem'), breakDef: n('pvpcmp_obreakDef'),
     techOver: n('pvpcmp_otechOver'), traitAtk: n('pvpcmp_otraitAtkPct')/100, lei: n('pvpcmp_olei'),
     xinsui: n('pvpcmp_oxinsui'), stylePct: n('pvpcmp_ostylePct')
@@ -6990,14 +7055,14 @@ function calcPVPCmp() {
   const results = pvpCmpAttackers.map(a => {
     const myAtkParams = {
       atk:a.atk + (a.skillEnh || 0), hit:a.hit, crit:a.crit, critDmg:a.critDmg, breakShield:a.breakShield,
-      elemAtk:a.elemAtk, elemBonus:a.elemBonus||0, styleOver:a.styleOver, ignoreElem:a.ignoreElem,
+      elemAtk:a.elemAtk, elemBonus:a.elemBonus||0, breachBonus:a.breachBonus||0, styleOver:a.styleOver, ignoreElem:a.ignoreElem,
       breakDef:a.breakDef, techOver:a.techOver, lei:a.lei, xinsui:a.xinsui, stylePct:a.stylePct,
       traitAtk:(a.traitAtkPct || 0)/100, critRateAdd:(a.critRatePct || 0)/100
     };
     const myDefParams = {
       bDef: a.bDef, bBlock: a.bBlock, bCritRes: a.bCritRes, bQiShield: a.bQiShield,
       bElemRes: a.bElemRes, bStyleRes: a.bStyleRes, antiCrit: a.antiCrit, oppTechOver: a.techOver, bStyleResPct: a.styleResPct||0,
-      traitDef: (a.traitDefPct || 0)/100
+      traitDef: (a.traitDefPct || 0)/100, skillRed: a.skillRed || 0
     };
     const r = calcPVPSideExpected(myAtkParams, defParams);
     const oppR = calcPVPSideExpected(oppAtkParams, myDefParams);
@@ -7099,6 +7164,7 @@ function readSuWenHealer(side) {
     block: n(`sw_${side}_block`),
     critRes: n(`sw_${side}_critRes`),
     qiShield: n(`sw_${side}_qiShield`),
+    skillRed: n(`sw_${side}_skillRed`),
     elemRes: n(`sw_${side}_elemRes`),
     styleRes: n(`sw_${side}_styleRes`),
     antiCrit: n(`sw_${side}_antiCrit`),
@@ -7118,6 +7184,7 @@ function readSuWenOpponent() {
     breakShield: n('sw_opp_breakshield'),
     elemAtk: n('sw_opp_elemAtk'),
     elemBonus: n('sw_opp_elemBonus'),
+    breachBonus: n('sw_opp_breachBonus'),
     styleOver: n('sw_opp_styleOver'),
     ignoreElem: n('sw_opp_ignoreElem'),
     breakDef: n('sw_opp_breakDef'),
@@ -7142,6 +7209,7 @@ function loadSuWOpponentFromPVP(side) {
     sw_opp_breakshield: p+'_breakshield',
     sw_opp_elemAtk: p+'_elemAtk',
     sw_opp_elemBonus: p+'_elemBonus',
+    sw_opp_breachBonus: p+'_breachBonus',
     sw_opp_styleOver: p+'_styleOver',
     sw_opp_ignoreElem: p+'_ignoreElem',
     sw_opp_breakDef: p+'_breakDef',
@@ -7252,23 +7320,23 @@ function calcMarginal() {
 
   // My attack params
   const myAtk = { atk:n('mgn_atk') + n('mgn_skillenh'), hit:n('mgn_hit'), crit:n('mgn_crit'), critRateAdd:n('mgn_critRatePct')/100, critDmg:n('mgn_critdmg'),
-    breakShield:n('mgn_breakshield'), elemAtk:n('mgn_elementatk'), elemBonus:n('mgn_elemBonus'), bossOver:n('mgn_bossover'),
+    breakShield:n('mgn_breakshield'), elemAtk:n('mgn_elementatk'), elemBonus:n('mgn_elemBonus'), breachBonus:n('mgn_breachBonus'), bossOver:n('mgn_bossover'),
     styleOver:n('mgn_styleover'),
     ignoreElem:n('mgn_ignoreelem'), breakDef:n('mgn_breakdef'), techOver:0, traitAtk:n('mgn_traitAtkPct')/100, lei:0, xinsui:0, stylePct:0 };
   // Opponent's defense (as target for my attack)
   const oppDef = { bDef:n('mgn_bdef'), bBlock:n('mgn_bblock'), bCritRes:n('mgn_bcritres'),
     bQiShield:n('mgn_bqishield'), bElemRes:n('mgn_belemres'), bStyleRes:n('mgn_bstyleres'),
-    antiCrit:n('mgn_banticrit'), oppTechOver:n('mgn_etechover'), bBossRes:n('mgn_bbossres'),
+    antiCrit:n('mgn_banticrit'), oppTechOver:n('mgn_etechover'), bBossRes:n('mgn_bbossres'), skillRed:n('mgn_bskillred'),
     traitDef:n('mgn_bTraitDefPct')/100 };
   // Opponent's attack params
   const oppAtk = { atk:n('mgn_eatk') + n('mgn_eskillenh'), hit:n('mgn_ehit'), crit:n('mgn_ecrit'), critRateAdd:n('mgn_ecritRatePct')/100, critDmg:n('mgn_ecritdmg'),
-    breakShield:n('mgn_ebreakshield'), elemAtk:n('mgn_eelemAtk'), elemBonus:n('mgn_eelemBonus'), bossOver:n('mgn_ebossover'),
+    breakShield:n('mgn_ebreakshield'), elemAtk:n('mgn_eelemAtk'), elemBonus:n('mgn_eelemBonus'), breachBonus:n('mgn_ebreachBonus'), bossOver:n('mgn_ebossover'),
     styleOver:n('mgn_estyleover'),
     ignoreElem:n('mgn_eignoreelem'), breakDef:n('mgn_ebreakdef'), techOver:0, traitAtk:n('mgn_eTraitAtkPct')/100, lei:0, xinsui:0, stylePct:0 };
   // My defense (opponent attacks me)
   const myDef = { bDef:n('mgn_mydef'), bBlock:n('mgn_myblock'), bCritRes:n('mgn_mycritres'),
     bQiShield:n('mgn_myqishield'), bElemRes:n('mgn_myelemres'), bStyleRes:n('mgn_mystyleres'),
-    antiCrit:n('mgn_myanticrit'), oppTechOver:n('mgn_techover'), bBossRes:n('mgn_mybossres'),
+    antiCrit:n('mgn_myanticrit'), oppTechOver:n('mgn_techover'), bBossRes:n('mgn_mybossres'), skillRed:n('mgn_myskillred'),
     traitDef:n('mgn_myTraitDefPct')/100 };
   const myHp = n('mgn_myhp'), oppHp = n('mgn_bhp');
 
@@ -7467,7 +7535,7 @@ function resetBaseAttrInputs() {
 
 function loadMarginalFromPVE() {
   const map = { mgn_atk:'pve_atk', mgn_skillenh:'pve_skillEnh', mgn_traitAtkPct:'pve_traitAtkPct', mgn_hit:'pve_hit', mgn_crit:'pve_crit', mgn_critRatePct:'pve_critRatePct',
-    mgn_critdmg:'pve_critdmg', mgn_elementatk:'pve_elemAtk', mgn_elemBonus:'pve_elemBonus',
+    mgn_critdmg:'pve_critdmg', mgn_elementatk:'pve_elemAtk', mgn_elemBonus:'pve_elemBonus', mgn_breachBonus:'pve_breachBonus',
     mgn_bossover:'pve_bossOver', mgn_ignoreelem:'pve_ignoreElem', mgn_breakdef:'pve_breakDef', mgn_breakshield:'pve_breakshield',
     mgn_bdef:'pve_bdef', mgn_bblock:'pve_bblock', mgn_bcritres:'pve_bcritres',
     mgn_bqishield:'pve_bqishield', mgn_belemres:'pve_belemres', mgn_bbossres:'pve_bbossdef' };
@@ -7486,16 +7554,16 @@ function loadMarginalFromPVP() {
   // My side = attacker (atk_*); opponent = defender (def_*)
   const map = {
     mgn_atk:'atk_atk', mgn_skillenh:'atk_skillEnh', mgn_traitAtkPct:'atk_traitAtkPct', mgn_hit:'atk_hit', mgn_crit:'atk_crit', mgn_critRatePct:'atk_critRatePct', mgn_critdmg:'atk_critdmg',
-    mgn_elementatk:'atk_elemAtk', mgn_elemBonus:'atk_elemBonus', mgn_styleover:'atk_styleOver',
+    mgn_elementatk:'atk_elemAtk', mgn_elemBonus:'atk_elemBonus', mgn_breachBonus:'atk_breachBonus', mgn_styleover:'atk_styleOver',
     mgn_ignoreelem:'atk_ignoreElem', mgn_breakdef:'atk_breakDef', mgn_breakshield:'atk_breakshield',
     mgn_mydef:'atk_bdef', mgn_myblock:'atk_bblock', mgn_mycritres:'atk_bcritres',
-    mgn_myqishield:'atk_bqishield', mgn_myelemres:'atk_belemres',
+    mgn_myqishield:'atk_bqishield', mgn_myskillred:'atk_skillRed', mgn_myelemres:'atk_belemres',
     mgn_mystyleres:'atk_styleRes', mgn_myanticrit:'atk_antiCrit', mgn_myTraitDefPct:'atk_traitDefPct', mgn_myhp:'atk_hp',
     mgn_eatk:'def_atk', mgn_eskillenh:'def_skillEnh', mgn_eTraitAtkPct:'def_traitAtkPct', mgn_ehit:'def_hit', mgn_ecrit:'def_crit', mgn_ecritRatePct:'def_critRatePct', mgn_ecritdmg:'def_critdmg',
-    mgn_eelemAtk:'def_elemAtk', mgn_eelemBonus:'def_elemBonus', mgn_estyleover:'def_styleOver',
+    mgn_eelemAtk:'def_elemAtk', mgn_eelemBonus:'def_elemBonus', mgn_ebreachBonus:'def_breachBonus', mgn_estyleover:'def_styleOver',
     mgn_eignoreelem:'def_ignoreElem', mgn_ebreakdef:'def_breakDef', mgn_ebreakshield:'def_breakshield',
     mgn_bdef:'def_bdef', mgn_bblock:'def_bblock', mgn_bcritres:'def_bcritres',
-    mgn_bqishield:'def_bqishield', mgn_belemres:'def_belemres',
+    mgn_bqishield:'def_bqishield', mgn_bskillred:'def_skillRed', mgn_belemres:'def_belemres',
     mgn_bstyleres:'def_styleRes', mgn_banticrit:'def_antiCrit', mgn_bTraitDefPct:'def_traitDefPct', mgn_bhp:'def_hp'
   };
   Object.entries(map).forEach(([dst, src]) => {
@@ -7741,8 +7809,8 @@ function loadSavedSettings() {
       const note = document.getElementById('settings_migrated_note');
       if (note && saved) {
         note.textContent = version < 2
-          ? '已更新新賽年公式設定，PVP 預設採用第三賽年公式圖原值；基礎會心率改為 0，會心率請填在各面板的「會心率 (%)」。'
-          : '基礎會心率已改為 0，會心率請填在各面板的「會心率 (%)」。';
+          ? '已更新新賽年公式設定，PVP 預設採用第三賽年公式圖原值；基礎會心率改為 0，會心率請填在各面板的「會心率 (小數)」。'
+          : '基礎會心率已改為 0，會心率請填在各面板的「會心率 (小數)」。';
         note.style.display = '';
       }
     }
@@ -7753,60 +7821,60 @@ function loadSavedSettings() {
 
 // ===================== 各頁面獨立儲存 / 恢復 =====================
 const TAB_INPUT_IDS = {
-  pve: ['pve_atk','pve_skillEnh','pve_traitAtkPct','pve_hit','pve_crit','pve_critRatePct','pve_critdmg','pve_breakshield','pve_elemAtk','pve_elemBonus',
+  pve: ['pve_atk','pve_skillEnh','pve_traitAtkPct','pve_hit','pve_crit','pve_critRatePct','pve_critdmg','pve_breakshield','pve_elemAtk','pve_elemBonus','pve_breachBonus',
         'pve_bossOver','pve_ignoreElem','pve_breakDef','pve_techOver',
         'pve_lei','pve_xinsui','pve_bossOverPct',
         'pve_bdef','pve_bblock','pve_bcritres','pve_bqishield','pve_belemres','pve_bbossdef'],
-  pvp: ['atk_atk','atk_skillEnh','atk_traitAtkPct','atk_hit','atk_crit','atk_critRatePct','atk_critdmg','atk_breakshield','atk_elemAtk','atk_elemBonus',
+  pvp: ['atk_atk','atk_skillEnh','atk_traitAtkPct','atk_hit','atk_crit','atk_critRatePct','atk_critdmg','atk_breakshield','atk_elemAtk','atk_elemBonus','atk_breachBonus',
         'atk_styleOver','atk_ignoreElem','atk_breakDef','atk_techOver',
         'atk_lei','atk_xinsui','atk_stylePct',
-        'atk_bdef','atk_bblock','atk_bcritres','atk_bqishield','atk_belemres',
+        'atk_bdef','atk_bblock','atk_bcritres','atk_bqishield','atk_skillRed','atk_belemres',
         'atk_styleRes','atk_antiCrit','atk_traitDefPct','atk_styleResPct','atk_hp',
-        'def_atk','def_skillEnh','def_traitAtkPct','def_hit','def_crit','def_critRatePct','def_critdmg','def_breakshield','def_elemAtk','def_elemBonus',
+        'def_atk','def_skillEnh','def_traitAtkPct','def_hit','def_crit','def_critRatePct','def_critdmg','def_breakshield','def_elemAtk','def_elemBonus','def_breachBonus',
         'def_styleOver','def_ignoreElem','def_breakDef','def_techOver',
-        'def_bdef','def_bblock','def_bcritres','def_bqishield','def_belemres',
+        'def_bdef','def_bblock','def_bcritres','def_bqishield','def_skillRed','def_belemres',
         'def_styleRes','def_antiCrit','def_traitDefPct','def_styleResPct','def_hp',
         'def_lei','def_xinsui','def_stylePct'],
   cmp: ['cmp_a_atk','cmp_a_skillEnh','cmp_a_traitAtkPct','cmp_a_hit','cmp_a_crit','cmp_a_critRatePct','cmp_a_critdmg','cmp_a_breakshield',
-        'cmp_a_elemAtk','cmp_a_elemBonus','cmp_a_bossOver','cmp_a_ignoreElem','cmp_a_breakDef','cmp_a_techOver',
+        'cmp_a_elemAtk','cmp_a_elemBonus','cmp_a_breachBonus','cmp_a_bossOver','cmp_a_ignoreElem','cmp_a_breakDef','cmp_a_techOver',
         'cmp_a_lei','cmp_a_xinsui','cmp_a_bossOverPct',
         'cmp_b_atk','cmp_b_skillEnh','cmp_b_traitAtkPct','cmp_b_hit','cmp_b_crit','cmp_b_critRatePct','cmp_b_critdmg','cmp_b_breakshield',
-        'cmp_b_elemAtk','cmp_b_elemBonus','cmp_b_bossOver','cmp_b_ignoreElem','cmp_b_breakDef','cmp_b_techOver',
+        'cmp_b_elemAtk','cmp_b_elemBonus','cmp_b_breachBonus','cmp_b_bossOver','cmp_b_ignoreElem','cmp_b_breakDef','cmp_b_techOver',
         'cmp_b_lei','cmp_b_xinsui','cmp_b_bossOverPct',
         'cmp_bdef','cmp_bblock','cmp_bcritres','cmp_bqishield','cmp_belemres','cmp_bbossdef'],
-  pvpcmp: ['pvpcmp_bdef','pvpcmp_bblock','pvpcmp_bcritres','pvpcmp_bqishield',
+  pvpcmp: ['pvpcmp_bdef','pvpcmp_bblock','pvpcmp_bcritres','pvpcmp_bqishield','pvpcmp_bskillred',
            'pvpcmp_belemres','pvpcmp_bstyleres','pvpcmp_anticrit','pvpcmp_otraitDefPct','pvpcmp_bstyleresPct',
            'pvpcmp_oatk','pvpcmp_oskillEnh','pvpcmp_otraitAtkPct','pvpcmp_ohit','pvpcmp_ocrit','pvpcmp_ocritRatePct','pvpcmp_ocritdmg','pvpcmp_obreakshield',
-           'pvpcmp_oelemAtk','pvpcmp_oelemBonus','pvpcmp_ostyleOver','pvpcmp_oignoreElem','pvpcmp_obreakDef',
+           'pvpcmp_oelemAtk','pvpcmp_oelemBonus','pvpcmp_obreachBonus','pvpcmp_ostyleOver','pvpcmp_oignoreElem','pvpcmp_obreakDef',
            'pvpcmp_otechOver','pvpcmp_olei','pvpcmp_oxinsui','pvpcmp_ostylePct','pvpcmp_ohp',
            'pvpcmp_opponent_note'],
   suw: ['sw_a_atk','sw_a_healPower','sw_a_crit','sw_a_critDmg','sw_a_skillFlat','sw_a_skillPct','sw_a_extraCritRate',
-        'sw_a_def','sw_a_block','sw_a_critRes','sw_a_qiShield','sw_a_elemRes','sw_a_styleRes','sw_a_antiCrit','sw_a_techOver','sw_a_styleResPct','sw_a_hp',
+        'sw_a_def','sw_a_block','sw_a_critRes','sw_a_qiShield','sw_a_skillRed','sw_a_elemRes','sw_a_styleRes','sw_a_antiCrit','sw_a_techOver','sw_a_styleResPct','sw_a_hp',
         'sw_b_atk','sw_b_healPower','sw_b_crit','sw_b_critDmg','sw_b_skillFlat','sw_b_skillPct','sw_b_extraCritRate',
-        'sw_b_def','sw_b_block','sw_b_critRes','sw_b_qiShield','sw_b_elemRes','sw_b_styleRes','sw_b_antiCrit','sw_b_techOver','sw_b_styleResPct','sw_b_hp',
-        'sw_opp_atk','sw_opp_skillEnh','sw_opp_traitAtkPct','sw_opp_hit','sw_opp_crit','sw_opp_critRatePct','sw_opp_critdmg','sw_opp_breakshield','sw_opp_elemAtk','sw_opp_elemBonus',
+        'sw_b_def','sw_b_block','sw_b_critRes','sw_b_qiShield','sw_b_skillRed','sw_b_elemRes','sw_b_styleRes','sw_b_antiCrit','sw_b_techOver','sw_b_styleResPct','sw_b_hp',
+        'sw_opp_atk','sw_opp_skillEnh','sw_opp_traitAtkPct','sw_opp_hit','sw_opp_crit','sw_opp_critRatePct','sw_opp_critdmg','sw_opp_breakshield','sw_opp_elemAtk','sw_opp_elemBonus','sw_opp_breachBonus',
         'sw_opp_styleOver','sw_opp_ignoreElem','sw_opp_breakDef','sw_opp_techOver','sw_opp_lei','sw_opp_xinsui','sw_opp_stylePct'],
   convert: ['xj_excess','xj_ratio_elem','xj_ratio_atk','xj_ratio_bdef',
             'mgn_mode',
-            'mgn_atk','mgn_skillenh','mgn_traitAtkPct','mgn_hit','mgn_crit','mgn_critRatePct','mgn_critdmg','mgn_elementatk','mgn_elemBonus',
+            'mgn_atk','mgn_skillenh','mgn_traitAtkPct','mgn_hit','mgn_crit','mgn_critRatePct','mgn_critdmg','mgn_elementatk','mgn_elemBonus','mgn_breachBonus',
             'mgn_bossover','mgn_styleover','mgn_ignoreelem','mgn_breakdef','mgn_breakshield',
-            'mgn_mydef','mgn_myblock','mgn_mycritres','mgn_myqishield',
+            'mgn_mydef','mgn_myblock','mgn_mycritres','mgn_myqishield','mgn_myskillred',
             'mgn_myelemres','mgn_mybossres','mgn_mystyleres','mgn_myanticrit','mgn_myTraitDefPct','mgn_myhp',
-            'mgn_eatk','mgn_eskillenh','mgn_eTraitAtkPct','mgn_ehit','mgn_ecrit','mgn_ecritRatePct','mgn_ecritdmg','mgn_eelemAtk','mgn_eelemBonus',
+            'mgn_eatk','mgn_eskillenh','mgn_eTraitAtkPct','mgn_ehit','mgn_ecrit','mgn_ecritRatePct','mgn_ecritdmg','mgn_eelemAtk','mgn_eelemBonus','mgn_ebreachBonus',
             'mgn_ebossover','mgn_estyleover','mgn_eignoreelem','mgn_ebreakdef','mgn_ebreakshield',
-            'mgn_bdef','mgn_bblock','mgn_bcritres','mgn_bqishield',
+            'mgn_bdef','mgn_bblock','mgn_bcritres','mgn_bqishield','mgn_bskillred',
             'mgn_belemres','mgn_bbossres','mgn_bstyleres','mgn_banticrit','mgn_bTraitDefPct','mgn_bhp',
             'mgn_base_qihai','mgn_base_shenfa','mgn_base_naili','mgn_base_gengu',
             'mgn_cls_shenxiang','mgn_cls_longyin','mgn_cls_suimeng',
             'mgn_cls_xuanji','mgn_cls_jiuling','mgn_cls_xuehe','mgn_cls_chaoguang'],
   neigong: ['ng_mode',
-            'ng_atk','ng_skillenh','ng_traitAtkPct','ng_hit','ng_crit','ng_critRatePct','ng_critdmg','ng_elementatk','ng_elemBonus',
+            'ng_atk','ng_skillenh','ng_traitAtkPct','ng_hit','ng_crit','ng_critRatePct','ng_critdmg','ng_elementatk','ng_elemBonus','ng_breachBonus',
             'ng_bossover','ng_styleover','ng_ignoreelem','ng_breakdef','ng_techover','ng_breakshield','ng_stylePct',
-            'ng_mydef','ng_myblock','ng_mycritres','ng_myqishield',
+            'ng_mydef','ng_myblock','ng_mycritres','ng_myqishield','ng_myskillred',
             'ng_myelemres','ng_mybossres','ng_mystyleres','ng_myanticrit','ng_myTraitDefPct','ng_myhp','ng_myStyleResPct',
-            'ng_eatk','ng_eskillenh','ng_eTraitAtkPct','ng_ehit','ng_ecrit','ng_ecritRatePct','ng_ecritdmg','ng_eelemAtk','ng_eelemBonus',
+            'ng_eatk','ng_eskillenh','ng_eTraitAtkPct','ng_ehit','ng_ecrit','ng_ecritRatePct','ng_ecritdmg','ng_eelemAtk','ng_eelemBonus','ng_ebreachBonus',
             'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct',
-            'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield',
+            'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield','ng_bskillred',
             'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
             'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'],
@@ -7825,7 +7893,7 @@ function saveTabInputs(tab) {
     const data = {};
     ids.forEach(id => {
       const el = document.getElementById(id); if (!el) return;
-      data[id] = el.type === 'checkbox' ? el.checked : el.value;
+      data[id] = el.type === 'checkbox' ? el.checked : (isPctInputId(id) ? boxToPct(el.value) : el.value);
     });
     let saved = trySetItem(`${STORAGE_KEY}_tab_${tab}`, JSON.stringify(data));
     // PVP裝備比較：額外儲存攻方陣列（動態渲染，不在 TAB_INPUT_IDS 內）
@@ -8180,7 +8248,7 @@ function loadAllTabInputs() {
       TAB_INPUT_IDS[tab].forEach(id => {
         const el = document.getElementById(id); if (!el || data[id] === undefined) return;
         if (el.type === 'checkbox') el.checked = (data[id] === true || data[id] === 'true');
-        else el.value = data[id];
+        else setInputValue(el, data[id]);
       });
       if (recalcs[tab]) recalcs[tab]();
     } catch(e) {}
@@ -8204,31 +8272,31 @@ function limitDBStorageArray(type, arr) {
 }
 
 // techOver2 是已移除的「技巧克制(守)」，保留在鍵表只為讀寫既有套裝存檔時不丟欄位。
-const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct'];
-const DB_HEALER_KEYS = ['atk','healPower','crit','critDmg','skillFlat','skillPct','extraCritRate','def','block','critRes','qiShield','elemRes','styleRes','antiCrit','techOver','styleResPct','hp'];
+const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','breachBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','skillRed','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct'];
+const DB_HEALER_KEYS = ['atk','healPower','crit','critDmg','skillFlat','skillPct','extraCritRate','def','block','critRes','qiShield','skillRed','elemRes','styleRes','antiCrit','techOver','styleResPct','hp'];
 
 const DB_SET_SUBSET_ID_MAPS = {
-  pve:   { atk:'pve_atk', skillEnh:'pve_skillEnh', traitAtkPct:'pve_traitAtkPct', hit:'pve_hit', crit:'pve_crit', critRatePct:'pve_critRatePct', critDmg:'pve_critdmg', breakShield:'pve_breakshield', elemAtk:'pve_elemAtk', elemBonus:'pve_elemBonus', styleOver:'pve_bossOver', ignoreElem:'pve_ignoreElem', breakDef:'pve_breakDef', techOver:'pve_techOver' },
-  cmp_a: { atk:'cmp_a_atk', skillEnh:'cmp_a_skillEnh', traitAtkPct:'cmp_a_traitAtkPct', hit:'cmp_a_hit', crit:'cmp_a_crit', critRatePct:'cmp_a_critRatePct', critDmg:'cmp_a_critdmg', breakShield:'cmp_a_breakshield', elemAtk:'cmp_a_elemAtk', elemBonus:'cmp_a_elemBonus', styleOver:'cmp_a_bossOver', ignoreElem:'cmp_a_ignoreElem', breakDef:'cmp_a_breakDef', techOver:'cmp_a_techOver' },
-  cmp_b: { atk:'cmp_b_atk', skillEnh:'cmp_b_skillEnh', traitAtkPct:'cmp_b_traitAtkPct', hit:'cmp_b_hit', crit:'cmp_b_crit', critRatePct:'cmp_b_critRatePct', critDmg:'cmp_b_critdmg', breakShield:'cmp_b_breakshield', elemAtk:'cmp_b_elemAtk', elemBonus:'cmp_b_elemBonus', styleOver:'cmp_b_bossOver', ignoreElem:'cmp_b_ignoreElem', breakDef:'cmp_b_breakDef', techOver:'cmp_b_techOver' },
-  sw_opp: { atk:'sw_opp_atk', skillEnh:'sw_opp_skillEnh', traitAtkPct:'sw_opp_traitAtkPct', hit:'sw_opp_hit', crit:'sw_opp_crit', critRatePct:'sw_opp_critRatePct', critDmg:'sw_opp_critdmg', breakShield:'sw_opp_breakshield', elemAtk:'sw_opp_elemAtk', elemBonus:'sw_opp_elemBonus', styleOver:'sw_opp_styleOver', ignoreElem:'sw_opp_ignoreElem', breakDef:'sw_opp_breakDef', techOver:'sw_opp_techOver', lei:'sw_opp_lei', xinsui:'sw_opp_xinsui', stylePct:'sw_opp_stylePct' },
-  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct' },
-  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct' },
-  mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef' },
-  mgn_opp: { atk:'mgn_eatk', skillEnh:'mgn_eskillenh', traitAtkPct:'mgn_eTraitAtkPct', hit:'mgn_ehit', crit:'mgn_ecrit', critRatePct:'mgn_ecritRatePct', critDmg:'mgn_ecritdmg', breakShield:'mgn_ebreakshield', elemAtk:'mgn_eelemAtk', elemBonus:'mgn_eelemBonus', styleOver:'mgn_estyleover', ignoreElem:'mgn_eignoreelem', breakDef:'mgn_ebreakdef' },
+  pve:   { atk:'pve_atk', skillEnh:'pve_skillEnh', traitAtkPct:'pve_traitAtkPct', hit:'pve_hit', crit:'pve_crit', critRatePct:'pve_critRatePct', critDmg:'pve_critdmg', breakShield:'pve_breakshield', elemAtk:'pve_elemAtk', elemBonus:'pve_elemBonus', breachBonus:'pve_breachBonus', styleOver:'pve_bossOver', ignoreElem:'pve_ignoreElem', breakDef:'pve_breakDef', techOver:'pve_techOver' },
+  cmp_a: { atk:'cmp_a_atk', skillEnh:'cmp_a_skillEnh', traitAtkPct:'cmp_a_traitAtkPct', hit:'cmp_a_hit', crit:'cmp_a_crit', critRatePct:'cmp_a_critRatePct', critDmg:'cmp_a_critdmg', breakShield:'cmp_a_breakshield', elemAtk:'cmp_a_elemAtk', elemBonus:'cmp_a_elemBonus', breachBonus:'cmp_a_breachBonus', styleOver:'cmp_a_bossOver', ignoreElem:'cmp_a_ignoreElem', breakDef:'cmp_a_breakDef', techOver:'cmp_a_techOver' },
+  cmp_b: { atk:'cmp_b_atk', skillEnh:'cmp_b_skillEnh', traitAtkPct:'cmp_b_traitAtkPct', hit:'cmp_b_hit', crit:'cmp_b_crit', critRatePct:'cmp_b_critRatePct', critDmg:'cmp_b_critdmg', breakShield:'cmp_b_breakshield', elemAtk:'cmp_b_elemAtk', elemBonus:'cmp_b_elemBonus', breachBonus:'cmp_b_breachBonus', styleOver:'cmp_b_bossOver', ignoreElem:'cmp_b_ignoreElem', breakDef:'cmp_b_breakDef', techOver:'cmp_b_techOver' },
+  sw_opp: { atk:'sw_opp_atk', skillEnh:'sw_opp_skillEnh', traitAtkPct:'sw_opp_traitAtkPct', hit:'sw_opp_hit', crit:'sw_opp_crit', critRatePct:'sw_opp_critRatePct', critDmg:'sw_opp_critdmg', breakShield:'sw_opp_breakshield', elemAtk:'sw_opp_elemAtk', elemBonus:'sw_opp_elemBonus', breachBonus:'sw_opp_breachBonus', styleOver:'sw_opp_styleOver', ignoreElem:'sw_opp_ignoreElem', breakDef:'sw_opp_breakDef', techOver:'sw_opp_techOver', lei:'sw_opp_lei', xinsui:'sw_opp_xinsui', stylePct:'sw_opp_stylePct' },
+  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct' },
+  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct' },
+  mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', breachBonus:'mgn_breachBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef' },
+  mgn_opp: { atk:'mgn_eatk', skillEnh:'mgn_eskillenh', traitAtkPct:'mgn_eTraitAtkPct', hit:'mgn_ehit', crit:'mgn_ecrit', critRatePct:'mgn_ecritRatePct', critDmg:'mgn_ecritdmg', breakShield:'mgn_ebreakshield', elemAtk:'mgn_eelemAtk', elemBonus:'mgn_eelemBonus', breachBonus:'mgn_ebreachBonus', styleOver:'mgn_estyleover', ignoreElem:'mgn_eignoreelem', breakDef:'mgn_ebreakdef' },
 };
 const DB_SET_FULL_ID_MAPS = {
-  atk: { atk:'atk_atk', skillEnh:'atk_skillEnh', traitAtkPct:'atk_traitAtkPct', hit:'atk_hit', crit:'atk_crit', critRatePct:'atk_critRatePct', critDmg:'atk_critdmg', breakShield:'atk_breakshield', elemAtk:'atk_elemAtk', elemBonus:'atk_elemBonus', styleOver:'atk_styleOver', ignoreElem:'atk_ignoreElem', breakDef:'atk_breakDef', techOver:'atk_techOver', lei:'atk_lei', xinsui:'atk_xinsui', stylePct:'atk_stylePct', bDef:'atk_bdef', bBlock:'atk_bblock', bCritRes:'atk_bcritres', bQiShield:'atk_bqishield', bElemRes:'atk_belemres', bStyleRes:'atk_styleRes', antiCrit:'atk_antiCrit', traitDefPct:'atk_traitDefPct', styleResPct:'atk_styleResPct', hp:'atk_hp' },
-  def: { atk:'def_atk', skillEnh:'def_skillEnh', traitAtkPct:'def_traitAtkPct', hit:'def_hit', crit:'def_crit', critRatePct:'def_critRatePct', critDmg:'def_critdmg', breakShield:'def_breakshield', elemAtk:'def_elemAtk', elemBonus:'def_elemBonus', styleOver:'def_styleOver', ignoreElem:'def_ignoreElem', breakDef:'def_breakDef', techOver:'def_techOver', lei:'def_lei', xinsui:'def_xinsui', stylePct:'def_stylePct', bDef:'def_bdef', bBlock:'def_bblock', bCritRes:'def_bcritres', bQiShield:'def_bqishield', bElemRes:'def_belemres', bStyleRes:'def_styleRes', antiCrit:'def_antiCrit', traitDefPct:'def_traitDefPct', styleResPct:'def_styleResPct', hp:'def_hp' },
-  pvpcmp_opp: { atk:'pvpcmp_oatk', skillEnh:'pvpcmp_oskillEnh', traitAtkPct:'pvpcmp_otraitAtkPct', hit:'pvpcmp_ohit', crit:'pvpcmp_ocrit', critRatePct:'pvpcmp_ocritRatePct', critDmg:'pvpcmp_ocritdmg', breakShield:'pvpcmp_obreakshield', elemAtk:'pvpcmp_oelemAtk', elemBonus:'pvpcmp_oelemBonus', styleOver:'pvpcmp_ostyleOver', ignoreElem:'pvpcmp_oignoreElem', breakDef:'pvpcmp_obreakDef', techOver:'pvpcmp_otechOver', lei:'pvpcmp_olei', xinsui:'pvpcmp_oxinsui', stylePct:'pvpcmp_ostylePct', hp:'pvpcmp_ohp', bDef:'pvpcmp_bdef', bBlock:'pvpcmp_bblock', bCritRes:'pvpcmp_bcritres', bQiShield:'pvpcmp_bqishield', bElemRes:'pvpcmp_belemres', bStyleRes:'pvpcmp_bstyleres', antiCrit:'pvpcmp_anticrit', traitDefPct:'pvpcmp_otraitDefPct', styleResPct:'pvpcmp_bstyleresPct' },
-  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp' },
-  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp' },
-  mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef', techOver:'mgn_techover', bDef:'mgn_mydef', bBlock:'mgn_myblock', bCritRes:'mgn_mycritres', bQiShield:'mgn_myqishield', bElemRes:'mgn_myelemres', bStyleRes:'mgn_mystyleres', antiCrit:'mgn_myanticrit', traitDefPct:'mgn_myTraitDefPct', hp:'mgn_myhp' },
-  mgn_opp: { atk:'mgn_eatk', skillEnh:'mgn_eskillenh', traitAtkPct:'mgn_eTraitAtkPct', hit:'mgn_ehit', crit:'mgn_ecrit', critRatePct:'mgn_ecritRatePct', critDmg:'mgn_ecritdmg', breakShield:'mgn_ebreakshield', elemAtk:'mgn_eelemAtk', elemBonus:'mgn_eelemBonus', styleOver:'mgn_estyleover', ignoreElem:'mgn_eignoreelem', breakDef:'mgn_ebreakdef', techOver:'mgn_etechover', bDef:'mgn_bdef', bBlock:'mgn_bblock', bCritRes:'mgn_bcritres', bQiShield:'mgn_bqishield', bElemRes:'mgn_belemres', bStyleRes:'mgn_bstyleres', antiCrit:'mgn_banticrit', traitDefPct:'mgn_bTraitDefPct', hp:'mgn_bhp' },
+  atk: { atk:'atk_atk', skillEnh:'atk_skillEnh', traitAtkPct:'atk_traitAtkPct', hit:'atk_hit', crit:'atk_crit', critRatePct:'atk_critRatePct', critDmg:'atk_critdmg', breakShield:'atk_breakshield', elemAtk:'atk_elemAtk', elemBonus:'atk_elemBonus', breachBonus:'atk_breachBonus', styleOver:'atk_styleOver', ignoreElem:'atk_ignoreElem', breakDef:'atk_breakDef', techOver:'atk_techOver', lei:'atk_lei', xinsui:'atk_xinsui', stylePct:'atk_stylePct', bDef:'atk_bdef', bBlock:'atk_bblock', bCritRes:'atk_bcritres', bQiShield:'atk_bqishield', skillRed:'atk_skillRed', bElemRes:'atk_belemres', bStyleRes:'atk_styleRes', antiCrit:'atk_antiCrit', traitDefPct:'atk_traitDefPct', styleResPct:'atk_styleResPct', hp:'atk_hp' },
+  def: { atk:'def_atk', skillEnh:'def_skillEnh', traitAtkPct:'def_traitAtkPct', hit:'def_hit', crit:'def_crit', critRatePct:'def_critRatePct', critDmg:'def_critdmg', breakShield:'def_breakshield', elemAtk:'def_elemAtk', elemBonus:'def_elemBonus', breachBonus:'def_breachBonus', styleOver:'def_styleOver', ignoreElem:'def_ignoreElem', breakDef:'def_breakDef', techOver:'def_techOver', lei:'def_lei', xinsui:'def_xinsui', stylePct:'def_stylePct', bDef:'def_bdef', bBlock:'def_bblock', bCritRes:'def_bcritres', bQiShield:'def_bqishield', skillRed:'def_skillRed', bElemRes:'def_belemres', bStyleRes:'def_styleRes', antiCrit:'def_antiCrit', traitDefPct:'def_traitDefPct', styleResPct:'def_styleResPct', hp:'def_hp' },
+  pvpcmp_opp: { atk:'pvpcmp_oatk', skillEnh:'pvpcmp_oskillEnh', traitAtkPct:'pvpcmp_otraitAtkPct', hit:'pvpcmp_ohit', crit:'pvpcmp_ocrit', critRatePct:'pvpcmp_ocritRatePct', critDmg:'pvpcmp_ocritdmg', breakShield:'pvpcmp_obreakshield', elemAtk:'pvpcmp_oelemAtk', elemBonus:'pvpcmp_oelemBonus', breachBonus:'pvpcmp_obreachBonus', styleOver:'pvpcmp_ostyleOver', ignoreElem:'pvpcmp_oignoreElem', breakDef:'pvpcmp_obreakDef', techOver:'pvpcmp_otechOver', lei:'pvpcmp_olei', xinsui:'pvpcmp_oxinsui', stylePct:'pvpcmp_ostylePct', hp:'pvpcmp_ohp', bDef:'pvpcmp_bdef', bBlock:'pvpcmp_bblock', bCritRes:'pvpcmp_bcritres', bQiShield:'pvpcmp_bqishield', skillRed:'pvpcmp_bskillred', bElemRes:'pvpcmp_belemres', bStyleRes:'pvpcmp_bstyleres', antiCrit:'pvpcmp_anticrit', traitDefPct:'pvpcmp_otraitDefPct', styleResPct:'pvpcmp_bstyleresPct' },
+  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', skillRed:'ng_myskillred', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp' },
+  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp' },
+  mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', breachBonus:'mgn_breachBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef', techOver:'mgn_techover', bDef:'mgn_mydef', bBlock:'mgn_myblock', bCritRes:'mgn_mycritres', bQiShield:'mgn_myqishield', skillRed:'mgn_myskillred', bElemRes:'mgn_myelemres', bStyleRes:'mgn_mystyleres', antiCrit:'mgn_myanticrit', traitDefPct:'mgn_myTraitDefPct', hp:'mgn_myhp' },
+  mgn_opp: { atk:'mgn_eatk', skillEnh:'mgn_eskillenh', traitAtkPct:'mgn_eTraitAtkPct', hit:'mgn_ehit', crit:'mgn_ecrit', critRatePct:'mgn_ecritRatePct', critDmg:'mgn_ecritdmg', breakShield:'mgn_ebreakshield', elemAtk:'mgn_eelemAtk', elemBonus:'mgn_eelemBonus', breachBonus:'mgn_ebreachBonus', styleOver:'mgn_estyleover', ignoreElem:'mgn_eignoreelem', breakDef:'mgn_ebreakdef', techOver:'mgn_etechover', bDef:'mgn_bdef', bBlock:'mgn_bblock', bCritRes:'mgn_bcritres', bQiShield:'mgn_bqishield', skillRed:'mgn_bskillred', bElemRes:'mgn_belemres', bStyleRes:'mgn_bstyleres', antiCrit:'mgn_banticrit', traitDefPct:'mgn_bTraitDefPct', hp:'mgn_bhp' },
 };
 const DB_HEALER_ID_MAPS = {
-  a: { atk:'sw_a_atk', healPower:'sw_a_healPower', crit:'sw_a_crit', critDmg:'sw_a_critDmg', skillFlat:'sw_a_skillFlat', skillPct:'sw_a_skillPct', extraCritRate:'sw_a_extraCritRate', def:'sw_a_def', block:'sw_a_block', critRes:'sw_a_critRes', qiShield:'sw_a_qiShield', elemRes:'sw_a_elemRes', styleRes:'sw_a_styleRes', antiCrit:'sw_a_antiCrit', techOver:'sw_a_techOver', styleResPct:'sw_a_styleResPct', hp:'sw_a_hp' },
-  b: { atk:'sw_b_atk', healPower:'sw_b_healPower', crit:'sw_b_crit', critDmg:'sw_b_critDmg', skillFlat:'sw_b_skillFlat', skillPct:'sw_b_skillPct', extraCritRate:'sw_b_extraCritRate', def:'sw_b_def', block:'sw_b_block', critRes:'sw_b_critRes', qiShield:'sw_b_qiShield', elemRes:'sw_b_elemRes', styleRes:'sw_b_styleRes', antiCrit:'sw_b_antiCrit', techOver:'sw_b_techOver', styleResPct:'sw_b_styleResPct', hp:'sw_b_hp' },
+  a: { atk:'sw_a_atk', healPower:'sw_a_healPower', crit:'sw_a_crit', critDmg:'sw_a_critDmg', skillFlat:'sw_a_skillFlat', skillPct:'sw_a_skillPct', extraCritRate:'sw_a_extraCritRate', def:'sw_a_def', block:'sw_a_block', critRes:'sw_a_critRes', qiShield:'sw_a_qiShield', skillRed:'sw_a_skillRed', elemRes:'sw_a_elemRes', styleRes:'sw_a_styleRes', antiCrit:'sw_a_antiCrit', techOver:'sw_a_techOver', styleResPct:'sw_a_styleResPct', hp:'sw_a_hp' },
+  b: { atk:'sw_b_atk', healPower:'sw_b_healPower', crit:'sw_b_crit', critDmg:'sw_b_critDmg', skillFlat:'sw_b_skillFlat', skillPct:'sw_b_skillPct', extraCritRate:'sw_b_extraCritRate', def:'sw_b_def', block:'sw_b_block', critRes:'sw_b_critRes', qiShield:'sw_b_qiShield', skillRed:'sw_b_skillRed', elemRes:'sw_b_elemRes', styleRes:'sw_b_styleRes', antiCrit:'sw_b_antiCrit', techOver:'sw_b_techOver', styleResPct:'sw_b_styleResPct', hp:'sw_b_hp' },
 };
 
 
@@ -8355,6 +8423,7 @@ function toSetEntry(entry, sourceType) {
         breakShield: rawData.breakShield || 0,
         elemAtk: rawData.elemAtk,
         elemBonus: rawData.elemBonus || 0,
+        breachBonus: rawData.breachBonus || 0,
         styleOver: rawData.bossOver || 0,
         ignoreElem: rawData.ignoreElem,
         breakDef: rawData.breakDef,
@@ -8649,12 +8718,12 @@ function _dbPromptSave(type, data) {
 
 function _dbReadDOM(idMap) {
   const data = {};
-  Object.entries(idMap).forEach(([k, id]) => { const el = document.getElementById(id); data[k] = el ? (parseFloat(el.value) || 0) : 0; });
+  Object.entries(idMap).forEach(([k, id]) => { data[k] = n(id); });
   return data;
 }
 
 function _dbWriteDOM(idMap, data, recalcFn) {
-  Object.entries(idMap).forEach(([k, id]) => { const el = document.getElementById(id); if (el) el.value = data[k] !== undefined ? data[k] : 0; });
+  Object.entries(idMap).forEach(([k, id]) => { setInputValue(document.getElementById(id), data[k] !== undefined ? data[k] : 0); });
   if (recalcFn) recalcFn();
 }
 
@@ -8712,6 +8781,8 @@ function dbLoadPVPCmpAtt(id, selId) {
   const a = pvpCmpAttackers.find(x => x.id === id); if (!a) return;
   DB_SET_KEYS.forEach(k => { if (entry.data[k] !== undefined) a[k] = entry.data[k]; });
   if (entry.data.critRatePct === undefined) a.critRatePct = 0; // 11/29 前存的套裝沒有會心率欄，不能留著上一套的值
+  if (entry.data.breachBonus === undefined) a.breachBonus = 0; // 12/5 前存的套裝沒有內功傷害加成與技能減免
+  if (entry.data.skillRed === undefined) a.skillRed = 0;
   a.name = entry.name;
   renderPVPCmpAttackers(); calcPVPCmp();
 }
@@ -9260,7 +9331,7 @@ function renderOptimizePage() {
       const value = Number.isFinite(parsed) ? parsed : 0;
       return `<label style="display:block;">
         <span style="display:block;font-size:12px;color:#555555;margin-bottom:3px;">${escHtml(row.label)}</span>
-        <input type="number" id="opt_gear_value_${key}_${row.key}" value="${value}" step="${escHtml(row.step || 'any')}" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:5px 7px;border-radius:4px;font-size:12px;box-sizing:border-box;">
+        <input type="number" id="opt_gear_value_${key}_${row.key}" value="${row.pct ? pctToBox(value) : value}" step="${escHtml(row.step || 'any')}" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:5px 7px;border-radius:4px;font-size:12px;box-sizing:border-box;">
       </label>`;
     }).join('') : '';
     const gearEditorHtml = editableGear ? `
@@ -9370,7 +9441,7 @@ function saveOptimizeMeta(type, index) {
     const values = {};
     for (const row of getOptimizeGearEditRows()) {
       const input = document.getElementById(`opt_gear_value_${key}_${row.key}`);
-      const raw = String(input?.value ?? currentValues?.[row.key] ?? 0).trim();
+      const raw = String(input ? (row.pct ? boxToPct(input.value) : input.value) : (currentValues?.[row.key] ?? 0)).trim();
       const value = raw === '' ? 0 : Number(raw);
       if (!Number.isFinite(value)) { alert(`${row.label}請輸入有效數字。`); return; }
       values[row.key] = value;
@@ -10412,7 +10483,7 @@ function normalizeNgZhoutianEffects(raw) {
 }
 
 function setNgZhoutianEffect(element, tierIndex, field, value, scale) {
-  const num = parseFloat(value);
+  const num = parseFloat(boxToPct(value));
   ngZhoutianEffects[element][tierIndex][field] = Number.isFinite(num) ? num / scale : 0;
   ngZhoutianBonusCache.clear();
   try { localStorage.setItem(getNgZhoutianEffectsStorageKey(), JSON.stringify(ngZhoutianEffects)); } catch(e) {}
@@ -10438,9 +10509,9 @@ function renderNgZhoutianEffectsTable() {
   const tierNames = ['一周天（4 顆）', '二周天（8 顆）', '三周天（12 顆）'];
   const cell = 'padding:6px 8px;border-bottom:1px solid #e6e6e6;text-align:left;font-size:12px;white-space:nowrap;';
   el.innerHTML = `<table style="border-collapse:collapse;min-width:640px;">
-    <thead><tr><th style="${cell}color:#555555;">周天</th>${NG_ZHOUTIAN_FIELDS.map(([, , label]) => `<th style="${cell}color:#555555;">${label} (%)</th>`).join('')}</tr></thead>
+    <thead><tr><th style="${cell}color:#555555;">周天</th>${NG_ZHOUTIAN_FIELDS.map(([, , label]) => `<th style="${cell}color:#555555;">${label} (小數)</th>`).join('')}</tr></thead>
     <tbody>${tierNames.map((tierName, i) => `<tr><td style="${cell}color:#333333;">${tierName}</td>${NG_ZHOUTIAN_FIELDS.map(([element, field, label, scale]) => `<td style="${cell}">
-      <input type="number" step="0.1" value="${+(ngZhoutianEffects[element][i][field] * scale).toFixed(4)}" aria-label="${label}${tierName}"
+      <input type="number" step="0.001" value="${pctToBox(+(ngZhoutianEffects[element][i][field] * scale).toFixed(4))}" aria-label="${label}${tierName}"
         oninput="setNgZhoutianEffect('${element}',${i},'${field}',this.value,${scale})"
         style="width:90px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;box-sizing:border-box;"></td>`).join('')}</tr>`).join('')}</tbody>
   </table>`;
@@ -10935,7 +11006,7 @@ function getOptimizePVEBase(source = getOptimizeBaseSource('pve')) {
   const atkParams = {
     atk: n('ng_atk') + n('ng_skillenh'), hit: n('ng_hit'), crit: n('ng_crit'), critRateAdd: n('ng_critRatePct')/100,
     critDmg: n('ng_critdmg'), breakShield: n('ng_breakshield'),
-    elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), bossOver: n('ng_bossover'),
+    elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), breachBonus: n('ng_breachBonus'), bossOver: n('ng_bossover'),
     ignoreElem: n('ng_ignoreelem'), breakDef: n('ng_breakdef'), techOver: n('ng_techover'),
     lei: 0, xinsui: 0, bossOverPct: 0, traitAtk: n('ng_traitAtkPct')/100
   };
@@ -10952,7 +11023,7 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
     myAtk: {
       atk: n('ng_atk') + n('ng_skillenh'), hit: n('ng_hit'), crit: n('ng_crit'), critRateAdd: n('ng_critRatePct')/100,
       critDmg: n('ng_critdmg'), breakShield: n('ng_breakshield'),
-      elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), styleOver: n('ng_styleover'),
+      elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), breachBonus: n('ng_breachBonus'), styleOver: n('ng_styleover'),
       ignoreElem: n('ng_ignoreelem'), breakDef: n('ng_breakdef'),
       techOver: n('ng_techover'), lei: 0, xinsui: 0, stylePct: n('ng_stylePct'),
       traitAtk: n('ng_traitAtkPct')/100
@@ -10962,12 +11033,12 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
       bQiShield: n('ng_bqishield'), bElemRes: n('ng_belemres'),
       bStyleRes: n('ng_bstyleres'), antiCrit: n('ng_banticrit'),
       oppTechOver: n('ng_etechover'), bStyleResPct: n('ng_bStyleResPct'),
-      traitDef: n('ng_bTraitDefPct')/100
+      traitDef: n('ng_bTraitDefPct')/100, skillRed: n('ng_bskillred')
     },
     oppAtk: {
       atk: n('ng_eatk') + n('ng_eskillenh'), hit: n('ng_ehit'), crit: n('ng_ecrit'), critRateAdd: n('ng_ecritRatePct')/100,
       critDmg: n('ng_ecritdmg'), breakShield: n('ng_ebreakshield'),
-      elemAtk: n('ng_eelemAtk'), elemBonus: n('ng_eelemBonus'), styleOver: n('ng_estyleover'),
+      elemAtk: n('ng_eelemAtk'), elemBonus: n('ng_eelemBonus'), breachBonus: n('ng_ebreachBonus'), styleOver: n('ng_estyleover'),
       ignoreElem: n('ng_eignoreelem'), breakDef: n('ng_ebreakdef'),
       techOver: n('ng_etechover'), lei: 0, xinsui: 0, stylePct: n('ng_eStylePct'),
       traitAtk: n('ng_eTraitAtkPct')/100
@@ -10977,7 +11048,7 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
       bQiShield: n('ng_myqishield'), bElemRes: n('ng_myelemres'),
       bStyleRes: n('ng_mystyleres'), antiCrit: n('ng_myanticrit'),
       oppTechOver: n('ng_techover'), bStyleResPct: n('ng_myStyleResPct'),
-      traitDef: n('ng_myTraitDefPct')/100
+      traitDef: n('ng_myTraitDefPct')/100, skillRed: n('ng_myskillred')
     },
     myHp: n('ng_myhp'),
     enemyHp: n('ng_bhp'),
@@ -12319,12 +12390,12 @@ function carryOptimizeResultToPveCompare(section, result, rank) {
     const values = {
       atk: panel.atk + buff.atk, skillEnh: panel.skillEnh, traitAtkPct: panel.traitAtkPct, critRatePct: panel.critRatePct || 0, hit: panel.hit + buff.hit,
       crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan), critdmg: panel.critDmg, breakshield: panel.breakShield, elemAtk: panel.elemAtk + buff.elemAtk,
-      elemBonus: panel.elemBonus, bossOver: panel.styleOver, ignoreElem: panel.ignoreElem, breakDef: panel.breakDef + buff.breakDef,
+      elemBonus: panel.elemBonus, breachBonus: panel.breachBonus || 0, bossOver: panel.styleOver, ignoreElem: panel.ignoreElem, breakDef: panel.breakDef + buff.breakDef,
       techOver: panel.techOver, lei: panel.lei, xinsui: panel.xinsui, bossOverPct: 0,
     };
     Object.entries(values).forEach(([key, value]) => {
       const el = document.getElementById(`${prefix}_${key}`);
-      if (el) el.value = Number((Number(value) || 0).toFixed(6));
+      setInputValue(el, Number((Number(value) || 0).toFixed(6)));
     });
   };
   write('cmp_a', before);
@@ -12909,7 +12980,7 @@ const NG_ATTR_ROWS = [
   { key: 'skillenh',   label: '全技能增強',    type: 'atk', amod: k => ({atk: k}),                       step: '1' },
   { key: 'hit',        label: '命中',          type: 'atk', amod: k => ({hit: k}),                       step: '1' },
   { key: 'crit',       label: '會心',          type: 'atk', amod: k => ({crit: k}),                      step: '1' },
-  { key: 'critrate',   label: '會心率 (%)',    type: 'atk', amod: k => ({critRateAdd: k / 100}),         step: '0.1' },
+  { key: 'critrate',   label: '會心率 (小數)', type: 'atk', amod: k => ({critRateAdd: k / 100}), pct: true, step: '0.001' },
   { key: 'critdmg',    label: '會心傷害',      type: 'atk', amod: k => ({critDmg: k}),                   step: '0.001' },
   { key: 'elemAtk',    label: '元素攻擊',      type: 'atk', amod: k => ({elemAtk: k}),                   step: '1' },
   { key: 'bossover',   label: '首領克制',      type: 'atk', amod: k => ({bossOver: k}),                  step: '1' },
@@ -13181,7 +13252,7 @@ function ngSaveCurrentVals() {
   ng_active.forEach(s => {
     NG_ATTR_ROWS.forEach(row => {
       const el = document.getElementById(`ng_d_${s}_${row.key}`);
-      if (el) ng_vals[s][row.key] = parseFloat(el.value) || 0;
+      if (el) ng_vals[s][row.key] = n(el.id);
     });
     const nameEl = document.getElementById(`ng_name_${s}`);
     if (nameEl) ng_names[s] = nameEl.value;
@@ -13248,7 +13319,7 @@ function renderNeigongInputTable() {
       const hintHtml = showHint
         ? `<div id="ng_hint_${s}_${row.key}" style="margin-top:5px;font-size:12px;color:#86643a;line-height:1.35;min-height:13px;"></div>`
         : '';
-      rows += `<td style="${tdS}"><div class="ng-inline-field"><input aria-label="${escHtml(ng_names[s])} ${row.label}" type="number" id="ng_d_${s}_${row.key}" value="${rawVal}" step="${row.step||'1'}" oninput="calcNeigong()" style="${inS}"><output id="ng_gain_${s}_${row.key}" for="ng_d_${s}_${row.key}"></output></div>${hintHtml}</td>`;
+      rows += `<td style="${tdS}"><div class="ng-inline-field"><input aria-label="${escHtml(ng_names[s])} ${row.label}" type="number" id="ng_d_${s}_${row.key}" value="${row.pct ? pctToBox(rawVal) : rawVal}" step="${row.step||'1'}" oninput="calcNeigong()" style="${inS}"><output id="ng_gain_${s}_${row.key}" for="ng_d_${s}_${row.key}"></output></div>${hintHtml}</td>`;
     });
     rows += `</tr>`;
   });
@@ -13389,7 +13460,8 @@ function ngApplySetToMyStats(set, sign = 1) {
   const adjust = (id, value) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.value = (parseFloat(el.value) || 0) + sign * value;
+    const next = n(id) + sign * value;
+    setInputValue(el, isPctInputId(id) ? Math.round(next * 1e6) / 1e6 : next);
   };
 
   adjust('ng_atk',         applied.atk);
@@ -13442,6 +13514,7 @@ function getNgFullAppliedStats(baseAtk, baseDef, baseHp, applied) {
     breakShield: baseAtk.breakShield + applied.breakShield,
     elemAtk: baseAtk.elemAtk + applied.elemAtk,
     elemBonus: baseAtk.elemBonus || 0,
+    breachBonus: baseAtk.breachBonus || 0,
     bossOver: baseAtk.bossOver + applied.bossOver,
     styleOver: baseAtk.styleOver + applied.styleOver,
     ignoreElem: baseAtk.ignoreElem + applied.ignoreElem,
@@ -13459,6 +13532,7 @@ function getNgFullAppliedStats(baseAtk, baseDef, baseHp, applied) {
     bStyleRes: baseDef.bStyleRes + applied.bStyleRes,
     antiCrit: baseDef.antiCrit + applied.antiCrit,
     bStyleResPct: baseDef.bStyleResPct || 0,
+    skillRed: baseDef.skillRed || 0,
     hp: baseHp + applied.hp,
     traitAtk: (baseAtk.traitAtk || 0) + applied.traitAtk,
     critRateAdd: (baseAtk.critRateAdd || 0) + (applied.critRateAdd || 0),
@@ -13471,23 +13545,23 @@ function calcNeigong() {
   refreshNeigongDerivedHints();
   const isPVP = document.getElementById('ng_mode').value === 'pvp';
   const myAtk = { atk:n('ng_atk') + n('ng_skillenh'), hit:n('ng_hit'), crit:n('ng_crit'), critRateAdd:n('ng_critRatePct')/100, critDmg:n('ng_critdmg'),
-    breakShield:n('ng_breakshield'), elemAtk:n('ng_elementatk'), elemBonus:n('ng_elemBonus'), bossOver:n('ng_bossover'),
+    breakShield:n('ng_breakshield'), elemAtk:n('ng_elementatk'), elemBonus:n('ng_elemBonus'), breachBonus:n('ng_breachBonus'), bossOver:n('ng_bossover'),
     styleOver:n('ng_styleover'),
     ignoreElem:n('ng_ignoreelem'), breakDef:n('ng_breakdef'), techOver:n('ng_techover'), lei:0, xinsui:0, stylePct:n('ng_stylePct'),
     traitAtk:n('ng_traitAtkPct')/100 };
   const oppDef = { bDef:n('ng_bdef'), bBlock:n('ng_bblock'), bCritRes:n('ng_bcritres'),
     bQiShield:n('ng_bqishield'), bElemRes:n('ng_belemres'),
     bStyleRes:n('ng_bstyleres'), antiCrit:n('ng_banticrit'), oppTechOver:n('ng_etechover'), bBossRes:n('ng_bbossres'),
-    bStyleResPct:n('ng_bStyleResPct'), traitDef:n('ng_bTraitDefPct')/100 };
+    bStyleResPct:n('ng_bStyleResPct'), traitDef:n('ng_bTraitDefPct')/100, skillRed:n('ng_bskillred') };
   const oppAtk = { atk:n('ng_eatk') + n('ng_eskillenh'), hit:n('ng_ehit'), crit:n('ng_ecrit'), critRateAdd:n('ng_ecritRatePct')/100, critDmg:n('ng_ecritdmg'),
-    breakShield:n('ng_ebreakshield'), elemAtk:n('ng_eelemAtk'), elemBonus:n('ng_eelemBonus'), bossOver:n('ng_ebossover'),
+    breakShield:n('ng_ebreakshield'), elemAtk:n('ng_eelemAtk'), elemBonus:n('ng_eelemBonus'), breachBonus:n('ng_ebreachBonus'), bossOver:n('ng_ebossover'),
     styleOver:n('ng_estyleover'),
     ignoreElem:n('ng_eignoreelem'), breakDef:n('ng_ebreakdef'), techOver:n('ng_etechover'), lei:0, xinsui:0, stylePct:n('ng_eStylePct'),
     traitAtk:n('ng_eTraitAtkPct')/100 };
   const myDef = { bDef:n('ng_mydef'), bBlock:n('ng_myblock'), bCritRes:n('ng_mycritres'),
     bQiShield:n('ng_myqishield'), bElemRes:n('ng_myelemres'),
     bStyleRes:n('ng_mystyleres'), antiCrit:n('ng_myanticrit'), oppTechOver:n('ng_techover'), bBossRes:n('ng_mybossres'),
-    bStyleResPct:n('ng_myStyleResPct'), traitDef:n('ng_myTraitDefPct')/100 };
+    bStyleResPct:n('ng_myStyleResPct'), traitDef:n('ng_myTraitDefPct')/100, skillRed:n('ng_myskillred') };
   const myHp = n('ng_myhp');
 
   function getOut(a, d) {
@@ -13521,7 +13595,7 @@ function calcNeigong() {
     let sumOut = 0, sumAtk = 0, sumDef = 0, sumHp = 0;
     const rawVals = {};
     NG_ATTR_ROWS.forEach(row => {
-      rawVals[row.key] = parseFloat(document.getElementById(`ng_d_${s}_${row.key}`)?.value) || 0;
+      rawVals[row.key] = n(`ng_d_${s}_${row.key}`);
     });
     const converted = {
       atk: 0, hit: 0, crit: 0, elemAtk: 0, breakdef: 0,
@@ -13696,6 +13770,7 @@ function calcNeigong() {
         breakShield: fullMy.breakShield,
         elemAtk: fullMy.elemAtk,
         elemBonus: fullMy.elemBonus || 0,
+        breachBonus: fullMy.breachBonus || 0,
         styleOver: fullMy.styleOver,
         ignoreElem: fullMy.ignoreElem,
         breakDef: fullMy.breakDef,
@@ -13716,7 +13791,8 @@ function calcNeigong() {
         antiCrit: fullMy.antiCrit || 0,
         oppTechOver: fullMy.techOver || 0,
         bStyleResPct: (fullMy.bStyleResPct || 0) + zhoutian.styleResPct,
-        traitDef: fullMy.traitDef + zhoutian.traitDef
+        traitDef: fullMy.traitDef + zhoutian.traitDef,
+        skillRed: fullMy.skillRed || 0
       }).expected;
       const oppExpected = oppExpectedRaw;
       const enemyHp = n('ng_bhp');
@@ -13758,7 +13834,7 @@ function ngColumnZhoutianBonus(set) {
 function loadNeigongFromPVE() {
   const map = {
     ng_atk:'pve_atk', ng_skillenh:'pve_skillEnh', ng_traitAtkPct:'pve_traitAtkPct', ng_hit:'pve_hit', ng_crit:'pve_crit', ng_critRatePct:'pve_critRatePct',
-    ng_critdmg:'pve_critdmg', ng_elementatk:'pve_elemAtk', ng_elemBonus:'pve_elemBonus',
+    ng_critdmg:'pve_critdmg', ng_elementatk:'pve_elemAtk', ng_elemBonus:'pve_elemBonus', ng_breachBonus:'pve_breachBonus',
     ng_bossover:'pve_bossOver', ng_ignoreelem:'pve_ignoreElem', ng_breakdef:'pve_breakDef', ng_breakshield:'pve_breakshield',
     ng_bdef:'pve_bdef', ng_bblock:'pve_bblock', ng_bcritres:'pve_bcritres',
     ng_bqishield:'pve_bqishield', ng_belemres:'pve_belemres', ng_bbossres:'pve_bbossdef'
@@ -13777,16 +13853,16 @@ function loadNeigongFromPVE() {
 function loadNeigongFromPVP() {
   const map = {
     ng_atk:'atk_atk', ng_skillenh:'atk_skillEnh', ng_traitAtkPct:'atk_traitAtkPct', ng_hit:'atk_hit', ng_crit:'atk_crit', ng_critRatePct:'atk_critRatePct', ng_critdmg:'atk_critdmg',
-    ng_elementatk:'atk_elemAtk', ng_elemBonus:'atk_elemBonus', ng_styleover:'atk_styleOver',
+    ng_elementatk:'atk_elemAtk', ng_elemBonus:'atk_elemBonus', ng_breachBonus:'atk_breachBonus', ng_styleover:'atk_styleOver',
     ng_ignoreelem:'atk_ignoreElem', ng_breakdef:'atk_breakDef', ng_techover:'atk_techOver', ng_breakshield:'atk_breakshield', ng_stylePct:'atk_stylePct',
     ng_mydef:'atk_bdef', ng_myblock:'atk_bblock', ng_mycritres:'atk_bcritres',
-    ng_myqishield:'atk_bqishield', ng_myelemres:'atk_belemres',
+    ng_myqishield:'atk_bqishield', ng_myskillred:'atk_skillRed', ng_myelemres:'atk_belemres',
     ng_mystyleres:'atk_styleRes', ng_myanticrit:'atk_antiCrit', ng_myTraitDefPct:'atk_traitDefPct', ng_myStyleResPct:'atk_styleResPct', ng_myhp:'atk_hp',
     ng_eatk:'def_atk', ng_eskillenh:'def_skillEnh', ng_eTraitAtkPct:'def_traitAtkPct', ng_ehit:'def_hit', ng_ecrit:'def_crit', ng_ecritRatePct:'def_critRatePct', ng_ecritdmg:'def_critdmg',
-    ng_eelemAtk:'def_elemAtk', ng_eelemBonus:'def_elemBonus', ng_estyleover:'def_styleOver',
+    ng_eelemAtk:'def_elemAtk', ng_eelemBonus:'def_elemBonus', ng_ebreachBonus:'def_breachBonus', ng_estyleover:'def_styleOver',
     ng_eignoreelem:'def_ignoreElem', ng_ebreakdef:'def_breakDef', ng_etechover:'def_techOver', ng_ebreakshield:'def_breakshield', ng_eStylePct:'def_stylePct',
     ng_bdef:'def_bdef', ng_bblock:'def_bblock', ng_bcritres:'def_bcritres',
-    ng_bqishield:'def_bqishield', ng_belemres:'def_belemres',
+    ng_bqishield:'def_bqishield', ng_bskillred:'def_skillRed', ng_belemres:'def_belemres',
     ng_bstyleres:'def_styleRes', ng_banticrit:'def_antiCrit', ng_bTraitDefPct:'def_traitDefPct', ng_bStyleResPct:'def_styleResPct', ng_bhp:'def_hp'
   };
   Object.entries(map).forEach(([dst, src]) => {
@@ -13827,7 +13903,7 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     if (!el) return;
     const add = withBuff && buffKeys[id] ? (buff[buffKeys[id]] || 0) : 0;
     const total = (parseFloat(values[key]) || 0) + add;
-    el.value = Number((key === 'crit' ? critWithJiChuan(total, values.jiChuan) : total).toFixed(6));
+    setInputValue(el, Number((key === 'crit' ? critWithJiChuan(total, values.jiChuan) : total).toFixed(6)));
   });
   const zero = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
   if (mode === 'pvp') {
@@ -13843,7 +13919,7 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     // PVE 模板的「首領克制」存在套裝的 styleOver（和 PVE 頁載入套裝相同）
     write({
       atk: 'ng_atk', skillEnh: 'ng_skillenh', traitAtkPct: 'ng_traitAtkPct', hit: 'ng_hit', crit: 'ng_crit', critRatePct: 'ng_critRatePct', critDmg: 'ng_critdmg',
-      breakShield: 'ng_breakshield', elemAtk: 'ng_elementatk', elemBonus: 'ng_elemBonus', styleOver: 'ng_bossover',
+      breakShield: 'ng_breakshield', elemAtk: 'ng_elementatk', elemBonus: 'ng_elemBonus', breachBonus: 'ng_breachBonus', styleOver: 'ng_bossover',
       ignoreElem: 'ng_ignoreelem', breakDef: 'ng_breakdef', techOver: 'ng_techover',
     }, panel, true);
     write({ bDef: 'ng_bdef', bBlock: 'ng_bblock', bCritRes: 'ng_bcritres', bQiShield: 'ng_bqishield', bElemRes: 'ng_belemres', bBossRes: 'ng_bbossres' }, tpl.enemy, false);
@@ -13857,7 +13933,7 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   enforceNgCls();
   calcNeigong();
   const notes = [`已帶入 ${label} 模板的${kind === 'bare' ? '裸面板' : '數值面板'}與${mode === 'pvp' ? '敵方' : '首領'}，職業標籤也改成模板的`];
-  if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制(%)、防禦特性、流派抵禦(%)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
+  if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制 (小數)、防禦特性、流派抵禦 (小數)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
   if (tpl.buffs.buff || tpl.buffs.tongxin) notes.push(`模板勾的藥、同心一力已直接加進數值${mode === 'pve' ? '（只加我方）' : ''}`);
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
   const multipliers = [panel, mode === 'pvp' ? tpl.enemy : null].some(p => p && (p.lei || p.xinsui));
@@ -14381,14 +14457,14 @@ const TEMPLATE_ENEMY_ZHOUTIAN_KEYS = ['metal', 'wood', 'fire', 'earth'];
 const TEMPLATE_BOSS_KEYS = ['bDef', 'bBlock', 'bCritRes', 'bQiShield', 'bElemRes', 'bBossRes'];
 const TEMPLATE_BOSS_LABELS = { bDef: '防禦力', bBlock: '格檔', bCritRes: '會心抗性', bQiShield: '氣盾', bElemRes: '元素抗性', bBossRes: '首領抵禦' };
 const TEMPLATE_BOSS_BUTTON_ORDER = [5, 0, 4, 1, 2, 3];
+// 順序照遊戲的屬性面板（攻擊欄、防禦欄由上往下）；同一列的數值與百分比相鄰；遊戲面板沒有的欄位放在各段最後
 const TEMPLATE_PANEL_FIELDS = [
-  ['atk', '攻擊'], ['skillEnh', '全技能增強'], ['hit', '命中'], ['crit', '會心'], ['critRatePct', '會心率(%)', '0.1'], ['critDmg', '會心傷害(倍率)', '0.001'],
-  ['breakShield', '破盾'], ['elemAtk', '元素攻擊'], ['elemBonus', '元素傷害加成(小數)', '0.001'], ['styleOver', '流派克制'],
-  ['ignoreElem', '忽視元素抗性'], ['breakDef', '破防'], ['techOver', '技巧克制'], ['traitAtkPct', '攻擊特性(%)', '0.1'],
-  ['lei', '乘區1(%)', '0.1'], ['xinsui', '乘區2(%)', '0.1'], ['stylePct', '流派克制(%)', '0.1'],
-  ['bDef', '防禦力'], ['bBlock', '格檔'], ['bCritRes', '會心抗性'], ['bQiShield', '氣盾'], ['bElemRes', '元素抗性'],
-  ['bStyleRes', '流派抵禦'], ['antiCrit', '抗會傷(倍率)', '0.01'], ['traitDefPct', '防禦特性(%)', '0.1'],
-  ['styleResPct', '流派抵禦(%)', '0.1'], ['hp', '氣血上限'],
+  ['atk', '攻擊'], ['hit', '命中'], ['crit', '會心'], ['critDmg', '會心傷害(倍率)', '0.001'], ['breakShield', '破盾'], ['elemAtk', '元素攻擊'],
+  ['styleOver', '流派克制'], ['stylePct', '流派克制(小數)', '0.001'], ['techOver', '技巧克制'], ['ignoreElem', '忽視元素抗性'], ['breakDef', '破防'], ['skillEnh', '全技能增強'],
+  ['breachBonus', '內功傷害加成(小數)', '0.001'], ['elemBonus', '元素傷害加成(小數)', '0.001'], ['critRatePct', '會心率(小數)', '0.001'],
+  ['traitAtkPct', '攻擊特性(小數)', '0.001'], ['lei', '乘區1(小數)', '0.001'], ['xinsui', '乘區2(小數)', '0.001'],
+  ['bCritRes', '會心抗性'], ['antiCrit', '抗會傷(倍率)', '0.01'], ['bQiShield', '氣盾'], ['bElemRes', '元素抗性'], ['bStyleRes', '流派抵禦'], ['styleResPct', '流派抵禦(小數)', '0.001'],
+  ['skillRed', '技能減免'], ['hp', '氣血上限'], ['bDef', '防禦力'], ['bBlock', '格檔'], ['traitDefPct', '防禦特性(小數)', '0.001'],
 ];
 
 let templateState = null;
@@ -14684,6 +14760,11 @@ function fmtTemplateValue(value) {
   const rounded = Math.round(templateNumber(value) * 1000) / 1000;
   return String(Object.is(rounded, -0) ? 0 : rounded);
 }
+// 模板存百分比（20.3 = 20.3%），面板欄位顯示小數
+function fmtTemplatePanelValue(key, value) {
+  const text = fmtTemplateValue(value);
+  return PCT_FIELD_KEYS.has(key) ? pctToBox(text) : text;
+}
 
 function templateTagText(tags) {
   return isWildcardNg(tags) ? '萬能 × 6' : tags ? tags.map(tag => NG_ELEMENT_LABELS[tag]).join('') : '未補登五行';
@@ -14692,7 +14773,7 @@ function templateTagText(tags) {
 function renderTemplatePanelInputs(mode, side) {
   const panel = getTemplateState()[mode][side];
   return `<div class="form-grid">${TEMPLATE_PANEL_FIELDS.map(([key, label, step]) => `
-    <div class="field"><label>${templateFieldLabel(mode, key, label)}</label><input type="number" id="tpl_${mode}_${side}_${key}" value="${fmtTemplateValue(panel[key])}" ${step ? `step="${step}"` : ''} oninput="setTemplateField('${mode}','${side}','${key}',this.value)"></div>`).join('')}
+    <div class="field"><label>${templateFieldLabel(mode, key, label)}</label><input type="number" id="tpl_${mode}_${side}_${key}" value="${fmtTemplatePanelValue(key, panel[key])}" ${step ? `step="${step}"` : ''} oninput="setTemplateField('${mode}','${side}','${key}',this.value)"></div>`).join('')}
   </div>`;
 }
 
@@ -14813,7 +14894,7 @@ function renderTemplateDerived(mode) {
   if (bareEl) {
     bareEl.innerHTML = `${missingText}${negative.length ? '<div class="tpl-warn">有欄位扣成負數：通常是數值面板沒有包含勾選的某件，或勾錯了</div>' : ''}
       <div class="tpl-bare-grid">${TEMPLATE_PANEL_FIELDS.map(([key, label]) =>
-        `<div${negative.includes(key) ? ' class="neg"' : ''}><span class="tpl-note">${templateFieldLabel(mode, key, label)}</span> ${fmtTemplateValue(bare[key])}</div>`).join('')}</div>`;
+        `<div${negative.includes(key) ? ' class="neg"' : ''}><span class="tpl-note">${templateFieldLabel(mode, key, label)}</span> ${fmtTemplatePanelValue(key, bare[key])}</div>`).join('')}</div>`;
   }
 }
 
@@ -14827,7 +14908,7 @@ function renderTemplatePage() {
 }
 
 function setTemplateField(mode, side, key, value) {
-  getTemplateState()[mode][side][key] = templateNumber(value);
+  getTemplateState()[mode][side][key] = templateNumber(PCT_FIELD_KEYS.has(key) ? boxToPct(value) : value);
   saveTemplates();
   if (side === 'self') renderTemplateDerived(mode);
 }
@@ -15091,7 +15172,7 @@ function templateAttackParams(p, delta) {
   return {
     atk: p.atk + p.skillEnh + delta.atk, hit: p.hit + delta.hit, crit: p.crit + delta.crit, critDmg: p.critDmg,
     jiChuan: p.jiChuan || 0,
-    breakShield: p.breakShield, elemAtk: p.elemAtk + delta.elemAtk, elemBonus: p.elemBonus,
+    breakShield: p.breakShield, elemAtk: p.elemAtk + delta.elemAtk, elemBonus: p.elemBonus, breachBonus: p.breachBonus || 0,
     ignoreElem: p.ignoreElem, breakDef: p.breakDef + delta.breakDef, techOver: p.techOver,
     lei: p.lei, xinsui: p.xinsui, traitAtk: p.traitAtkPct / 100, critRateAdd: (p.critRatePct || 0) / 100,
   };
@@ -15102,7 +15183,7 @@ function templateDefenseParams(p, delta) {
   return {
     bDef: p.bDef + delta.bDef, bBlock: p.bBlock + delta.bBlock, bCritRes: p.bCritRes + delta.bCritRes,
     bQiShield: p.bQiShield, bElemRes: p.bElemRes + delta.bElemRes, bStyleRes: p.bStyleRes, antiCrit: p.antiCrit,
-    oppTechOver: p.techOver, bStyleResPct: p.styleResPct, traitDef: p.traitDefPct / 100,
+    oppTechOver: p.techOver, bStyleResPct: p.styleResPct, traitDef: p.traitDefPct / 100, skillRed: p.skillRed || 0,
   };
 }
 
@@ -15896,7 +15977,7 @@ function ngColumnsSnapshot(fromDom) {
   ng_active.forEach(set => {
     out.vals[set] = NG_ATTR_ROWS.map(row => {
       const el = fromDom ? document.getElementById(`ng_d_${set}_${row.key}`) : null;
-      return el ? (parseFloat(el.value) || 0) : (parseFloat(ng_vals[set]?.[row.key]) || 0);
+      return el ? n(el.id) : (parseFloat(ng_vals[set]?.[row.key]) || 0);
     });
     const nameEl = fromDom ? document.getElementById(`ng_name_${set}`) : null;
     out.names[set] = nameEl ? nameEl.value : (ng_names[set] || '');
@@ -15975,12 +16056,16 @@ const FIELD_RANGE_RULES = [
   { test: key => !key.startsWith('ng_d_') && /crit_?dmg$/i.test(key), max: 10, msg: '會心傷害填倍率，例如 2.049' },
   { test: key => !key.startsWith('ng_d_') && /anti_?crit$/i.test(key), max: 1, msg: '抗會傷填倍率，例如 0.1' },
   { test: key => !key.startsWith('ng_d_') && /elem_?bonus$/i.test(key), max: 2, msg: '元素傷害加成填小數：0.1 = 10%' },
-  { test: key => !key.startsWith('ng_d_') && /(trait(atk|def)pct|stylepct|stylerespct|(^|_)lei|(^|_)xinsui)$/i.test(key), max: 100, msg: '這欄填百分比：10% 填 10' },
+  { test: key => !key.startsWith('ng_d_') && /breach_?bonus$/i.test(key), max: 2, msg: '內功傷害加成填小數：0.1 = 10%' },
+  { test: key => key === 'pct_box' || isPctInputId(key) || PCT_FIELD_KEYS.has(key), max: 1, msg: '這欄填小數：0.1 = 10%' },
 ];
 
 function fieldRangeKey(el) {
   if (el.id) return el.id;
-  const match = String(el.getAttribute?.('oninput') || '').match(/pvpCmpUpdate\(\d+,'(\w+)'/);
+  const handler = String(el.getAttribute?.('oninput') || '');
+  // 周天效果表與詞條試算的百分比框沒有 id，同樣填小數；照舊習慣填 3（3%）會被當成 300%
+  if (el.dataset?.pct || handler.includes('setNgZhoutianEffect(')) return 'pct_box';
+  const match = handler.match(/pvpCmpUpdate\(\d+,'(\w+)'/);
   return match ? match[1] : '';
 }
 
