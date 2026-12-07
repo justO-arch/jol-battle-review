@@ -4754,6 +4754,11 @@
   {"name": "135吸星戒", "data": {"values": {"atk": 0, "skillenh": 0, "hit": 2014, "crit": 0, "critrate": 0, "critdmg": 0, "elemAtk": 0, "bossover": 0, "styleover": 1743, "ignoreelem": 576, "breakdef": 0, "techover": 0, "breakshield": 1125, "def": 0, "block": 424, "critres": 0, "qishield": 0, "elemres": 0, "bossres": 0, "styleres": 0, "anticrit": 0, "hp": 28505, "base_qihai": 0, "base_shenfa": 166, "base_naili": 0, "base_gengu": 0, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "unique_gear", "slot": "ring", "tags": null}}
 ]
 </script>
+<script type="application/json" id="season-gear-20261207">
+[
+  {"name":"137千帆戒","data":{"values":{"atk":0,"hit":2373,"crit":850,"critdmg":0,"breakshield":0,"elemAtk":0,"styleover":0,"bossover":0,"techover":2709,"ignoreelem":732,"breakdef":0,"skillenh":0,"critrate":0,"def":0,"block":749,"critres":0,"anticrit":0,"qishield":0,"elemres":0,"styleres":0,"bossres":0,"hp":31676,"base_qihai":0,"base_shenfa":211,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"unique_gear","slot":"ring","tags":null}}
+]
+</script>
 <script type="application/json" id="season-ng-20261128">
 [
   {"name":"逢虛16300","data":{"values":{"atk":1713.5,"skillenh":0,"hit":0,"crit":0,"critdmg":0,"elemAtk":640,"bossover":503,"styleover":193.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":580.0,"block":221.0,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":193.0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}},
@@ -12980,7 +12985,7 @@ const NG_ATTR_ROWS = [
   { key: 'elemAtk',    label: '元素攻擊',      type: 'atk', amod: k => ({elemAtk: k}),                   step: '1' },
   { key: 'styleover',  label: '流派克制',      type: 'atk', amod: k => ({styleOver: k}),                 step: '1' },
   { key: 'bossover',   label: '首領克制',      type: 'atk', amod: k => ({bossOver: k}),                  step: '1' },
-  { key: 'techover',    label: '技巧克制',      type: 'atk', amod: k => ({techOver: k}),                  step: '1' },
+  { key: 'techover',    label: '技巧克制',      type: 'atk', amod: k => ({techOver: k}), pvpDmod: k => ({oppTechOver: k}), step: '1' },
   { key: 'ignoreelem', label: '忽視元素抗性',  type: 'atk', amod: k => ({ignoreElem: k}),                step: '1' },
   { key: 'breakdef',    label: '破防',          type: 'atk', amod: k => ({breakDef: k}),                  step: '1' },
   { key: 'skillenh',   label: '全技能增強',    type: 'atk', amod: k => ({atk: k}),                       step: '1' },
@@ -13618,22 +13623,26 @@ function calcNeigong() {
         row.key === 'hp' ? converted.hp : 0;
       const d = row.type === 'base' ? raw : raw + conv;
       if (!d) { rowResults.push({ outPct:null, atkEq:null, defPct:null, hpEq:null }); return; }
-      if (row.type === 'atk') {
-        const newAtk = {...myAtk};
-        Object.entries(row.amod(d)).forEach(([k,v]) => newAtk[k] = (newAtk[k]||0)+v);
-        const gain  = getOut(newAtk, oppDef) - baseOut;
-        const outPct = baseOut > 0 ? gain/baseOut*100 : 0;
-        const atkEq  = atk1Gain > 0 ? gain/atk1Gain : 0;
-        rowResults.push({ outPct, atkEq, defPct:null, hpEq:null });
-        sumOut += outPct; sumAtk += atkEq;
-      } else if (row.type === 'def') {
-        const newDef = {...myDef};
-        Object.entries(row.dmod(d)).forEach(([k,v]) => newDef[k] = (newDef[k]||0)+v);
-        const newOppOut = getOut(oppAtk, newDef);
-        const defPct = baseOppOut > 0 ? (baseOppOut - newOppOut)/baseOppOut*100 : 0;
-        const hpEq   = myHp > 0 && newOppOut > 0 ? myHp*(baseOppOut/newOppOut - 1) : 0;
-        rowResults.push({ outPct:null, atkEq:null, defPct, hpEq });
-        sumDef += defPct; sumHp += hpEq;
+      if (row.type === 'atk' || row.type === 'def') {
+        let outPct = null, atkEq = null, defPct = null, hpEq = null;
+        if (row.amod) {
+          const newAtk = {...myAtk};
+          Object.entries(row.amod(d)).forEach(([k,v]) => newAtk[k] = (newAtk[k]||0)+v);
+          const gain = getOut(newAtk, oppDef) - baseOut;
+          outPct = baseOut > 0 ? gain/baseOut*100 : 0;
+          atkEq = atk1Gain > 0 ? gain/atk1Gain : 0;
+          sumOut += outPct; sumAtk += atkEq;
+        }
+        const defenseMod = row.dmod || (isPVP && row.pvpDmod);
+        if (defenseMod) {
+          const newDef = {...myDef};
+          Object.entries(defenseMod(d)).forEach(([k,v]) => newDef[k] = (newDef[k]||0)+v);
+          const newOppOut = getOut(oppAtk, newDef);
+          defPct = baseOppOut > 0 ? (baseOppOut - newOppOut)/baseOppOut*100 : 0;
+          hpEq = myHp > 0 && newOppOut > 0 ? myHp*(baseOppOut/newOppOut - 1) : 0;
+          sumDef += defPct; sumHp += hpEq;
+        }
+        rowResults.push({ outPct, atkEq, defPct, hpEq });
       } else if (row.type === 'hp') {
         const newSurv = baseOppOut > 0 ? (myHp + d)/baseOppOut : 0;
         const defPct  = baseSurv > 0 ? (newSurv/baseSurv - 1)*100 : d > 0 ? 100 : 0;
@@ -16111,6 +16120,7 @@ window.onload = function() {
   importSeasonBatch('gear', 'gear_import_139_bailian', () => JSON.parse(document.getElementById('season-gear-139-bailian').textContent));
   // 11/30 掃描 20261130_0144/004：135 吸星戒（獨珍，破盾依使用者指定登 1125）
   importSeasonBatch('gear', 'gear_import_20261130_xixing', () => JSON.parse(document.getElementById('season-gear-20261130').textContent));
+  importSeasonBatch('gear', 'gear_import_20261207_qianfan', () => JSON.parse(document.getElementById('season-gear-20261207').textContent));
   if (!initSeasonNgInventory()) return;
   // 11/30 掃描 20261130_0051／0144：木灼鋒、逢虛各一、木破霄摧星三顆。
   importSeasonBatch('ng', 'ng_import_20261130_5', () => JSON.parse(document.getElementById('season-ng-20261130').textContent));
