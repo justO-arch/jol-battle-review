@@ -429,7 +429,7 @@
   .diff.positive, .result-item .result-value.diff.positive { color: #1a7c2a; text-shadow: 0 0 6px rgba(26,124,42,0.12); }
   .diff.negative, .result-item .result-value.diff.negative { color: #d93025; text-shadow: 0 0 6px rgba(217,48,37,0.12); }
   .diff.neutral, .result-item .result-value.diff.neutral { color: #666666; }
-  /* PVP 裝備比較「vs 基準」與素問「vs A」的表格數字，沿用內功/裝備比較表的好壞色 */
+  /* PVP 裝備比較「vs 基準」的表格數字，沿用內功/裝備比較表的好壞色 */
   .positive { color: #2e6d8f; }
   .negative { color: #b24842; }
   .neutral { color: #8a7a63; }
@@ -1496,26 +1496,22 @@
     background: linear-gradient(180deg, rgba(255,252,247,0.98), rgba(248,242,232,0.94)) !important;
   }
   #tab-settings .section,
-  #tab-database .section,
-  #tab-metadata .section {
+  #tab-database .section {
     background:
       linear-gradient(180deg, rgba(255,251,244,0.99), rgba(247,238,223,0.94));
   }
   #tab-settings .section-title,
-  #tab-database .section-title,
-  #tab-metadata .section-title {
+  #tab-database .section-title {
     background:
       linear-gradient(90deg, rgba(110, 78, 34, 0.12), rgba(198, 160, 98, 0.2), rgba(110, 78, 34, 0.08));
     color: #5d4425;
   }
   #tab-settings .section-body,
-  #tab-database .section-body,
-  #tab-metadata .section-body {
+  #tab-database .section-body {
     position: relative;
   }
   #tab-settings .section-body::before,
-  #tab-database .section-body::before,
-  #tab-metadata .section-body::before {
+  #tab-database .section-body::before {
     content: '';
     position: absolute;
     inset: 10px;
@@ -1524,14 +1520,12 @@
     pointer-events: none;
   }
   #tab-settings .section-body > *,
-  #tab-database .section-body > *,
-  #tab-metadata .section-body > * {
+  #tab-database .section-body > * {
     position: relative;
     z-index: 1;
   }
   #tab-settings code,
-  #tab-database code,
-  #tab-metadata code {
+  #tab-database code {
     background: rgba(91, 71, 37, 0.08) !important;
     color: #7a5320 !important;
     border-radius: 8px !important;
@@ -1546,8 +1540,7 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.58);
   }
   #tab-settings .formula-note,
-  #tab-database .formula-note,
-  #tab-metadata .formula-note {
+  #tab-database .formula-note {
     background: linear-gradient(180deg, rgba(255,251,245,0.98), rgba(244,234,218,0.9));
   }
   #tab-database [id^="db_list_"] {
@@ -1735,182 +1728,6 @@
   #tab-neigong .section-title span:first-child {
     font-weight: 700;
   }
-  #tab-artifact-tree .artifact-tool-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(330px, 0.9fr);
-    gap: 16px;
-    align-items: start;
-  }
-  .artifact-mode-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .artifact-mode-btn {
-    background: linear-gradient(180deg, rgba(255,252,247,0.98), rgba(243,232,210,0.9));
-    border: 1px solid rgba(168, 122, 47, 0.42);
-    color: #7e5720;
-    padding: 7px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .artifact-mode-btn.active {
-    background: #8b6230;
-    border-color: #8b6230;
-    color: #fffaf1;
-  }
-  .artifact-board-shell {
-    background: rgba(255, 252, 247, 0.76);
-    border: 1px solid rgba(168, 122, 47, 0.16);
-    border-radius: 16px;
-    padding: 12px;
-    overflow: hidden;
-  }
-  .artifact-tree-board {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1240 / 692;
-    min-height: 300px;
-    border-radius: 14px;
-    overflow: hidden;
-    background:
-      linear-gradient(180deg, rgba(15, 22, 30, 0.08), rgba(15, 22, 30, 0.08)),
-      url('assets/calculator/artifact-skill-tree.png') center / contain no-repeat,
-      #1c2a38;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 18px 38px rgba(21,33,44,0.16);
-    cursor: crosshair;
-    user-select: none;
-  }
-  .artifact-edge-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .artifact-edge-layer line {
-    pointer-events: stroke;
-    cursor: pointer;
-    stroke: rgba(255, 236, 178, 0.92);
-    stroke-width: 3.2;
-    filter: drop-shadow(0 0 5px rgba(255, 201, 92, 0.42));
-  }
-  .artifact-edge-layer line.pending-edge {
-    stroke: rgba(121, 192, 255, 0.9);
-    stroke-dasharray: 10 7;
-  }
-  .artifact-edge-layer line.no-prereq-edge {
-    stroke: rgba(188, 197, 208, 0.78);
-    stroke-dasharray: 8 7;
-  }
-  .artifact-edge-layer line.selected-edge {
-    stroke: #79c0ff;
-    stroke-width: 5;
-    filter: drop-shadow(0 0 8px rgba(121, 192, 255, 0.72));
-  }
-  .artifact-node-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .artifact-node {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border: 2px solid rgba(255, 236, 178, 0.96);
-    background: rgba(18, 25, 34, 0.78);
-    color: #fff7df;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: 0 0 0 3px rgba(255, 201, 92, 0.12), 0 0 16px rgba(255, 201, 92, 0.42);
-    cursor: grab;
-    pointer-events: auto;
-  }
-  .artifact-node:hover {
-    border-color: #79c0ff;
-    box-shadow: 0 0 0 4px rgba(121, 192, 255, 0.16), 0 0 18px rgba(121, 192, 255, 0.48);
-  }
-  .artifact-node.selected-node {
-    border-color: #79c0ff;
-    background: rgba(27, 73, 105, 0.92);
-    box-shadow: 0 0 0 5px rgba(121, 192, 255, 0.18), 0 0 20px rgba(121, 192, 255, 0.62);
-  }
-  .artifact-node.pending-node {
-    border-color: #f2cc60;
-    background: rgba(91, 61, 11, 0.94);
-  }
-  .artifact-side-panel {
-    display: grid;
-    gap: 12px;
-  }
-  .artifact-list {
-    max-height: 260px;
-    overflow: auto;
-    border: 1px solid rgba(168, 122, 47, 0.16);
-    border-radius: 12px;
-    background: rgba(255, 252, 247, 0.82);
-  }
-  .artifact-list-item {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border: 0;
-    border-bottom: 1px solid rgba(168, 122, 47, 0.11);
-    background: transparent;
-    color: #3f4d5c;
-    font-family: inherit;
-    font-size: 12px;
-    text-align: left;
-    cursor: pointer;
-  }
-  .artifact-list-item:last-child { border-bottom: 0; }
-  .artifact-list-item:hover,
-  .artifact-list-item.active {
-    background: rgba(255, 244, 221, 0.9);
-    color: #7e5720;
-  }
-  .artifact-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .artifact-form-grid .field.full {
-    grid-column: 1 / -1;
-  }
-  .artifact-export-preview {
-    min-height: 180px;
-    max-height: 320px;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-    font-size: 12px;
-    line-height: 1.5;
-    resize: vertical;
-  }
-  .artifact-validation-list {
-    margin: 0;
-    padding-left: 18px;
-    color: #704b19;
-    font-size: 12px;
-    line-height: 1.8;
-  }
-  @media (max-width: 980px) {
-    #tab-artifact-tree .artifact-tool-layout {
-      grid-template-columns: 1fr;
-    }
-    .artifact-tree-board { min-height: 0; }
-  }
   </style>
 </head>
 <body>
@@ -1925,16 +1742,13 @@
   <button class="tab-btn" onclick="switchTab('pvp')">PVP 攻防計算</button>
   <button class="tab-btn" onclick="switchTab('compare')">PVE 裝備比較</button>
   <button class="tab-btn" onclick="switchTab('pvpcmp')">PVP 裝備比較</button>
-  <button class="tab-btn" onclick="switchTab('suw')">素問治療比較</button>
   <button class="tab-btn" onclick="switchTab('convert')">特效換算</button>
   <button class="tab-btn" onclick="switchTab('neigong')">內功/裝備比較</button>
   <button class="tab-btn" onclick="switchTab('ng-season-reference')">內功賽年對照</button>
   <button class="tab-btn" onclick="switchTab('database')">📦 資料庫</button>
-  <button class="tab-btn" onclick="switchTab('metadata')">補登</button>
   <button class="tab-btn" onclick="switchTab('template')">模板</button>
   <button class="tab-btn" onclick="switchTab('template-compare')">模板比較</button>
   <button class="tab-btn" onclick="switchTab('optimize')">最佳化</button>
-  <button class="tab-btn" onclick="switchTab('artifact-tree')">神器樹標註</button>
   <button class="tab-btn" onclick="switchTab('settings')">⚙ 公式設定</button>
 </div>
 
@@ -2482,143 +2296,6 @@
     </div>
     <div class="section-body" style="overflow-x:auto;">
       <table id="pvpcmp_results_table" class="pvpcmp-results-table" style="width:100%;border-collapse:collapse;min-width:600px;"></table>
-    </div>
-  </div>
-
-</div>
-
-<!-- ==================== TAB: 素問治療比較 ==================== -->
-<div id="tab-suw" class="tab-pane">
-
-  <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
-    <button onclick="saveTabInputs('suw')" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:6px 16px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">儲存此頁</button>
-    <button onclick="resetTabInputs('suw',calcSuWenCompare)" style="background:#ffffff;border:1px solid #d93025;color:#d93025;padding:6px 16px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">恢復預設</button>
-    <span id="suw_saved_msg" style="color:#1a7c2a;font-size:12px;opacity:0;transition:opacity 0.5s;">✓ 已儲存</span>
-  </div>
-
-  <div class="pvp-columns">
-    <div>
-      <div class="pvp-col-title" style="background:#f5f5f5; border:1px solid #1a7c2a; color:#1a7c2a;">素問 A</div>
-      <div class="section">
-        <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <span>A · 治療與防禦面板</span>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-            <button onclick="dbSaveHealer('a')" class="db-btn">存入資料庫</button>
-            <select class="db-sel-healer db-sel" id="db_sel_healer_sw_a"></select>
-            <button onclick="dbLoadHealer('a','db_sel_healer_sw_a')" class="db-btn">← 載入</button>
-          </div>
-        </div>
-        <div class="section-body">
-          <div class="pvpcmp-subtitle">— 治療 —</div>
-          <div class="form-grid">
-            <div class="field"><label>攻擊</label><input type="number" id="sw_a_atk" value="12000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會心</label><input type="number" id="sw_a_crit" value="3000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會傷 (倍率)</label><input type="number" id="sw_a_critDmg" value="1.8" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強數值</label><input type="number" id="sw_a_skillFlat" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強百分比 (小數)</label><input type="number" id="sw_a_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>療強</label><input type="number" id="sw_a_healPower" value="1500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>額外會心率 (小數)</label><input type="number" id="sw_a_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
-          </div>
-          <div class="divider"></div>
-          <div class="pvpcmp-subtitle">— 防禦 —</div>
-          <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="sw_a_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_a_block" value="2556" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會心抗性</label><input type="number" id="sw_a_critRes" value="2325" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_a_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>氣盾</label><input type="number" id="sw_a_qiShield" value="500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>元素抗性</label><input type="number" id="sw_a_elemRes" value="2500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦</label><input type="number" id="sw_a_styleRes" value="7406" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_a_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能減免</label><input type="number" id="sw_a_skillRed" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>氣血上限</label><input type="number" id="sw_a_hp" value="150000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="sw_a_techOver" value="0" oninput="calcSuWenCompare()"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="pvp-col-title" style="background:#f5f5f5; border:1px solid #996600; color:#996600;">素問 B</div>
-      <div class="section">
-        <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <span>B · 治療與防禦面板</span>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-            <button onclick="dbSaveHealer('b')" class="db-btn">存入資料庫</button>
-            <select class="db-sel-healer db-sel" id="db_sel_healer_sw_b"></select>
-            <button onclick="dbLoadHealer('b','db_sel_healer_sw_b')" class="db-btn">← 載入</button>
-          </div>
-        </div>
-        <div class="section-body">
-          <div class="pvpcmp-subtitle">— 治療 —</div>
-          <div class="form-grid">
-            <div class="field"><label>攻擊</label><input type="number" id="sw_b_atk" value="12000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會心</label><input type="number" id="sw_b_crit" value="3000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會傷 (倍率)</label><input type="number" id="sw_b_critDmg" value="1.8" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強數值</label><input type="number" id="sw_b_skillFlat" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能增強百分比 (小數)</label><input type="number" id="sw_b_skillPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>療強</label><input type="number" id="sw_b_healPower" value="1500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>額外會心率 (小數)</label><input type="number" id="sw_b_extraCritRate" value="0.03" step="0.001" oninput="calcSuWenCompare()"></div>
-          </div>
-          <div class="divider"></div>
-          <div class="pvpcmp-subtitle">— 防禦 —</div>
-          <div class="form-grid">
-            <div class="field"><label>防禦力</label><input type="number" id="sw_b_def" value="12030" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>格檔</label><input type="number" id="sw_b_block" value="2556" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>會心抗性</label><input type="number" id="sw_b_critRes" value="2325" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>抗會傷 (倍率)</label><input type="number" id="sw_b_antiCrit" value="0.1" step="0.01" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>氣盾</label><input type="number" id="sw_b_qiShield" value="500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>元素抗性</label><input type="number" id="sw_b_elemRes" value="2500" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦</label><input type="number" id="sw_b_styleRes" value="7406" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>流派抵禦 (小數)</label><input type="number" id="sw_b_styleResPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技能減免</label><input type="number" id="sw_b_skillRed" value="0" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>氣血上限</label><input type="number" id="sw_b_hp" value="150000" oninput="calcSuWenCompare()"></div>
-            <div class="field"><label>技巧克制</label><input type="number" id="sw_b_techOver" value="0" oninput="calcSuWenCompare()"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-      <span>共用對手</span>
-      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-        <button onclick="loadSuWOpponentFromPVP('atk')" class="db-btn">← 從PVP攻方帶入</button>
-        <button onclick="dbSaveSet('sw_opp')" class="db-btn">存入資料庫</button>
-        <select class="db-sel-set db-sel" id="db_sel_set_sw_opp"></select>
-        <button onclick="dbLoadSet('sw_opp','db_sel_set_sw_opp')" class="db-btn">← 載入</button>
-      </div>
-    </div>
-    <div class="section-body">
-      <div class="form-grid">
-        <div class="field"><label>攻擊</label><input type="number" id="sw_opp_atk" value="10697" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>命中</label><input type="number" id="sw_opp_hit" value="2911" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>會心</label><input type="number" id="sw_opp_crit" value="4361" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>會心傷害 (倍率)</label><input type="number" id="sw_opp_critdmg" value="1.693" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>破盾</label><input type="number" id="sw_opp_breakshield" value="389" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>元素攻擊</label><input type="number" id="sw_opp_elemAtk" value="6187" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>流派克制</label><input type="number" id="sw_opp_styleOver" value="6610" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>流派克制 (小數)</label><input type="number" id="sw_opp_stylePct" value="-0.082" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>技巧克制</label><input type="number" id="sw_opp_techOver" value="0" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>忽視元素抗性</label><input type="number" id="sw_opp_ignoreElem" value="2922" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>破防</label><input type="number" id="sw_opp_breakDef" value="5540" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>全技能增強</label><input type="number" id="sw_opp_skillEnh" value="0" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>內功傷害加成 (小數)</label><input type="number" id="sw_opp_breachBonus" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="sw_opp_elemBonus" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>會心率 (小數)</label><input type="number" id="sw_opp_critRatePct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="sw_opp_traitAtkPct" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>乘區1 (小數)</label><input type="number" id="sw_opp_lei" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-        <div class="field"><label>乘區2 (小數)</label><input type="number" id="sw_opp_xinsui" value="0" step="0.001" oninput="calcSuWenCompare()"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">比較結果</div>
-    <div class="section-body" style="overflow-x:auto;">
-      <table id="suw_results_table" class="pvpcmp-results-table" style="width:100%;border-collapse:collapse;min-width:760px;"></table>
-      <div class="formula-note" id="suw_breakdown" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -3561,99 +3238,6 @@
   </section>
 </div>
 
-<!-- ==================== TAB: 補登 ==================== -->
-<div id="tab-metadata" class="tab-pane">
-
-  <div class="section opt-block opt-block-lower" style="margin-bottom:16px;">
-    <div class="section-title">補登說明</div>
-    <div class="section-body">
-      <div class="formula-note" style="margin-bottom:10px;">
-        這頁替資料庫裡的裝備和內功補上分類：裝備要有類別（PVP／PVE／獨珍）與部位，內功要有五行。補好分類的資料才會出現在模板、模板比較與最佳化。
-      </div>
-      <div class="formula-note">
-        打開這頁不會改動資料，按儲存才會寫入。裝備可以在這裡一併改名稱與數值；內功在這裡只改分類，數值請在內功/裝備比較頁載入、修改後用同名存回。
-      </div>
-    </div>
-  </div>
-
-  <div class="section opt-block opt-block-lower" style="margin-bottom:16px;">
-    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <span>補登狀態</span>
-      <button onclick="renderOptimizePage()" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">重新整理</button>
-    </div>
-    <div class="section-body">
-      <div class="results-grid">
-        <div class="result-item"><div class="result-label">資料總數</div><div class="result-value" id="opt_total_count">0</div></div>
-        <div class="result-item"><div class="result-label">待補登</div><div class="result-value" id="opt_pending_count" style="color:#d93025;">0</div></div>
-        <div class="result-item"><div class="result-label">已完成</div><div class="result-value" id="opt_done_count" style="color:#1a7c2a;">0</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <span>待補登資料</span>
-      <button type="button" id="opt_pending_toggle_btn" onclick="toggleOptimizeMetaSection('pending')" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">展開</button>
-    </div>
-    <div class="section-body">
-      <div id="opt_pending_panel" style="display:none;">
-      <div class="formula-note" style="margin-bottom:12px;">
-        系統會先依名稱猜類別與部位，確認後再儲存。裝備可一併修改名稱與數值；內功只存分類。
-      </div>
-      <div id="opt_bulk_panel" style="display:none;border:1px solid #d0d0d0;border-radius:6px;padding:12px;margin-bottom:12px;background:#fbfcfe;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-          <div style="font-size:13px;color:#0055aa;font-weight:bold;">批次補登</div>
-          <div id="opt_bulk_selection_info" style="font-size:12px;color:#666666;">已選 0 筆</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-          <button type="button" onclick="setOptimizePendingSelection(true, 'gear')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選裝備</button>
-          <button type="button" onclick="setOptimizePendingSelection(true, 'ng')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選內功</button>
-          <button type="button" onclick="setOptimizePendingSelection(true)" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選全部</button>
-          <button type="button" onclick="setOptimizePendingSelection(false)" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">清除勾選</button>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end;">
-          <div>
-            <div style="font-size:12px;color:#555555;margin-bottom:4px;">批次類別</div>
-            <select id="opt_bulk_category" onchange="updateOptimizeBulkControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
-          </div>
-          <div id="opt_bulk_slot_wrap">
-            <div style="font-size:12px;color:#555555;margin-bottom:4px;">批次部位</div>
-            <select id="opt_bulk_slot" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
-          </div>
-          <div id="opt_bulk_tags_wrap" style="grid-column:1 / -1;">
-            <div style="font-size:12px;color:#555555;margin-bottom:6px;">批次內功五行標記</div>
-            <div id="opt_bulk_tags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-          </div>
-          <div>
-            <button type="button" onclick="applyOptimizeBulkMeta()" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">套用到勾選資料</button>
-          </div>
-        </div>
-        <div style="margin-top:8px;font-size:12px;color:#666666;">只會套用你有選的欄位；類別、部位、五行留空就不會覆蓋該欄。</div>
-      </div>
-      <div id="opt_pending_empty" style="display:none;color:#1a7c2a;font-size:13px;">目前沒有待補登資料。</div>
-      <div id="opt_pending_list"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section" style="margin-top:16px;">
-    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <span>已補登資料（可修改）</span>
-      <button type="button" id="opt_done_toggle_btn" onclick="toggleOptimizeMetaSection('done')" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">展開</button>
-    </div>
-    <div class="section-body">
-      <div id="opt_done_panel" style="display:none;">
-        <div class="formula-note" style="margin-bottom:12px;">
-          已補好分類的資料列在這裡；裝備可修改名稱、數值、類別與部位，內功只能改分類。
-        </div>
-        <div id="opt_done_empty" style="display:none;color:#666666;font-size:13px;">目前沒有已補登資料。</div>
-        <div id="opt_done_list"></div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
 <!-- ==================== TAB: 模板 ==================== -->
 <div id="tab-template" class="tab-pane">
   <div class="section" style="margin-bottom:16px;">
@@ -3991,7 +3575,7 @@
         從補登完成的內功中選 6 顆。最多可以指定 2 種五行的最低顆數，例如金至少 12、火至少 12。
       </div>
       <div class="formula-note">
-        周天：同五行每 4 個算 1 周天，同五行最多 3 周天，整套最多 7 周天；周天效果照下方「周天效果微調」的數值另外加在面板上（面板不含周天），火的流派克制只影響 PVP 輸出、土只影響 PVP 承傷；排名只看排序指標，不預設周天多的優先。同核心的內功不能重複；可以指定必選的核心類型，結果仍顯示完整名稱。
+        周天：同五行每 4 個算 1 周天，同五行最多 3 周天，整套最多 7 周天；周天效果照公式設定頁「周天效果微調」的數值另外加在面板上（面板不含周天），火的流派克制只影響 PVP 輸出、土只影響 PVP 承傷；排名只看排序指標，不預設周天多的優先。同核心的內功不能重複；可以指定必選的核心類型，結果仍顯示完整名稱。
       </div>
     </div>
   </div>
@@ -4074,19 +3658,6 @@
         <div id="opt_ng_adjust_empty" style="display:none;color:#666666;font-size:12px;margin-top:10px;">目前沒有可設定的已補登內功類型。</div>
         <div id="opt_ng_adjust_list" style="margin-top:12px;max-height:320px;overflow:auto;border:1px solid #d0d0d0;border-radius:6px;background:#fbfcfe;"></div>
       </div>
-    </div>
-  </div>
-
-  <div class="section opt-block opt-block-ng" style="margin-bottom:16px;">
-    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <span>周天效果微調</span>
-      <button type="button" onclick="resetNgZhoutianEffects()" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">恢復預設</button>
-    </div>
-    <div class="section-body">
-      <div class="formula-note" style="margin-bottom:10px;">
-        同五行 4／8／12 顆是一、二、三周天，數字是該級的總值（不逐級累加），填小數（0.1 = 10%）。水不計；木、火的攻擊特性相加；火的流派克制只影響 PVP 輸出，土只影響 PVP 承傷。改了立刻存，內功最佳化、最終最佳化、模板、模板比較與內功/裝備比較的 PVP 整套重算都用這組；已經跑出的最佳化結果要重新執行才會更新。
-      </div>
-      <div id="opt_ng_zhoutian_table" style="overflow:auto;"></div>
     </div>
   </div>
 
@@ -4274,142 +3845,6 @@
         <div id="opt_final_base_note" class="formula-note opt-base-note"></div>
         <div id="opt_final_result_empty" style="color:#666666;font-size:13px;">尚未執行最終最佳化。</div>
         <div id="opt_final_results"></div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- ==================== TAB: 神器樹標註 ==================== -->
-<div id="tab-artifact-tree" class="tab-pane">
-
-  <div class="action-ribbon" style="gap:10px;">
-    <button type="button" onclick="saveArtifactTreeAnnotation()" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 18px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px;">儲存標註</button>
-    <button type="button" onclick="exportArtifactTreeAnnotation()" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:8px 18px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px;">匯出 JSON</button>
-    <button type="button" onclick="importArtifactTreeAnnotation()" style="background:#ffffff;border:1px solid #777777;color:#555555;padding:8px 18px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px;">匯入 JSON</button>
-    <button type="button" onclick="clearArtifactTreeAnnotation()" style="background:#fff7f7;border:1px solid #d93025;color:#b3261e;padding:8px 18px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px;">清空標註</button>
-    <span id="artifact_tree_saved_msg" style="color:#1a7c2a;font-size:12px;opacity:0;transition:opacity 0.5s;">✓ 已儲存</span>
-  </div>
-
-  <div class="section">
-    <div class="section-title">神器技能樹標註工具</div>
-    <div class="section-body">
-      <div class="formula-note" style="margin-top:0;">
-        此頁只負責把截圖轉成結構化資料：節點座標、節點名稱、等級上限、每級消耗、效果文字，以及有方向的前置邊。
-        第一個點選的節點會作為前置，第二個點選的節點會作為後續；最佳化計算會在下一階段才接上。
-      </div>
-    </div>
-  </div>
-
-  <div class="artifact-tool-layout">
-    <div>
-      <div class="section">
-        <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <span>截圖標註板</span>
-          <div class="artifact-mode-bar">
-            <button type="button" id="artifact_mode_select_btn" class="artifact-mode-btn" onclick="setArtifactToolMode('select')">選取</button>
-            <button type="button" id="artifact_mode_node_btn" class="artifact-mode-btn" onclick="setArtifactToolMode('node')">新增節點</button>
-            <button type="button" id="artifact_mode_edge_btn" class="artifact-mode-btn" onclick="setArtifactToolMode('edge')">新增邊</button>
-          </div>
-        </div>
-        <div class="section-body">
-          <div id="artifact_edge_hint" class="formula-note" style="margin:0 0 12px;"></div>
-          <div class="artifact-board-shell">
-            <div id="artifact_tree_board" class="artifact-tree-board"
-              onclick="artifactBoardClick(event)"
-              onmousemove="artifactBoardMouseMove(event)"
-              onmouseup="artifactStopNodeDrag()"
-              onmouseleave="artifactStopNodeDrag()">
-              <svg id="artifact_edge_layer" class="artifact-edge-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
-              <div id="artifact_node_layer" class="artifact-node-layer"></div>
-            </div>
-          </div>
-          <div class="results-grid" style="margin-top:14px;">
-            <div class="result-item"><div class="result-label">節點數</div><div class="result-value" id="artifact_node_count">0</div></div>
-            <div class="result-item"><div class="result-label">邊數</div><div class="result-value" id="artifact_edge_count">0</div></div>
-            <div class="result-item"><div class="result-label">前置邊</div><div class="result-value" id="artifact_prereq_edge_count">0</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">JSON 預覽</div>
-        <div class="section-body">
-          <textarea id="artifact_export_preview" class="artifact-export-preview" readonly></textarea>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            <button type="button" onclick="copyArtifactTreeJson()" class="db-btn">複製 JSON</button>
-            <span style="color:#666666;font-size:12px;">此預覽會轉成後續最佳化器可讀的 nodes / edges 格式。</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="artifact-side-panel">
-      <div class="section">
-        <div class="section-title">目前選取</div>
-        <div class="section-body">
-          <div id="artifact_selection_empty" class="formula-note" style="margin-top:0;">尚未選取節點或邊。</div>
-
-          <div id="artifact_node_form" style="display:none;">
-            <div class="artifact-form-grid">
-              <div class="field"><label>節點 ID</label><input type="text" id="artifact_node_id" readonly></div>
-              <div class="field"><label>節點名稱</label><input type="text" id="artifact_node_name" oninput="updateArtifactSelectedNode('name',this.value)"></div>
-              <div class="field"><label>目前等級</label><input type="number" id="artifact_node_current_level" min="0" step="1" oninput="updateArtifactSelectedNode('currentLevel',this.value)"></div>
-              <div class="field"><label>等級上限</label><input type="number" id="artifact_node_max_level" min="1" step="1" oninput="updateArtifactSelectedNode('maxLevel',this.value)"></div>
-              <div class="field"><label>X 座標 %</label><input type="number" id="artifact_node_x" min="0" max="100" step="0.1" oninput="updateArtifactSelectedNode('xPercent',this.value)"></div>
-              <div class="field"><label>Y 座標 %</label><input type="number" id="artifact_node_y" min="0" max="100" step="0.1" oninput="updateArtifactSelectedNode('yPercent',this.value)"></div>
-              <div class="field full"><label>每級消耗（逗號分隔）</label><input type="text" id="artifact_node_cost_text" placeholder="例如 1,1,2,2,3" oninput="updateArtifactSelectedNode('costText',this.value)"></div>
-              <div class="field full"><label>效果文字</label><textarea id="artifact_node_effects_text" rows="4" placeholder="例如：會心 +30；滿級額外提升..." oninput="updateArtifactSelectedNode('effectsText',this.value)"></textarea></div>
-              <div class="field full"><label>效果 JSON（可選）</label><textarea id="artifact_node_effects_json" rows="4" placeholder='例如 {"crit":[20,45,75]}' oninput="updateArtifactSelectedNode('effectsJson',this.value)"></textarea></div>
-              <div class="field full"><label>備註</label><textarea id="artifact_node_notes" rows="3" oninput="updateArtifactSelectedNode('notes',this.value)"></textarea></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-              <button type="button" onclick="duplicateArtifactSelectedNode()" class="db-btn">複製節點</button>
-              <button type="button" onclick="deleteArtifactSelectedNode()" style="background:#fff7f7;border:1px solid #d93025;color:#b3261e;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:12px;">刪除節點</button>
-            </div>
-          </div>
-
-          <div id="artifact_edge_form" style="display:none;">
-            <div class="artifact-form-grid">
-              <div class="field full"><label>邊 ID</label><input type="text" id="artifact_edge_id" readonly></div>
-              <div class="field"><label>前置節點</label><select id="artifact_edge_from" onchange="updateArtifactSelectedEdge('from',this.value)"></select></div>
-              <div class="field"><label>後續節點</label><select id="artifact_edge_to" onchange="updateArtifactSelectedEdge('to',this.value)"></select></div>
-              <div class="field"><label>前置關係</label>
-                <select id="artifact_edge_is_prereq" onchange="updateArtifactSelectedEdge('isPrerequisite',this.value)">
-                  <option value="true">是</option>
-                  <option value="false">否，只是畫面連線</option>
-                </select>
-              </div>
-              <div class="field"><label>所需前置等級</label><input type="number" id="artifact_edge_required_level" min="0" step="1" oninput="updateArtifactSelectedEdge('requiredLevel',this.value)"></div>
-              <div class="field full"><label>備註</label><textarea id="artifact_edge_notes" rows="3" oninput="updateArtifactSelectedEdge('notes',this.value)"></textarea></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-              <button type="button" onclick="swapArtifactSelectedEdge()" class="db-btn">交換方向</button>
-              <button type="button" onclick="deleteArtifactSelectedEdge()" style="background:#fff7f7;border:1px solid #d93025;color:#b3261e;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:12px;">刪除邊</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">節點清單</div>
-        <div class="section-body">
-          <div id="artifact_node_list" class="artifact-list"></div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">邊清單</div>
-        <div class="section-body">
-          <div id="artifact_edge_list" class="artifact-list"></div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">資料檢查</div>
-        <div class="section-body">
-          <div id="artifact_validation_summary" class="formula-note" style="margin-top:0;"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -4605,6 +4040,19 @@
     </div>
   </div>
 
+  <div class="section" style="margin-bottom:16px;">
+    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span>周天效果微調</span>
+      <button type="button" onclick="resetNgZhoutianEffects()" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">恢復預設</button>
+    </div>
+    <div class="section-body">
+      <div class="formula-note" style="margin-bottom:10px;">
+        同五行 4／8／12 顆是一、二、三周天，數字是該級的總值（不逐級累加），填小數（0.1 = 10%）。水不計；木、火的攻擊特性相加；火的流派克制只影響 PVP 輸出，土只影響 PVP 承傷。改了立刻存，內功最佳化、最終最佳化、模板、模板比較與內功/裝備比較的 PVP 整套重算都用這組；已經跑出的最佳化結果要重新執行才會更新。
+      </div>
+      <div id="opt_ng_zhoutian_table" style="overflow:auto;"></div>
+    </div>
+  </div>
+
   <!-- Formula Display -->
   <div class="section">
     <div class="section-title">公式說明（唯讀）</div>
@@ -4644,7 +4092,7 @@
     <div class="section-body" style="color:#666666;font-size:13px;line-height:1.8;">
       在各頁面的屬性欄位旁點「<span style="color:#0066cc;">存入資料庫</span>」即可儲存當前數值。<br>
       點「<span style="color:#0066cc;">← 載入</span>」按鈕時先從下拉選單選擇名稱再點按鈕。<br>
-      四種類型（套裝 / 素問套裝 / 裝備配置 / 內功配置）彼此獨立；其中套裝與素問套裝最多 60 筆，裝備配置上限 100 筆，內功配置上限 200 筆。<br>
+      三種類型（套裝 / 裝備配置 / 內功配置）彼此獨立；套裝最多 60 筆，裝備配置上限 100 筆，內功配置上限 200 筆。<br>
       想給別人一筆裝備、內功或套裝：按那一筆的「分享碼」複製，對方按下方「貼上分享碼」匯入，不用匯出整份備份。
       <div style="margin-top:8px;"><button onclick="importDBShareCode()" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:6px 14px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px;">貼上分享碼</button></div>
     </div>
@@ -4658,6 +4106,95 @@
     </div>
   </section>
 
+  <div class="section opt-block opt-block-lower" style="margin-bottom:16px;">
+    <div class="section-title">補登說明</div>
+    <div class="section-body">
+      <div class="formula-note" style="margin-bottom:10px;">
+        這一區替資料庫裡的裝備和內功補上分類：裝備要有類別（PVP／PVE／獨珍）與部位，內功要有五行。補好分類的資料才會出現在模板、模板比較與最佳化。
+      </div>
+      <div class="formula-note">
+        展開清單不會改動資料，按儲存才會寫入。裝備可以在這裡一併改名稱與數值；內功在這裡只改分類，數值請在內功/裝備比較頁載入、修改後用同名存回。
+      </div>
+    </div>
+  </div>
+
+  <div class="section opt-block opt-block-lower" style="margin-bottom:16px;">
+    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span>補登狀態</span>
+      <button onclick="renderOptimizePage()" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">重新整理</button>
+    </div>
+    <div class="section-body">
+      <div class="results-grid">
+        <div class="result-item"><div class="result-label">資料總數</div><div class="result-value" id="opt_total_count">0</div></div>
+        <div class="result-item"><div class="result-label">待補登</div><div class="result-value" id="opt_pending_count" style="color:#d93025;">0</div></div>
+        <div class="result-item"><div class="result-label">已完成</div><div class="result-value" id="opt_done_count" style="color:#1a7c2a;">0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span>待補登資料</span>
+      <button type="button" id="opt_pending_toggle_btn" onclick="toggleOptimizeMetaSection('pending')" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">展開</button>
+    </div>
+    <div class="section-body">
+      <div id="opt_pending_panel" style="display:none;">
+      <div class="formula-note" style="margin-bottom:12px;">
+        系統會先依名稱猜類別與部位，確認後再儲存。裝備可一併修改名稱與數值；內功只存分類。
+      </div>
+      <div id="opt_bulk_panel" style="display:none;border:1px solid #d0d0d0;border-radius:6px;padding:12px;margin-bottom:12px;background:#fbfcfe;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="font-size:13px;color:#0055aa;font-weight:bold;">批次補登</div>
+          <div id="opt_bulk_selection_info" style="font-size:12px;color:#666666;">已選 0 筆</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <button type="button" onclick="setOptimizePendingSelection(true, 'gear')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選裝備</button>
+          <button type="button" onclick="setOptimizePendingSelection(true, 'ng')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選內功</button>
+          <button type="button" onclick="setOptimizePendingSelection(true)" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">全選全部</button>
+          <button type="button" onclick="setOptimizePendingSelection(false)" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">清除勾選</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end;">
+          <div>
+            <div style="font-size:12px;color:#555555;margin-bottom:4px;">批次類別</div>
+            <select id="opt_bulk_category" onchange="updateOptimizeBulkControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
+          </div>
+          <div id="opt_bulk_slot_wrap">
+            <div style="font-size:12px;color:#555555;margin-bottom:4px;">批次部位</div>
+            <select id="opt_bulk_slot" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
+          </div>
+          <div id="opt_bulk_tags_wrap" style="grid-column:1 / -1;">
+            <div style="font-size:12px;color:#555555;margin-bottom:6px;">批次內功五行標記</div>
+            <div id="opt_bulk_tags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div>
+            <button type="button" onclick="applyOptimizeBulkMeta()" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">套用到勾選資料</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:#666666;">只會套用你有選的欄位；類別、部位、五行留空就不會覆蓋該欄。</div>
+      </div>
+      <div id="opt_pending_empty" style="display:none;color:#1a7c2a;font-size:13px;">目前沒有待補登資料。</div>
+      <div id="opt_pending_list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:16px;">
+    <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span>已補登資料（可修改）</span>
+      <button type="button" id="opt_done_toggle_btn" onclick="toggleOptimizeMetaSection('done')" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">展開</button>
+    </div>
+    <div class="section-body">
+      <div id="opt_done_panel" style="display:none;">
+        <div class="formula-note" style="margin-bottom:12px;">
+          已補好分類的資料列在這裡；裝備可修改名稱、數值、類別與部位，內功只能改分類。
+        </div>
+        <div id="opt_done_empty" style="display:none;color:#666666;font-size:13px;">目前沒有已補登資料。</div>
+        <div id="opt_done_list"></div>
+      </div>
+    </div>
+  </div>
+
+
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start;">
 
     <!-- 套裝 -->
@@ -4669,18 +4206,6 @@
       <div class="section-body">
         <div id="db_list_set" style="border:1px solid #d0d0d0;border-radius:4px;min-height:60px;"></div>
         <div style="color:#666666;font-size:12px;margin-top:8px;">儲存欄位：完整攻防面板</div>
-      </div>
-    </div>
-
-    <!-- 素問套裝 -->
-    <div class="section">
-      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>素問套裝</span>
-        <span id="db_count_healer" style="color:#666666;font-size:12px;">0/60</span>
-      </div>
-      <div class="section-body">
-        <div id="db_list_healer" style="border:1px solid #d0d0d0;border-radius:4px;min-height:60px;"></div>
-        <div style="color:#666666;font-size:12px;margin-top:8px;">儲存欄位：治療面板 + 防禦面板</div>
       </div>
     </div>
 
@@ -5054,7 +4579,6 @@ const PVE_BOSSES = [
   { name: '六道冥途・苦海・普通', def: 45910, block: 8930, critRes: 8930, qiShield: 0, elemRes: 8930, bossRes: 44950 }
 ];
 
-const SUWEN_HEAL_BASE = 2868;
 // 攻克括號內的固定基底：2026-12-05 用兩組 PVP 面板的元素占比反推（第一組要 4467～4601、第二組 4345～4463），取交會的 4465；PVE 依使用者決定用同一個值
 const PVP_BREACH_BASE = 4465;
 const PVE_BREACH_BASE = 4465;
@@ -5083,16 +4607,16 @@ function shiftDecimalString(value, places) {
 function pctToBox(value) { return shiftDecimalString(value, -2); }
 function boxToPct(value) { return shiftDecimalString(value, 2); }
 const PCT_INPUT_IDS = new Set([
-  'pve_critRatePct', 'atk_critRatePct', 'def_critRatePct', 'cmp_a_critRatePct', 'cmp_b_critRatePct', 'pvpcmp_ocritRatePct', 'sw_opp_critRatePct',
+  'pve_critRatePct', 'atk_critRatePct', 'def_critRatePct', 'cmp_a_critRatePct', 'cmp_b_critRatePct', 'pvpcmp_ocritRatePct',
   'mgn_critRatePct', 'mgn_ecritRatePct', 'ng_critRatePct', 'ng_ecritRatePct',
-  'pve_traitAtkPct', 'atk_traitAtkPct', 'def_traitAtkPct', 'cmp_a_traitAtkPct', 'cmp_b_traitAtkPct', 'pvpcmp_otraitAtkPct', 'sw_opp_traitAtkPct',
+  'pve_traitAtkPct', 'atk_traitAtkPct', 'def_traitAtkPct', 'cmp_a_traitAtkPct', 'cmp_b_traitAtkPct', 'pvpcmp_otraitAtkPct',
   'mgn_traitAtkPct', 'mgn_eTraitAtkPct', 'ng_traitAtkPct', 'ng_eTraitAtkPct',
   'atk_traitDefPct', 'def_traitDefPct', 'pvpcmp_otraitDefPct', 'mgn_myTraitDefPct', 'mgn_bTraitDefPct', 'ng_myTraitDefPct', 'ng_bTraitDefPct',
-  'pve_lei', 'atk_lei', 'def_lei', 'cmp_a_lei', 'cmp_b_lei', 'pvpcmp_olei', 'sw_opp_lei',
-  'pve_xinsui', 'atk_xinsui', 'def_xinsui', 'cmp_a_xinsui', 'cmp_b_xinsui', 'pvpcmp_oxinsui', 'sw_opp_xinsui',
-  'atk_stylePct', 'def_stylePct', 'pvpcmp_ostylePct', 'sw_opp_stylePct', 'ng_stylePct', 'ng_eStylePct',
+  'pve_lei', 'atk_lei', 'def_lei', 'cmp_a_lei', 'cmp_b_lei', 'pvpcmp_olei',
+  'pve_xinsui', 'atk_xinsui', 'def_xinsui', 'cmp_a_xinsui', 'cmp_b_xinsui', 'pvpcmp_oxinsui',
+  'atk_stylePct', 'def_stylePct', 'pvpcmp_ostylePct', 'ng_stylePct', 'ng_eStylePct',
   'pve_bossOverPct', 'cmp_a_bossOverPct', 'cmp_b_bossOverPct',
-  'atk_styleResPct', 'def_styleResPct', 'pvpcmp_bstyleresPct', 'sw_a_styleResPct', 'sw_b_styleResPct', 'ng_myStyleResPct', 'ng_bStyleResPct',
+  'atk_styleResPct', 'def_styleResPct', 'pvpcmp_bstyleresPct', 'ng_myStyleResPct', 'ng_bStyleResPct',
 ]);
 // 沒有固定 id 的百分比欄位（模板欄位、PVP 裝備比較各套裝欄位）用欄位鍵判斷；內功屬性列的會心率是 ng_d_<欄>_critrate
 const PCT_FIELD_KEYS = new Set(['critRatePct', 'traitAtkPct', 'traitDefPct', 'lei', 'xinsui', 'stylePct', 'styleResPct', 'bossOverPct']);
@@ -5564,42 +5088,6 @@ function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
   const elemPct = base > 0 ? elemDmg / base : 0;
   const elemPen = C.aElem / (Math.max(0, bElemRes - ignoreElem) + C.aElem);
   return { qiRem, pen, critRate, hitRate, elemDmg, breachDmg, base, elemPct, elemPen, expected };
-}
-
-const SUWEN_HEAL_CRIT_NUM_A = 101.00;
-const SUWEN_HEAL_CRIT_NUM_B = 1641.38;
-const SUWEN_HEAL_CRIT_DEN_C = 5606;
-
-function calcSuWenHealCritRate(crit, extraCritRate=0) {
-  const fitted = ((SUWEN_HEAL_CRIT_NUM_A * crit + SUWEN_HEAL_CRIT_NUM_B) / (crit + SUWEN_HEAL_CRIT_DEN_C)) * 0.01;
-  return Math.min(1, Math.max(0, fitted + extraCritRate));
-}
-
-function calcSuWenHealExpected(params) {
-  const {atk, healPower, crit, critDmg, skillFlat=0, skillPct=0, extraCritRate=0} = params;
-  const healCritRate = calcSuWenHealCritRate(crit, extraCritRate);
-  const baseHeal = ((atk + skillFlat) * 0.6) + healPower + SUWEN_HEAL_BASE;
-  const critMultiplier = 1 + ((critDmg - 1) / 2) * healCritRate;
-  const expected = baseHeal * critMultiplier * (1 + skillPct);
-  return { healCritRate, baseHeal, critMultiplier, expected };
-}
-
-function calcSuWenAgainstOpponent(healer, opponent) {
-  const heal = calcSuWenHealExpected(healer);
-  const incoming = calcPVPSideExpected(opponent, {
-    bDef: healer.def,
-    bBlock: healer.block,
-    bCritRes: healer.critRes,
-    bQiShield: healer.qiShield,
-    bElemRes: healer.elemRes,
-    bStyleRes: healer.styleRes,
-    antiCrit: healer.antiCrit,
-    oppTechOver: healer.techOver,
-    bStyleResPct: healer.styleResPct,
-    skillRed: healer.skillRed || 0,
-  });
-  const hitsCanTake = incoming.expected > 0 && healer.hp > 0 ? healer.hp / incoming.expected : Infinity;
-  return { heal, incoming, hitsCanTake };
 }
 
 function breakdownText(r, mode) {
@@ -6146,667 +5634,6 @@ function revealActiveTab(activeBtn) {
   }
 }
 
-// ===================== TAB: 神器樹標註 =====================
-const ARTIFACT_TREE_VERSION = 1;
-const ARTIFACT_TREE_IMAGE = {
-  src: 'assets/calculator/artifact-skill-tree.png',
-  width: 1240,
-  height: 692
-};
-
-let artifactToolMode = 'select';
-let artifactSelected = { type: null, id: null };
-let artifactPendingEdgeFrom = null;
-let artifactDraggingNodeId = null;
-let artifactTreeData = createDefaultArtifactTreeData();
-
-function getArtifactTreeStorageKey() {
-  return `${STORAGE_KEY}_artifact_tree_annotation`;
-}
-
-function createDefaultArtifactTreeData() {
-  return {
-    version: ARTIFACT_TREE_VERSION,
-    image: { ...ARTIFACT_TREE_IMAGE },
-    nodes: [],
-    edges: []
-  };
-}
-
-function clampArtifactCoord(v) {
-  const n = parseFloat(v);
-  if (!Number.isFinite(n)) return 0;
-  return Math.max(0, Math.min(1, n));
-}
-
-function normalizeArtifactNode(raw, fallbackIndex) {
-  const src = raw && typeof raw === 'object' ? raw : {};
-  const id = String(src.id || `node_${String(fallbackIndex + 1).padStart(2, '0')}`).trim();
-  const maxLevel = Math.max(1, parseInt(src.maxLevel ?? src.max_level ?? 1, 10) || 1);
-  const currentLevel = Math.max(0, Math.min(maxLevel, parseInt(src.currentLevel ?? src.current_level ?? 0, 10) || 0));
-  const costText = src.costText !== undefined
-    ? String(src.costText)
-    : (Array.isArray(src.costByLevel) ? src.costByLevel.join(',') : '');
-  return {
-    id,
-    name: String(src.name || ''),
-    x: clampArtifactCoord(src.x ?? 0.5),
-    y: clampArtifactCoord(src.y ?? 0.5),
-    currentLevel,
-    maxLevel,
-    costText,
-    effectsText: String(src.effectsText ?? src.effects_text ?? ''),
-    effectsJson: src.effectsJson !== undefined
-      ? String(src.effectsJson)
-      : (src.effectData !== undefined ? JSON.stringify(src.effectData, null, 2) : ''),
-    notes: String(src.notes || '')
-  };
-}
-
-function normalizeArtifactEdge(raw, fallbackIndex, validNodeIds) {
-  const src = raw && typeof raw === 'object' ? raw : {};
-  const id = String(src.id || `edge_${String(fallbackIndex + 1).padStart(2, '0')}`).trim();
-  const from = String(src.from || '').trim();
-  const to = String(src.to || '').trim();
-  if (!from || !to || !validNodeIds.has(from) || !validNodeIds.has(to) || from === to) return null;
-  return {
-    id,
-    from,
-    to,
-    isPrerequisite: src.isPrerequisite !== false && src.is_prerequisite !== false,
-    requiredLevel: Math.max(0, parseInt(src.requiredLevel ?? src.required_level ?? 1, 10) || 0),
-    notes: String(src.notes || '')
-  };
-}
-
-function normalizeArtifactTreeData(raw) {
-  const base = createDefaultArtifactTreeData();
-  if (!raw || typeof raw !== 'object') return base;
-  const seenNodeIds = new Set();
-  const nodes = [];
-  (Array.isArray(raw.nodes) ? raw.nodes : []).forEach((rawNode, idx) => {
-    const node = normalizeArtifactNode(rawNode, idx);
-    if (!node.id || seenNodeIds.has(node.id)) return;
-    seenNodeIds.add(node.id);
-    nodes.push(node);
-  });
-  const seenEdgeIds = new Set();
-  const seenEdgePairs = new Set();
-  const edges = [];
-  (Array.isArray(raw.edges) ? raw.edges : []).forEach((rawEdge, idx) => {
-    const edge = normalizeArtifactEdge(rawEdge, idx, seenNodeIds);
-    if (!edge || seenEdgeIds.has(edge.id)) return;
-    const pairKey = `${edge.from}->${edge.to}`;
-    if (seenEdgePairs.has(pairKey)) return;
-    seenEdgeIds.add(edge.id);
-    seenEdgePairs.add(pairKey);
-    edges.push(edge);
-  });
-  return {
-    version: ARTIFACT_TREE_VERSION,
-    image: { ...ARTIFACT_TREE_IMAGE },
-    nodes,
-    edges
-  };
-}
-
-function loadArtifactTreeAnnotation() {
-  try {
-    artifactTreeData = normalizeArtifactTreeData(JSON.parse(localStorage.getItem(getArtifactTreeStorageKey()) || 'null'));
-  } catch(e) {
-    artifactTreeData = createDefaultArtifactTreeData();
-  }
-}
-
-function persistArtifactTreeAnnotation(showMessage = false) {
-  try {
-    localStorage.setItem(getArtifactTreeStorageKey(), JSON.stringify(artifactTreeData));
-    if (showMessage) {
-      const msg = document.getElementById('artifact_tree_saved_msg');
-      if (msg) { msg.style.opacity = '1'; setTimeout(() => msg.style.opacity = '0', 2000); }
-    }
-  } catch(e) {
-    if (showMessage) alert('儲存失敗，可能是瀏覽器本地儲存空間已滿。');
-  }
-}
-
-function saveArtifactTreeAnnotation() {
-  persistArtifactTreeAnnotation(true);
-  renderArtifactTreeAnnotator();
-}
-
-function getArtifactNode(id) {
-  return artifactTreeData.nodes.find(node => node.id === id) || null;
-}
-
-function getArtifactEdge(id) {
-  return artifactTreeData.edges.find(edge => edge.id === id) || null;
-}
-
-function getArtifactNodeLabel(id) {
-  const node = getArtifactNode(id);
-  if (!node) return id || '';
-  return node.name ? `${node.id} ${node.name}` : node.id;
-}
-
-function getNextArtifactId(prefix, items) {
-  const used = new Set(items.map(item => item.id));
-  let i = 1;
-  let id = `${prefix}_${String(i).padStart(2, '0')}`;
-  while (used.has(id)) {
-    i += 1;
-    id = `${prefix}_${String(i).padStart(2, '0')}`;
-  }
-  return id;
-}
-
-function setArtifactToolMode(mode) {
-  artifactToolMode = ['select', 'node', 'edge'].includes(mode) ? mode : 'select';
-  artifactPendingEdgeFrom = null;
-  artifactDraggingNodeId = null;
-  renderArtifactTreeAnnotator();
-}
-
-function artifactBoardClick(evt) {
-  if (artifactToolMode !== 'node') return;
-  const board = document.getElementById('artifact_tree_board');
-  if (!board || !evt) return;
-  if (evt.target?.closest && evt.target.closest('.artifact-node')) return;
-  const rect = board.getBoundingClientRect();
-  const x = clampArtifactCoord((evt.clientX - rect.left) / rect.width);
-  const y = clampArtifactCoord((evt.clientY - rect.top) / rect.height);
-  const node = {
-    id: getNextArtifactId('node', artifactTreeData.nodes),
-    name: '',
-    x,
-    y,
-    currentLevel: 0,
-    maxLevel: 1,
-    costText: '',
-    effectsText: '',
-    effectsJson: '',
-    notes: ''
-  };
-  artifactTreeData.nodes.push(node);
-  artifactSelected = { type: 'node', id: node.id };
-  artifactPendingEdgeFrom = null;
-  persistArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
-}
-
-function selectArtifactNode(id, evt) {
-  if (evt) {
-    evt.preventDefault();
-    evt.stopPropagation();
-  }
-  if (!getArtifactNode(id)) return;
-  if (artifactToolMode === 'edge') {
-    if (!artifactPendingEdgeFrom) {
-      artifactPendingEdgeFrom = id;
-      artifactSelected = { type: 'node', id };
-      renderArtifactTreeAnnotator();
-      return;
-    }
-    if (artifactPendingEdgeFrom !== id) {
-      const edge = addArtifactEdge(artifactPendingEdgeFrom, id);
-      artifactPendingEdgeFrom = null;
-      artifactSelected = edge ? { type: 'edge', id: edge.id } : { type: 'node', id };
-      persistArtifactTreeAnnotation();
-      renderArtifactTreeAnnotator();
-      return;
-    }
-    artifactPendingEdgeFrom = null;
-  }
-  artifactSelected = { type: 'node', id };
-  renderArtifactTreeAnnotator();
-}
-
-function startArtifactNodeDrag(id, evt) {
-  if (artifactToolMode === 'edge') return;
-  if (evt) {
-    evt.preventDefault();
-    evt.stopPropagation();
-  }
-  if (!getArtifactNode(id)) return;
-  artifactDraggingNodeId = id;
-  artifactSelected = { type: 'node', id };
-  renderArtifactTreeAnnotator();
-}
-
-function artifactBoardMouseMove(evt) {
-  if (!artifactDraggingNodeId || !evt) return;
-  const node = getArtifactNode(artifactDraggingNodeId);
-  const board = document.getElementById('artifact_tree_board');
-  if (!node || !board) return;
-  const rect = board.getBoundingClientRect();
-  node.x = clampArtifactCoord((evt.clientX - rect.left) / rect.width);
-  node.y = clampArtifactCoord((evt.clientY - rect.top) / rect.height);
-  updateArtifactNodeFormPosition(node);
-  renderArtifactBoard();
-  renderArtifactLists();
-  renderArtifactExportPreview();
-}
-
-function artifactStopNodeDrag() {
-  if (!artifactDraggingNodeId) return;
-  artifactDraggingNodeId = null;
-  persistArtifactTreeAnnotation();
-}
-
-function addArtifactEdge(from, to) {
-  const existing = artifactTreeData.edges.find(edge => edge.from === from && edge.to === to);
-  if (existing) return existing;
-  const edge = {
-    id: getNextArtifactId('edge', artifactTreeData.edges),
-    from,
-    to,
-    isPrerequisite: true,
-    requiredLevel: 1,
-    notes: ''
-  };
-  artifactTreeData.edges.push(edge);
-  return edge;
-}
-
-function selectArtifactEdge(id, evt) {
-  if (evt) {
-    evt.preventDefault();
-    evt.stopPropagation();
-  }
-  if (!getArtifactEdge(id)) return;
-  artifactSelected = { type: 'edge', id };
-  artifactPendingEdgeFrom = null;
-  renderArtifactTreeAnnotator();
-}
-
-function updateArtifactSelectedNode(field, value) {
-  if (artifactSelected.type !== 'node') return;
-  const node = getArtifactNode(artifactSelected.id);
-  if (!node) return;
-  if (field === 'currentLevel') node.currentLevel = Math.max(0, parseInt(value, 10) || 0);
-  else if (field === 'maxLevel') node.maxLevel = Math.max(1, parseInt(value, 10) || 1);
-  else if (field === 'xPercent') node.x = clampArtifactCoord((parseFloat(value) || 0) / 100);
-  else if (field === 'yPercent') node.y = clampArtifactCoord((parseFloat(value) || 0) / 100);
-  else if (['name','costText','effectsText','effectsJson','notes'].includes(field)) node[field] = String(value ?? '');
-  if (node.currentLevel > node.maxLevel) node.currentLevel = node.maxLevel;
-  persistArtifactTreeAnnotation();
-  renderArtifactDerivedViews();
-}
-
-function updateArtifactSelectedEdge(field, value) {
-  if (artifactSelected.type !== 'edge') return;
-  const edge = getArtifactEdge(artifactSelected.id);
-  if (!edge) return;
-  if (field === 'from' || field === 'to') {
-    const next = String(value || '');
-    if (!getArtifactNode(next)) return;
-    if (field === 'from' && next === edge.to) return;
-    if (field === 'to' && next === edge.from) return;
-    edge[field] = next;
-  } else if (field === 'isPrerequisite') {
-    edge.isPrerequisite = value === true || value === 'true';
-  } else if (field === 'requiredLevel') {
-    edge.requiredLevel = Math.max(0, parseInt(value, 10) || 0);
-  } else if (field === 'notes') {
-    edge.notes = String(value ?? '');
-  }
-  persistArtifactTreeAnnotation();
-  renderArtifactDerivedViews();
-}
-
-function duplicateArtifactSelectedNode() {
-  if (artifactSelected.type !== 'node') return;
-  const node = getArtifactNode(artifactSelected.id);
-  if (!node) return;
-  const copy = {
-    ...node,
-    id: getNextArtifactId('node', artifactTreeData.nodes),
-    name: node.name ? `${node.name} 複本` : '',
-    x: clampArtifactCoord(node.x + 0.025),
-    y: clampArtifactCoord(node.y + 0.025)
-  };
-  artifactTreeData.nodes.push(copy);
-  artifactSelected = { type: 'node', id: copy.id };
-  persistArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
-}
-
-function deleteArtifactSelectedNode() {
-  if (artifactSelected.type !== 'node') return;
-  const node = getArtifactNode(artifactSelected.id);
-  if (!node) return;
-  if (!confirm(`刪除節點 ${node.id}？相關邊也會一起移除。`)) return;
-  artifactTreeData.nodes = artifactTreeData.nodes.filter(item => item.id !== node.id);
-  artifactTreeData.edges = artifactTreeData.edges.filter(edge => edge.from !== node.id && edge.to !== node.id);
-  artifactSelected = { type: null, id: null };
-  artifactPendingEdgeFrom = null;
-  persistArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
-}
-
-function deleteArtifactSelectedEdge() {
-  if (artifactSelected.type !== 'edge') return;
-  const edge = getArtifactEdge(artifactSelected.id);
-  if (!edge) return;
-  artifactTreeData.edges = artifactTreeData.edges.filter(item => item.id !== edge.id);
-  artifactSelected = { type: null, id: null };
-  persistArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
-}
-
-function swapArtifactSelectedEdge() {
-  if (artifactSelected.type !== 'edge') return;
-  const edge = getArtifactEdge(artifactSelected.id);
-  if (!edge) return;
-  const oldFrom = edge.from;
-  edge.from = edge.to;
-  edge.to = oldFrom;
-  persistArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
-}
-
-function parseArtifactNumberList(text) {
-  return String(text || '')
-    .split(/[,\s，、/]+/)
-    .map(v => parseFloat(v))
-    .filter(v => Number.isFinite(v));
-}
-
-function parseArtifactEffectJson(text) {
-  const src = String(text || '').trim();
-  if (!src) return null;
-  try {
-    return JSON.parse(src);
-  } catch(e) {
-    return { __parseError: e.message };
-  }
-}
-
-function buildArtifactTreeExport() {
-  return {
-    version: ARTIFACT_TREE_VERSION,
-    image: { ...ARTIFACT_TREE_IMAGE },
-    nodes: artifactTreeData.nodes.map(node => {
-      const effectData = parseArtifactEffectJson(node.effectsJson);
-      const out = {
-        id: node.id,
-        name: node.name,
-        x: Number(node.x.toFixed(6)),
-        y: Number(node.y.toFixed(6)),
-        currentLevel: node.currentLevel,
-        maxLevel: node.maxLevel,
-        costByLevel: parseArtifactNumberList(node.costText),
-        effectsText: node.effectsText,
-        notes: node.notes
-      };
-      if (node.effectsJson.trim()) out.effectData = effectData;
-      return out;
-    }),
-    edges: artifactTreeData.edges.map(edge => ({
-      id: edge.id,
-      from: edge.from,
-      to: edge.to,
-      isPrerequisite: !!edge.isPrerequisite,
-      requiredLevel: edge.requiredLevel,
-      notes: edge.notes
-    }))
-  };
-}
-
-function getArtifactValidationIssues() {
-  const issues = [];
-  const nodeIds = new Set(artifactTreeData.nodes.map(node => node.id));
-  artifactTreeData.nodes.forEach(node => {
-    if (!node.name.trim()) issues.push(`${node.id} 尚未填節點名稱。`);
-    if (!node.costText.trim()) issues.push(`${node.id} 尚未填每級消耗。`);
-    if (!node.effectsText.trim() && !node.effectsJson.trim()) issues.push(`${node.id} 尚未填效果。`);
-    if (node.effectsJson.trim() && parseArtifactEffectJson(node.effectsJson).__parseError) issues.push(`${node.id} 效果 JSON 格式錯誤。`);
-    if (node.currentLevel > node.maxLevel) issues.push(`${node.id} 目前等級超過上限。`);
-  });
-  artifactTreeData.edges.forEach(edge => {
-    if (!nodeIds.has(edge.from) || !nodeIds.has(edge.to)) issues.push(`${edge.id} 連到不存在的節點。`);
-    if (edge.from === edge.to) issues.push(`${edge.id} 前置與後續不能是同一節點。`);
-    const fromNode = getArtifactNode(edge.from);
-    if (fromNode && edge.requiredLevel > fromNode.maxLevel) issues.push(`${edge.id} 所需前置等級高於 ${edge.from} 上限。`);
-  });
-  const pairCounts = {};
-  artifactTreeData.edges.forEach(edge => {
-    const key = `${edge.from}->${edge.to}`;
-    pairCounts[key] = (pairCounts[key] || 0) + 1;
-  });
-  Object.entries(pairCounts).forEach(([key, count]) => {
-    if (count > 1) issues.push(`重複邊：${key}`);
-  });
-  return issues;
-}
-
-function renderArtifactBoard() {
-  const edgeLayer = document.getElementById('artifact_edge_layer');
-  const nodeLayer = document.getElementById('artifact_node_layer');
-  if (!edgeLayer || !nodeLayer) return;
-  const marker = `
-    <defs>
-      <marker id="artifact_edge_arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,236,178,0.95)"></path>
-      </marker>
-      <marker id="artifact_edge_arrow_selected" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#79c0ff"></path>
-      </marker>
-    </defs>`;
-  const lines = artifactTreeData.edges.map(edge => {
-    const from = getArtifactNode(edge.from);
-    const to = getArtifactNode(edge.to);
-    if (!from || !to) return '';
-    const cls = [
-      edge.isPrerequisite ? '' : 'no-prereq-edge',
-      artifactSelected.type === 'edge' && artifactSelected.id === edge.id ? 'selected-edge' : ''
-    ].filter(Boolean).join(' ');
-    const markerId = artifactSelected.type === 'edge' && artifactSelected.id === edge.id
-      ? 'artifact_edge_arrow_selected'
-      : 'artifact_edge_arrow';
-    return `<line class="${cls}" x1="${from.x * 1000}" y1="${from.y * 1000}" x2="${to.x * 1000}" y2="${to.y * 1000}" marker-end="url(#${markerId})" onclick="selectArtifactEdge('${escJs(edge.id)}',event)"></line>`;
-  }).join('');
-  edgeLayer.innerHTML = marker + lines;
-  nodeLayer.innerHTML = artifactTreeData.nodes.map((node, idx) => {
-    const cls = [
-      'artifact-node',
-      artifactSelected.type === 'node' && artifactSelected.id === node.id ? 'selected-node' : '',
-      artifactPendingEdgeFrom === node.id ? 'pending-node' : ''
-    ].filter(Boolean).join(' ');
-    const label = String(idx + 1).padStart(2, '0');
-    const title = escHtml(node.name ? `${node.id} ${node.name}` : node.id);
-    return `<button type="button" class="${cls}" style="left:${node.x * 100}%;top:${node.y * 100}%;" title="${title}" onclick="selectArtifactNode('${escJs(node.id)}',event)" onmousedown="startArtifactNodeDrag('${escJs(node.id)}',event)">${label}</button>`;
-  }).join('');
-}
-
-function renderArtifactModeButtons() {
-  ['select','node','edge'].forEach(mode => {
-    const btn = document.getElementById(`artifact_mode_${mode}_btn`);
-    if (btn) btn.classList.toggle('active', artifactToolMode === mode);
-  });
-  const hint = document.getElementById('artifact_edge_hint');
-  if (!hint) return;
-  if (artifactToolMode === 'node') {
-    hint.textContent = '新增節點模式：在截圖上點一下新增節點，之後可拖曳調整位置。';
-  } else if (artifactToolMode === 'edge') {
-    hint.textContent = artifactPendingEdgeFrom
-      ? `新增邊模式：已選前置 ${getArtifactNodeLabel(artifactPendingEdgeFrom)}，請再點後續節點。`
-      : '新增邊模式：先點前置節點，再點後續節點。';
-  } else {
-    hint.textContent = '選取模式：點節點或邊查看並修改資料；拖曳節點可微調座標。';
-  }
-}
-
-function setArtifactInput(id, value) {
-  const el = document.getElementById(id);
-  if (el) el.value = value ?? '';
-}
-
-function setArtifactDisplay(id, shown) {
-  const el = document.getElementById(id);
-  if (el) el.style.display = shown ? '' : 'none';
-}
-
-function renderArtifactForms() {
-  const node = artifactSelected.type === 'node' ? getArtifactNode(artifactSelected.id) : null;
-  const edge = artifactSelected.type === 'edge' ? getArtifactEdge(artifactSelected.id) : null;
-  setArtifactDisplay('artifact_selection_empty', !node && !edge);
-  setArtifactDisplay('artifact_node_form', !!node);
-  setArtifactDisplay('artifact_edge_form', !!edge);
-  if (node) {
-    setArtifactInput('artifact_node_id', node.id);
-    setArtifactInput('artifact_node_name', node.name);
-    setArtifactInput('artifact_node_current_level', node.currentLevel);
-    setArtifactInput('artifact_node_max_level', node.maxLevel);
-    setArtifactInput('artifact_node_cost_text', node.costText);
-    setArtifactInput('artifact_node_effects_text', node.effectsText);
-    setArtifactInput('artifact_node_effects_json', node.effectsJson);
-    setArtifactInput('artifact_node_notes', node.notes);
-    updateArtifactNodeFormPosition(node);
-  }
-  if (edge) {
-    setArtifactInput('artifact_edge_id', edge.id);
-    const options = artifactTreeData.nodes.map(nodeItem =>
-      `<option value="${escHtml(nodeItem.id)}">${escHtml(getArtifactNodeLabel(nodeItem.id))}</option>`
-    ).join('');
-    const fromEl = document.getElementById('artifact_edge_from');
-    const toEl = document.getElementById('artifact_edge_to');
-    if (fromEl) { fromEl.innerHTML = options; fromEl.value = edge.from; }
-    if (toEl) { toEl.innerHTML = options; toEl.value = edge.to; }
-    setArtifactInput('artifact_edge_is_prereq', edge.isPrerequisite ? 'true' : 'false');
-    setArtifactInput('artifact_edge_required_level', edge.requiredLevel);
-    setArtifactInput('artifact_edge_notes', edge.notes);
-  }
-}
-
-function updateArtifactNodeFormPosition(node) {
-  if (!node) return;
-  setArtifactInput('artifact_node_x', (node.x * 100).toFixed(1));
-  setArtifactInput('artifact_node_y', (node.y * 100).toFixed(1));
-}
-
-function renderArtifactLists() {
-  const nodeList = document.getElementById('artifact_node_list');
-  const edgeList = document.getElementById('artifact_edge_list');
-  if (nodeList) {
-    nodeList.innerHTML = artifactTreeData.nodes.length
-      ? artifactTreeData.nodes.map(node => {
-          const active = artifactSelected.type === 'node' && artifactSelected.id === node.id ? ' active' : '';
-          const label = node.name || '未命名';
-          return `<button type="button" class="artifact-list-item${active}" onclick="selectArtifactNode('${escJs(node.id)}',event)"><span>${escHtml(node.id)} ${escHtml(label)}</span><span>${node.currentLevel}/${node.maxLevel}</span></button>`;
-        }).join('')
-      : '<div style="padding:10px 12px;color:#666666;font-size:12px;">尚未新增節點。</div>';
-  }
-  if (edgeList) {
-    edgeList.innerHTML = artifactTreeData.edges.length
-      ? artifactTreeData.edges.map(edge => {
-          const active = artifactSelected.type === 'edge' && artifactSelected.id === edge.id ? ' active' : '';
-          const rel = edge.isPrerequisite ? `需 ${edge.requiredLevel} 級` : '非前置';
-          return `<button type="button" class="artifact-list-item${active}" onclick="selectArtifactEdge('${escJs(edge.id)}',event)"><span>${escHtml(edge.from)} → ${escHtml(edge.to)}</span><span>${escHtml(rel)}</span></button>`;
-        }).join('')
-      : '<div style="padding:10px 12px;color:#666666;font-size:12px;">尚未新增邊。</div>';
-  }
-}
-
-function renderArtifactStats() {
-  const nodeCount = document.getElementById('artifact_node_count');
-  const edgeCount = document.getElementById('artifact_edge_count');
-  const prereqCount = document.getElementById('artifact_prereq_edge_count');
-  if (nodeCount) nodeCount.textContent = artifactTreeData.nodes.length;
-  if (edgeCount) edgeCount.textContent = artifactTreeData.edges.length;
-  if (prereqCount) prereqCount.textContent = artifactTreeData.edges.filter(edge => edge.isPrerequisite).length;
-}
-
-function renderArtifactValidation() {
-  const el = document.getElementById('artifact_validation_summary');
-  if (!el) return;
-  const issues = getArtifactValidationIssues();
-  if (!issues.length) {
-    el.innerHTML = '目前沒有資料檢查問題。';
-    return;
-  }
-  el.innerHTML = `<ul class="artifact-validation-list">${issues.map(issue => `<li>${escHtml(issue)}</li>`).join('')}</ul>`;
-}
-
-function renderArtifactExportPreview() {
-  const el = document.getElementById('artifact_export_preview');
-  if (el) el.value = JSON.stringify(buildArtifactTreeExport(), null, 2);
-}
-
-function renderArtifactDerivedViews() {
-  renderArtifactBoard();
-  renderArtifactLists();
-  renderArtifactStats();
-  renderArtifactValidation();
-  renderArtifactExportPreview();
-  renderArtifactModeButtons();
-}
-
-function renderArtifactTreeAnnotator() {
-  renderArtifactDerivedViews();
-  renderArtifactForms();
-}
-
-function copyArtifactTreeJson() {
-  const text = JSON.stringify(buildArtifactTreeExport(), null, 2);
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(text).then(() => alert('已複製 JSON。')).catch(() => alert('複製失敗，請從預覽框手動複製。'));
-  } else {
-    const el = document.getElementById('artifact_export_preview');
-    if (el) {
-      el.focus();
-      el.select();
-    }
-    alert('瀏覽器不支援直接複製，請從預覽框手動複製。');
-  }
-}
-
-function exportArtifactTreeAnnotation() {
-  const json = JSON.stringify(buildArtifactTreeExport(), null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  const date = new Date().toISOString().slice(0, 10);
-  a.download = `${STORAGE_KEY}_artifact_tree_${date}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function importArtifactTreeAnnotation() {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = '.json';
-  input.onchange = e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const data = JSON.parse(ev.target.result);
-        artifactTreeData = normalizeArtifactTreeData(data);
-        artifactSelected = { type: null, id: null };
-        artifactPendingEdgeFrom = null;
-        persistArtifactTreeAnnotation(true);
-        renderArtifactTreeAnnotator();
-      } catch(err) {
-        alert('匯入失敗：' + err.message);
-      }
-    };
-    reader.readAsText(file);
-  };
-  input.click();
-}
-
-function clearArtifactTreeAnnotation() {
-  if (!confirm('清空神器樹標註資料？此動作只會清除本頁標註 localStorage，不會影響裝備或內功資料。')) return;
-  artifactTreeData = createDefaultArtifactTreeData();
-  artifactSelected = { type: null, id: null };
-  artifactPendingEdgeFrom = null;
-  localStorage.removeItem(getArtifactTreeStorageKey());
-  renderArtifactTreeAnnotator();
-}
-
 // ===================== DEFAULT SNAPSHOTS (for reset) =====================
 const DEFAULT_PVE_CONST = Object.assign({}, PVE_CONST);
 const DEFAULT_PVP_CONST = Object.assign({}, PVP_CONST);
@@ -7144,137 +5971,6 @@ function calcPVPCmp() {
     return `<div class="sum-set${isMax ? ' best' : ''}"><div class="sum-set-name">${escHtml(r.name)}${isMax ? ' ★' : ''}</div><div>輸出 <b>${fmt(r.expected)}</b>・可承受 <b>${fmtHits(r.hitsCanTake)}</b> 次</div><div class="sum-set-vs">${vs.replace(/^（|）$/g, '')}</div></div>`;
   }).join(''));
   document.getElementById('pvpcmp_result_summary')?.classList.add('sets');
-}
-
-// ===================== TAB: 素問治療比較 =====================
-function readSuWenHealer(side) {
-  return {
-    atk: n(`sw_${side}_atk`),
-    healPower: n(`sw_${side}_healPower`),
-    crit: n(`sw_${side}_crit`),
-    critDmg: n(`sw_${side}_critDmg`),
-    skillFlat: n(`sw_${side}_skillFlat`),
-    skillPct: n(`sw_${side}_skillPct`),
-    extraCritRate: n(`sw_${side}_extraCritRate`),
-    def: n(`sw_${side}_def`),
-    block: n(`sw_${side}_block`),
-    critRes: n(`sw_${side}_critRes`),
-    qiShield: n(`sw_${side}_qiShield`),
-    skillRed: n(`sw_${side}_skillRed`),
-    elemRes: n(`sw_${side}_elemRes`),
-    styleRes: n(`sw_${side}_styleRes`),
-    antiCrit: n(`sw_${side}_antiCrit`),
-    techOver: n(`sw_${side}_techOver`),
-    styleResPct: n(`sw_${side}_styleResPct`),
-    hp: n(`sw_${side}_hp`),
-  };
-}
-
-function readSuWenOpponent() {
-  return {
-    atk: n('sw_opp_atk') + n('sw_opp_skillEnh'),
-    hit: n('sw_opp_hit'),
-    crit: n('sw_opp_crit'),
-    critRateAdd: n('sw_opp_critRatePct')/100,
-    critDmg: n('sw_opp_critdmg'),
-    breakShield: n('sw_opp_breakshield'),
-    elemAtk: n('sw_opp_elemAtk'),
-    elemBonus: n('sw_opp_elemBonus'),
-    breachBonus: n('sw_opp_breachBonus'),
-    styleOver: n('sw_opp_styleOver'),
-    ignoreElem: n('sw_opp_ignoreElem'),
-    breakDef: n('sw_opp_breakDef'),
-    techOver: n('sw_opp_techOver'),
-    traitAtk: n('sw_opp_traitAtkPct')/100,
-    lei: n('sw_opp_lei'),
-    xinsui: n('sw_opp_xinsui'),
-    stylePct: n('sw_opp_stylePct'),
-  };
-}
-
-function loadSuWOpponentFromPVP(side) {
-  const p = side;
-  const map = {
-    sw_opp_atk: p+'_atk',
-    sw_opp_skillEnh: p+'_skillEnh',
-    sw_opp_traitAtkPct: p+'_traitAtkPct',
-    sw_opp_hit: p+'_hit',
-    sw_opp_crit: p+'_crit',
-    sw_opp_critRatePct: p+'_critRatePct',
-    sw_opp_critdmg: p+'_critdmg',
-    sw_opp_breakshield: p+'_breakshield',
-    sw_opp_elemAtk: p+'_elemAtk',
-    sw_opp_elemBonus: p+'_elemBonus',
-    sw_opp_breachBonus: p+'_breachBonus',
-    sw_opp_styleOver: p+'_styleOver',
-    sw_opp_ignoreElem: p+'_ignoreElem',
-    sw_opp_breakDef: p+'_breakDef',
-    sw_opp_techOver: p+'_techOver',
-    sw_opp_lei: p+'_lei',
-    sw_opp_xinsui: p+'_xinsui',
-    sw_opp_stylePct: p+'_stylePct',
-  };
-  Object.entries(map).forEach(([dst, src]) => {
-    const s = document.getElementById(src), d = document.getElementById(dst);
-    if (s && d) d.value = s.value;
-  });
-  calcSuWenCompare();
-}
-
-function calcSuWenCompare() {
-  const opponent = readSuWenOpponent();
-  const rows = [
-    { name: '素問 A', result: calcSuWenAgainstOpponent(readSuWenHealer('a'), opponent) },
-    { name: '素問 B', result: calcSuWenAgainstOpponent(readSuWenHealer('b'), opponent) },
-  ];
-  const base = rows[0].result;
-  const fmtHits = v => isFinite(v) ? v.toFixed(1) : '∞';
-  const fmtHigher = (val, ref) => {
-    if (!isFinite(val) || !isFinite(ref) || ref === 0) return '—';
-    const diff = (val - ref) / ref * 100;
-    return diff > 0 ? `<span class="positive">+${diff.toFixed(2)}%</span>`
-      : diff < 0 ? `<span class="negative">${diff.toFixed(2)}%</span>`
-      : `<span class="neutral">+0.00%</span>`;
-  };
-  const fmtLower = (val, ref) => {
-    if (!isFinite(val) || !isFinite(ref) || ref === 0) return '—';
-    const diff = (ref - val) / ref * 100;
-    return diff > 0 ? `<span class="positive">+${diff.toFixed(2)}%</span>`
-      : diff < 0 ? `<span class="negative">${diff.toFixed(2)}%</span>`
-      : `<span class="neutral">+0.00%</span>`;
-  };
-  const ths = `<tr>
-    <th>名稱</th>
-    <th>治療會心率</th>
-    <th>單次預期奶量</th>
-    <th>承傷期望</th>
-    <th>可承受次數</th>
-    <th>對手命中 / 會心</th>
-    <th>穿透 / 元素穿透</th>
-    <th>vs 素問 A</th>
-  </tr>`;
-  const trs = rows.map((row, idx) => {
-    const r = row.result;
-    const vs = idx === 0 ? '<span class="muted">—</span>'
-      : `奶量 ${fmtHigher(r.heal.expected, base.heal.expected)}<br>承傷 ${fmtLower(r.incoming.expected, base.incoming.expected)}<br>可承受 ${fmtHigher(r.hitsCanTake, base.hitsCanTake)}`;
-    return `<tr>
-      <td>${row.name}</td>
-      <td>${pct(r.heal.healCritRate * 100)}</td>
-      <td style="font-weight:bold;color:#1a7c2a;">${fmt(r.heal.expected)}</td>
-      <td style="font-weight:bold;color:#d93025;">${fmt(r.incoming.expected)}</td>
-      <td class="take-hits">${fmtHits(r.hitsCanTake)}</td>
-      <td>${pct(r.incoming.hitRate * 100)} / ${pct(r.incoming.critRate * 100)}</td>
-      <td>${pct(r.incoming.pen * 100)} / ${pct(r.incoming.elemPen * 100)}</td>
-      <td style="line-height:1.8;">${vs}</td>
-    </tr>`;
-  }).join('');
-  const table = document.getElementById('suw_results_table');
-  if (table) table.innerHTML = `<thead>${ths}</thead><tbody>${trs}</tbody>`;
-  const note = document.getElementById('suw_breakdown');
-  if (note) {
-    note.innerHTML = `治療公式：((攻擊 + 技能增強數值) × 0.6 + 療強 + 2868) × [1 + ((會傷 - 1) ÷ 2) × 治療會心率] × (1 + 技能增強百分比)<br>` +
-      `治療會心率使用風搖箏 Excel 治療表近似式，並加計額外會心率。承傷沿用目前 PVP 攻方打防方期望公式。`;
-  }
 }
 
 // ===================== TAB 5: 特效換算 =====================
@@ -7844,12 +6540,6 @@ const TAB_INPUT_IDS = {
            'pvpcmp_oelemAtk','pvpcmp_oelemBonus','pvpcmp_obreachBonus','pvpcmp_ostyleOver','pvpcmp_oignoreElem','pvpcmp_obreakDef',
            'pvpcmp_otechOver','pvpcmp_olei','pvpcmp_oxinsui','pvpcmp_ostylePct','pvpcmp_ohp',
            'pvpcmp_opponent_note'],
-  suw: ['sw_a_atk','sw_a_healPower','sw_a_crit','sw_a_critDmg','sw_a_skillFlat','sw_a_skillPct','sw_a_extraCritRate',
-        'sw_a_def','sw_a_block','sw_a_critRes','sw_a_qiShield','sw_a_skillRed','sw_a_elemRes','sw_a_styleRes','sw_a_antiCrit','sw_a_techOver','sw_a_styleResPct','sw_a_hp',
-        'sw_b_atk','sw_b_healPower','sw_b_crit','sw_b_critDmg','sw_b_skillFlat','sw_b_skillPct','sw_b_extraCritRate',
-        'sw_b_def','sw_b_block','sw_b_critRes','sw_b_qiShield','sw_b_skillRed','sw_b_elemRes','sw_b_styleRes','sw_b_antiCrit','sw_b_techOver','sw_b_styleResPct','sw_b_hp',
-        'sw_opp_atk','sw_opp_skillEnh','sw_opp_traitAtkPct','sw_opp_hit','sw_opp_crit','sw_opp_critRatePct','sw_opp_critdmg','sw_opp_breakshield','sw_opp_elemAtk','sw_opp_elemBonus','sw_opp_breachBonus',
-        'sw_opp_styleOver','sw_opp_ignoreElem','sw_opp_breakDef','sw_opp_techOver','sw_opp_lei','sw_opp_xinsui','sw_opp_stylePct'],
   convert: ['xj_excess','xj_ratio_elem','xj_ratio_atk','xj_ratio_bdef',
             'mgn_mode',
             'mgn_atk','mgn_skillenh','mgn_traitAtkPct','mgn_hit','mgn_crit','mgn_critRatePct','mgn_critdmg','mgn_elementatk','mgn_elemBonus','mgn_breachBonus',
@@ -8175,7 +6865,7 @@ function resetTabInputs(tab, recalcFn) {
 function calcConvert() { calcXuanJi(); calcMarginal(); }
 
 function loadAllTabInputs() {
-  const recalcs = { pve: calcPVE, pvp: calcPVP, cmp: calcCompare, pvpcmp: calcPVPCmp, suw: calcSuWenCompare, convert: calcConvert, neigong: calcNeigong };
+  const recalcs = { pve: calcPVE, pvp: calcPVP, cmp: calcCompare, pvpcmp: calcPVPCmp, convert: calcConvert, neigong: calcNeigong };
   const normalizeLegacyOverStatTabData = (tab, rawData) => {
     if (!rawData || typeof rawData !== 'object') return rawData;
     const configs = {
@@ -8255,8 +6945,8 @@ function loadAllTabInputs() {
 
 // ===================== 資料庫 =====================
 
-const DB = { set: [], healer: [], gear: [], ng: [] };
-const DB_LIMITS = { set: 60, healer: 60, gear: 100, ng: 200 };
+const DB = { set: [], gear: [], ng: [] };
+const DB_LIMITS = { set: 60, gear: 100, ng: 200 };
 
 function getDBStorageTypeLimit(type) {
   const mappedType = (type === 'pve' || type === 'pvp') ? 'set' : type;
@@ -8269,13 +6959,11 @@ function limitDBStorageArray(type, arr) {
 
 // techOver2 是已移除的「技巧克制(守)」，保留在鍵表只為讀寫既有套裝存檔時不丟欄位。
 const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','breachBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','skillRed','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct'];
-const DB_HEALER_KEYS = ['atk','healPower','crit','critDmg','skillFlat','skillPct','extraCritRate','def','block','critRes','qiShield','skillRed','elemRes','styleRes','antiCrit','techOver','styleResPct','hp'];
 
 const DB_SET_SUBSET_ID_MAPS = {
   pve:   { atk:'pve_atk', skillEnh:'pve_skillEnh', traitAtkPct:'pve_traitAtkPct', hit:'pve_hit', crit:'pve_crit', critRatePct:'pve_critRatePct', critDmg:'pve_critdmg', breakShield:'pve_breakshield', elemAtk:'pve_elemAtk', elemBonus:'pve_elemBonus', breachBonus:'pve_breachBonus', styleOver:'pve_bossOver', ignoreElem:'pve_ignoreElem', breakDef:'pve_breakDef', techOver:'pve_techOver' },
   cmp_a: { atk:'cmp_a_atk', skillEnh:'cmp_a_skillEnh', traitAtkPct:'cmp_a_traitAtkPct', hit:'cmp_a_hit', crit:'cmp_a_crit', critRatePct:'cmp_a_critRatePct', critDmg:'cmp_a_critdmg', breakShield:'cmp_a_breakshield', elemAtk:'cmp_a_elemAtk', elemBonus:'cmp_a_elemBonus', breachBonus:'cmp_a_breachBonus', styleOver:'cmp_a_bossOver', ignoreElem:'cmp_a_ignoreElem', breakDef:'cmp_a_breakDef', techOver:'cmp_a_techOver' },
   cmp_b: { atk:'cmp_b_atk', skillEnh:'cmp_b_skillEnh', traitAtkPct:'cmp_b_traitAtkPct', hit:'cmp_b_hit', crit:'cmp_b_crit', critRatePct:'cmp_b_critRatePct', critDmg:'cmp_b_critdmg', breakShield:'cmp_b_breakshield', elemAtk:'cmp_b_elemAtk', elemBonus:'cmp_b_elemBonus', breachBonus:'cmp_b_breachBonus', styleOver:'cmp_b_bossOver', ignoreElem:'cmp_b_ignoreElem', breakDef:'cmp_b_breakDef', techOver:'cmp_b_techOver' },
-  sw_opp: { atk:'sw_opp_atk', skillEnh:'sw_opp_skillEnh', traitAtkPct:'sw_opp_traitAtkPct', hit:'sw_opp_hit', crit:'sw_opp_crit', critRatePct:'sw_opp_critRatePct', critDmg:'sw_opp_critdmg', breakShield:'sw_opp_breakshield', elemAtk:'sw_opp_elemAtk', elemBonus:'sw_opp_elemBonus', breachBonus:'sw_opp_breachBonus', styleOver:'sw_opp_styleOver', ignoreElem:'sw_opp_ignoreElem', breakDef:'sw_opp_breakDef', techOver:'sw_opp_techOver', lei:'sw_opp_lei', xinsui:'sw_opp_xinsui', stylePct:'sw_opp_stylePct' },
   ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct' },
   ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct' },
   mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', breachBonus:'mgn_breachBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef' },
@@ -8289,10 +6977,6 @@ const DB_SET_FULL_ID_MAPS = {
   ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp' },
   mgn_my:  { atk:'mgn_atk', skillEnh:'mgn_skillenh', traitAtkPct:'mgn_traitAtkPct', hit:'mgn_hit', crit:'mgn_crit', critRatePct:'mgn_critRatePct', critDmg:'mgn_critdmg', breakShield:'mgn_breakshield', elemAtk:'mgn_elementatk', elemBonus:'mgn_elemBonus', breachBonus:'mgn_breachBonus', styleOver:'mgn_styleover', ignoreElem:'mgn_ignoreelem', breakDef:'mgn_breakdef', techOver:'mgn_techover', bDef:'mgn_mydef', bBlock:'mgn_myblock', bCritRes:'mgn_mycritres', bQiShield:'mgn_myqishield', skillRed:'mgn_myskillred', bElemRes:'mgn_myelemres', bStyleRes:'mgn_mystyleres', antiCrit:'mgn_myanticrit', traitDefPct:'mgn_myTraitDefPct', hp:'mgn_myhp' },
   mgn_opp: { atk:'mgn_eatk', skillEnh:'mgn_eskillenh', traitAtkPct:'mgn_eTraitAtkPct', hit:'mgn_ehit', crit:'mgn_ecrit', critRatePct:'mgn_ecritRatePct', critDmg:'mgn_ecritdmg', breakShield:'mgn_ebreakshield', elemAtk:'mgn_eelemAtk', elemBonus:'mgn_eelemBonus', breachBonus:'mgn_ebreachBonus', styleOver:'mgn_estyleover', ignoreElem:'mgn_eignoreelem', breakDef:'mgn_ebreakdef', techOver:'mgn_etechover', bDef:'mgn_bdef', bBlock:'mgn_bblock', bCritRes:'mgn_bcritres', bQiShield:'mgn_bqishield', skillRed:'mgn_bskillred', bElemRes:'mgn_belemres', bStyleRes:'mgn_bstyleres', antiCrit:'mgn_banticrit', traitDefPct:'mgn_bTraitDefPct', hp:'mgn_bhp' },
-};
-const DB_HEALER_ID_MAPS = {
-  a: { atk:'sw_a_atk', healPower:'sw_a_healPower', crit:'sw_a_crit', critDmg:'sw_a_critDmg', skillFlat:'sw_a_skillFlat', skillPct:'sw_a_skillPct', extraCritRate:'sw_a_extraCritRate', def:'sw_a_def', block:'sw_a_block', critRes:'sw_a_critRes', qiShield:'sw_a_qiShield', skillRed:'sw_a_skillRed', elemRes:'sw_a_elemRes', styleRes:'sw_a_styleRes', antiCrit:'sw_a_antiCrit', techOver:'sw_a_techOver', styleResPct:'sw_a_styleResPct', hp:'sw_a_hp' },
-  b: { atk:'sw_b_atk', healPower:'sw_b_healPower', crit:'sw_b_crit', critDmg:'sw_b_critDmg', skillFlat:'sw_b_skillFlat', skillPct:'sw_b_skillPct', extraCritRate:'sw_b_extraCritRate', def:'sw_b_def', block:'sw_b_block', critRes:'sw_b_critRes', qiShield:'sw_b_qiShield', skillRed:'sw_b_skillRed', elemRes:'sw_b_elemRes', styleRes:'sw_b_styleRes', antiCrit:'sw_b_antiCrit', techOver:'sw_b_techOver', styleResPct:'sw_b_styleResPct', hp:'sw_b_hp' },
 };
 
 
@@ -8400,13 +7084,6 @@ function normalizeSetData(data) {
   return out;
 }
 
-function normalizeHealerData(data) {
-  const src = data && typeof data === 'object' ? data : {};
-  const out = {};
-  DB_HEALER_KEYS.forEach(key => { out[key] = src[key] !== undefined ? src[key] : 0; });
-  return out;
-}
-
 function toSetEntry(entry, sourceType) {
   const normalized = normalizeDBEntryMeta(entry);
   const rawData = normalized && normalized.data ? normalized.data : {};
@@ -8455,7 +7132,7 @@ function findNgDBEntry(name) {
 }
 
 function dbLoad() {
-  ['set','healer','gear','ng'].forEach(t => {
+  ['set','gear','ng'].forEach(t => {
     let parsed = [];
     try { parsed = JSON.parse(localStorage.getItem(`${STORAGE_KEY}_db_${t}`)) || []; } catch(e) { parsed = []; }
     const normalized = normalizeDBList(parsed);
@@ -8488,12 +7165,6 @@ function dbLoad() {
   if (legacySetMigrated) {
     localStorage.removeItem(`${STORAGE_KEY}_db_pve`);
     localStorage.removeItem(`${STORAGE_KEY}_db_pvp`);
-  }
-
-  const normalizedHealer = Array.isArray(DB.healer) ? DB.healer.map(entry => ({ ...entry, data: normalizeHealerData(entry.data) })) : [];
-  if (JSON.stringify(normalizedHealer) !== JSON.stringify(DB.healer)) {
-    DB.healer = normalizedHealer;
-    dbPersist('healer');
   }
 
   const migratedGear = Array.isArray(DB.gear) ? DB.gear.slice() : [];
@@ -8602,7 +7273,7 @@ function importDBShareCode(text) {
     return false;
   }
   const savedName = dbAdd(share.type, share.name, share.data, share.meta);
-  const labels = { set: '套裝', healer: '素問套裝', gear: '裝備配置', ng: '內功配置' };
+  const labels = { set: '套裝', gear: '裝備配置', ng: '內功配置' };
   if (savedName) alert(`已匯入「${savedName}」到${labels[share.type] || '資料庫'}。`);
   return savedName;
 }
@@ -8661,7 +7332,7 @@ function dbMoveSameNameEntry(existing, type, name, data, meta) {
   const old = from[existing.index];
   const keepMeta = dbEntryFitsList(type, old);
   const nextMeta = meta || (keepMeta ? old.meta : null);
-  const note = meta || keepMeta ? '' : '（原本的補登資料不保留，要到補登頁重新補登）';
+  const note = meta || keepMeta ? '' : '（原本的補登資料不保留，要到資料庫頁的補登區重新補登）';
   if (!confirm(`${DB_IMPORT_LABELS[existing.type]}已有「${name}」。\n\n按「確定」：用現在的數值覆蓋它，並搬到${DB_IMPORT_LABELS[type]}${note}。\n按「取消」：不儲存。`)) return false;
   const limit = getDBStorageTypeLimit(type);
   if (DB[type].length >= limit) { alert(`${DB_IMPORT_LABELS[type]}已達 ${limit} 筆上限，請先刪除不需要的項目。`); return false; }
@@ -8738,7 +7409,6 @@ function dbLoadSet(ctx, selId) {
   const fullMap = DB_SET_FULL_ID_MAPS[ctx];
   const subsetMap = DB_SET_SUBSET_ID_MAPS[ctx];
   const fn = ctx === 'pvpcmp_opp' ? calcPVPCmp
-    : ctx === 'sw_opp' ? calcSuWenCompare
     : (ctx === 'ng_my' || ctx === 'ng_opp') ? calcNeigong
     : (ctx === 'mgn_my' || ctx === 'mgn_opp') ? calcMarginal
     : (ctx === 'pve' ? calcPVE : ctx === 'cmp_a' || ctx === 'cmp_b' ? calcCompare : calcPVP);
@@ -8748,21 +7418,6 @@ function dbLoadSet(ctx, selId) {
     if (note) note.value = entry.name;
   }
   _dbWriteDOM(fullMap || subsetMap, normalizeSetData(entry.data), fn);
-}
-
-function dbSaveHealer(side) {
-  const map = DB_HEALER_ID_MAPS[side];
-  if (!map) return;
-  _dbPromptSave('healer', normalizeHealerData(_dbReadDOM(map)));
-}
-
-function dbLoadHealer(side, selId) {
-  const name = document.getElementById(selId)?.value;
-  if (!name) return;
-  const entry = DB.healer.find(e => e.name === name);
-  const map = DB_HEALER_ID_MAPS[side];
-  if (!entry || !map) return;
-  _dbWriteDOM(map, normalizeHealerData(entry.data), calcSuWenCompare);
 }
 
 // PVP裝備比較 攻方 (JS物件)
@@ -8855,7 +7510,6 @@ function refreshDBDropdowns() {
   const ngOpts = '<option value="">— 載入 —</option>' +
     getSortedNgDBEntries().map(e => `<option value="${escAttr(e.name || '')}">${escHtml(e.name || '')}</option>`).join('');
   document.querySelectorAll('.db-sel-set').forEach(sel => { const v=sel.value; sel.innerHTML=opts('set'); if(DB.set.find(e=>e.name===v))sel.value=v; });
-  document.querySelectorAll('.db-sel-healer').forEach(sel => { const v=sel.value; sel.innerHTML=opts('healer'); if(DB.healer.find(e=>e.name===v))sel.value=v; });
   document.querySelectorAll('.db-sel-ng').forEach(sel => { const v=sel.value; sel.innerHTML=ngOpts; if(findNgDBEntry(v))sel.value=v; });
 }
 
@@ -8901,7 +7555,7 @@ function clearRareNgResults() {
 
 function renderDB() {
   renderRareNgCores();
-  ['set','healer','gear','ng'].forEach(type => {
+  ['set','gear','ng'].forEach(type => {
     const el = document.getElementById(`db_list_${type}`); if (!el) return;
     const cnt = document.getElementById(`db_count_${type}`); if (cnt) cnt.textContent = `${DB[type].length}/${DB_LIMITS[type] || 60}`;
     if (DB[type].length === 0) { el.innerHTML = '<div style="color:#999;font-size:12px;padding:8px 0;">尚無資料</div>'; return; }
@@ -10424,7 +9078,7 @@ function getNgZhoutianCounts(counts) {
 // 新賽年周天效果（2026-11-30 使用者提供）：同五行 4/8/12 顆為一、二、三周天，數字是各級的總值，不逐級累加；水不計。
 // 取代舊賽年「土 4 顆以上受到傷害降低 1%」。面板與已存的屬性加總都不含周天，計算時依內功的五行另外加；火的流派克制只影響 PVP 輸出，土只影響 PVP 承傷。
 // 木、火的攻擊特性相加。
-// 預設值；使用者可在內功最佳化的「周天效果微調」改，存在 ${STORAGE_KEY}_ng_zhoutian_effects
+// 預設值；使用者可在公式設定頁的「周天效果微調」改，存在 ${STORAGE_KEY}_ng_zhoutian_effects
 const NG_ZHOUTIAN_DEFAULTS = {
   metal: [{ critRateAdd: 0.03, critDmg: 0 }, { critRateAdd: 0.04, critDmg: 0.08 }, { critRateAdd: 0.05, critDmg: 0.13 }],
   wood: [{ traitAtk: 0.013 }, { traitAtk: 0.031 }, { traitAtk: 0.04 }],
@@ -13980,7 +12634,7 @@ function exportData() {
   URL.revokeObjectURL(url);
 }
 
-const DB_IMPORT_LABELS = { set: '套裝', healer: '素問套裝', gear: '裝備配置', ng: '內功配置', pve: '套裝（舊版 PVE 格式）', pvp: '套裝（舊版 PVP 格式）' };
+const DB_IMPORT_LABELS = { set: '套裝', gear: '裝備配置', ng: '內功配置', pve: '套裝（舊版 PVE 格式）', pvp: '套裝（舊版 PVP 格式）' };
 
 // 預覽與實際寫入共用同一份計算結果，確認視窗列出的筆數才會和匯入後相同
 function planDBMergeImport(dbType, currentArr, importArr) {
@@ -14266,7 +12920,7 @@ function planCalculatorMergeImport(importEntries) {
   const otherAdded = [];
   const otherKept = [];
   importEntries.forEach(([key, val]) => {
-    const dbMatch = key.match(new RegExp(`^${STORAGE_KEY}_db_(set|healer|pve|pvp|gear|ng)$`));
+    const dbMatch = key.match(new RegExp(`^${STORAGE_KEY}_db_(set|pve|pvp|gear|ng)$`));
     if (dbMatch) {
       let currentArr = [];
       let importArr = [];
@@ -14411,7 +13065,7 @@ function importDataReplace() {
         }
         const hasReviewData = Object.keys(data).some(isBattleReviewStorageKey);
         const dbTypes = importEntries
-          .map(([key]) => key.match(new RegExp(`^${STORAGE_KEY}_db_(set|healer|pve|pvp|gear|ng)$`))?.[1])
+          .map(([key]) => key.match(new RegExp(`^${STORAGE_KEY}_db_(set|pve|pvp|gear|ng)$`))?.[1])
           .filter(Boolean)
           .join('、') || '無';
         const ok = confirm(
@@ -14426,7 +13080,7 @@ function importDataReplace() {
         const backupWarning = createPreImportBackup();
         importEntries.forEach(([key, val]) => {
           try {
-            const dbMatch = key.match(new RegExp(`^${STORAGE_KEY}_db_(set|healer|pve|pvp|gear|ng)$`));
+            const dbMatch = key.match(new RegExp(`^${STORAGE_KEY}_db_(set|pve|pvp|gear|ng)$`));
             let nextVal = val;
             if (dbMatch) {
               try {
@@ -15724,7 +14378,7 @@ function renderTemplateComparePage() {
           <select id="tplcmp_sort" class="db-sel tplcmp-select" onchange="setTemplateCompareFilter('sort', this.value)">
             ${sorts.map(key => `<option value="${key}" ${filter.sort === key ? 'selected' : ''}>依 ${TEMPLATE_COMPARE_SORTS[key]} 排序</option>`).join('')}
           </select>
-          ${excluded.unregistered.length ? `<span class="tpl-warn">沒補登完、不列入：${nameList(excluded.unregistered)}（到補登頁補齊類別與${filter.kind === 'ng' ? '五行' : '部位'}）</span>` : ''}
+          ${excluded.unregistered.length ? `<span class="tpl-warn">沒補登完、不列入：${nameList(excluded.unregistered)}（到資料庫頁的補登區補齊類別與${filter.kind === 'ng' ? '五行' : '部位'}）</span>` : ''}
           ${excluded.routines.length ? `<span class="tpl-note">套路與套裝不列入：${nameList(excluded.routines)}</span>` : ''}
         </div>
         ${targetRow ? `<div class="tpl-row">${targetRow}</div>` : ''}
@@ -16206,7 +14860,6 @@ window.onload = function() {
   calcPVP();
   calcCompare();
   renderPVPCmpAttackers();
-  calcSuWenCompare();
   calcXuanJi();
   calcMarginal();
   calcBaseAttr();
@@ -16216,8 +14869,6 @@ window.onload = function() {
   renderDB();
   refreshDBDropdowns();
   renderTemplatePage();
-  loadArtifactTreeAnnotation();
-  renderArtifactTreeAnnotator();
   renderOptimizePage();
   restoreOptimizePage();
   renderOptimizeExcludeList();
