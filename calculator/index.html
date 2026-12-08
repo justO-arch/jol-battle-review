@@ -5374,7 +5374,7 @@ function signedGainPercent(value, decimals = 2) {
 function seasonGains(ctx, values) {
   if (!isTemplateModeReady('pvp', ctx.tpl)) return { atk: null, def: null, total: null, reduction: null };
   const panel = addTemplateItemToPanel({ ...ctx.panel }, 'pvp', { data: { values } }, ctx.cls, 1);
-  const after = evaluateTemplatePanel('pvp', ctx.tpl, panel, ctx.counts);
+  const after = evaluateTemplatePanel('pvp', ctx.tpl, panel, ctx.counts, ctx.adjust);
   const { atk, def } = templateMetricsChange('pvp', after, ctx.before);
   const taken = templatePct(after.oppExpected, ctx.before.oppExpected);
   return { atk, def, total: atk === null || def === null ? null : atk + def, reduction: taken === null ? null : -taken };
@@ -5384,7 +5384,7 @@ function seasonBreakContext(current) {
   if (!isTemplateModeReady('pvp', current.tpl)) return current;
   const tpl = { ...current.tpl, enemy: { ...current.tpl.enemy, breakDef: 21500 } };
   const panel = { ...current.panel, breakDef: 21500 };
-  return { ...current, tpl, panel, before: evaluateTemplatePanel('pvp', tpl, panel, current.counts) };
+  return { ...current, tpl, panel, before: evaluateTemplatePanel('pvp', tpl, panel, current.counts, current.adjust) };
 }
 
 function seasonPieceGains(ctx, entry) {
@@ -9382,8 +9382,10 @@ function setNgAppliedTotalsSum(out, base, add, adjustment) {
   return out;
 }
 
-function getNgCoreAdjustment(coreName) {
-  const raw = optimizeNgCoreAdjustments?.[coreName] || {};
+// mode 不是目前分頁的模式時讀另一個模式的設定（模板比較：PVP 模板用 PVP 最佳化的、PVE 模板用 PVE 最佳化的）
+function getNgCoreAdjustment(coreName, mode = optimizeMode) {
+  const adjust = mode === optimizeMode ? optimizeNgCoreAdjustments : getOptimizeModeSettings(mode).ngAdjust;
+  const raw = adjust?.[coreName] || {};
   return {
     traitAtk: parseFloat(raw?.traitAtk) || 0,
     traitDef: parseFloat(raw?.traitDef) || 0,
@@ -14083,8 +14085,10 @@ function defaultTemplateCompareTarget() {
   return { pvp: { ng: '', ring: '', bracelet: '' }, pve: { ng: '', ring: '', bracelet: '' } };
 }
 
-function evaluateTemplatePanel(mode, tpl, panel, counts) {
-  const zhoutian = getNgZhoutianBonus(counts);
+// adjust 是身上內功的核心微調合計，和最佳化一樣加進攻擊／防禦特性
+function evaluateTemplatePanel(mode, tpl, panel, counts, adjust = null) {
+  const bonus = getNgZhoutianBonus(counts);
+  const zhoutian = adjust ? { ...bonus, traitAtk: bonus.traitAtk + adjust.traitAtk, traitDef: bonus.traitDef + adjust.traitDef } : bonus;
   if (mode === 'pve') return { expected: calcPVEExpected(templatePveParams(tpl, panel, zhoutian)).expected };
   const params = templatePvpParams(tpl, panel, zhoutian);
   const myExpected = calcPVPSideExpected(params.myAtk, params.oppDef).expected;
@@ -14126,6 +14130,14 @@ function templatePieceCounts(mode, gearItems) {
   return { upper, lower, effect1: upper >= 2, effect2: upper >= 4, effect3: lower >= 2 };
 }
 
+// 照名稱的核心查核心微調並加總；sign -1 是卸下那幾顆
+function templateCoreAdjust(mode, names, base = { traitAtk: 0, traitDef: 0 }, sign = 1) {
+  return names.reduce((acc, name) => {
+    const adjust = getNgCoreAdjustment(getNgCoreName(name), mode);
+    return { traitAtk: acc.traitAtk + sign * adjust.traitAtk, traitDef: acc.traitDef + sign * adjust.traitDef };
+  }, base);
+}
+
 function buildTemplateCompareContext(mode, chosen = {}) {
   const tpl = getTemplateState()[mode];
   const cls = templateClassFlags(tpl.cls);
@@ -14137,12 +14149,14 @@ function buildTemplateCompareContext(mode, chosen = {}) {
   const ng = resolve(tpl.ng);
   const panel = templateBeforeCoreEffects(tpl);
   const counts = ng.reduce((acc, item) => templateCountsAdd(acc, item.tags, 1), { metal: 0, wood: 0, water: 0, fire: 0, earth: 0, wild: 0 });
-  const before = evaluateTemplatePanel(mode, tpl, panel, counts);
-  const ctx = { mode, tpl, cls, gear, ng, panel, counts, before, chosen: { ng: '', ring: '', bracelet: '', ...chosen }, contribution: new Map() };
+  const adjust = templateCoreAdjust(mode, ng.map(item => item.name));
+  const before = evaluateTemplatePanel(mode, tpl, panel, counts, adjust);
+  const ctx = { mode, tpl, cls, gear, ng, panel, counts, adjust, before, chosen: { ng: '', ring: '', bracelet: '', ...chosen }, contribution: new Map() };
   [...gear, ...ng].forEach(item => {
     const without = addTemplateItemToPanel({ ...panel }, mode, item.entry, cls, -1);
     const withoutCounts = item.tags ? templateCountsAdd(counts, item.tags, -1) : counts;
-    ctx.contribution.set(item.name, templateMetricsChange(mode, before, evaluateTemplatePanel(mode, tpl, without, withoutCounts)));
+    const withoutAdjust = ng.includes(item) ? templateCoreAdjust(mode, [item.name], adjust, -1) : adjust;
+    ctx.contribution.set(item.name, templateMetricsChange(mode, before, evaluateTemplatePanel(mode, tpl, without, withoutCounts, withoutAdjust)));
   });
   return ctx;
 }
@@ -14188,14 +14202,16 @@ function evaluateTemplateCandidate(ctx, kind, names, name, entry) {
   if (target) addTemplateItemToPanel(after, ctx.mode, target.entry, ctx.cls, -1);
   addTemplateItemToPanel(after, ctx.mode, entry, ctx.cls, 1);
   let counts = ctx.counts;
+  let adjust = ctx.adjust;
   let pieces = null;
   if (kind === 'ng') {
     counts = templateCountsAdd(templateCountsAdd(counts, target?.tags, -1), templateNgTags(name), 1);
+    adjust = templateCoreAdjust(ctx.mode, [name], target ? templateCoreAdjust(ctx.mode, [target.name], adjust, -1) : adjust);
   } else {
     const afterGear = ctx.gear.filter(item => item !== target).concat([{ name, entry, meta: normalizeDBEntryMeta(entry).meta || {} }]);
     pieces = { before: templatePieceCounts(ctx.mode, ctx.gear), after: templatePieceCounts(ctx.mode, afterGear) };
   }
-  const metrics = templateMetricsChange(ctx.mode, evaluateTemplatePanel(ctx.mode, ctx.tpl, after, counts), ctx.before);
+  const metrics = templateMetricsChange(ctx.mode, evaluateTemplatePanel(ctx.mode, ctx.tpl, after, counts, adjust), ctx.before);
   const rareWarning = kind === 'ng' && rareNgCores.size
     ? rareNgLimitMessage(ctx.tpl.ng.filter(item => item !== target?.name).concat(name)) : '';
   return { name, entry, equipped: false, target, targetReason: swap?.reason || null, metrics, cmp: metrics, counts, pieces, rareWarning };
@@ -14571,7 +14587,7 @@ function renderTemplateComparePage() {
       <div class="section-title">依模板比較</div>
       <div class="section-body">
         ${renderTemplateCompareWarning(contexts, view)}
-        <div class="formula-note" style="margin-bottom:10px;">計入登錄詞條與已確認的常駐核心效果。汲川按搭配後的會心加 7%，最多 1000 點。數字是「換上這件」比「目前身上」多或少幾 %：${metricNote}。身上那件顯示的是它本身的貢獻。名稱下方的紅字「明顯較…差」列出同${filter.kind === 'ng' ? '核心' : '部位'}裡 PVP 與 PVE 三項都不比它差、至少一項更好的那幾${unit}；換上這${unit}會換掉的身上那${unit}也算，換上後三項都沒變好就是比不過它，寫「（身上）」；其中有${filter.kind === 'ng' ? '五行' : '類別'}相同的標「可拆」，都不同的標「${filter.kind === 'ng' ? '五行不同' : '類別不同'}」。${filter.kind === 'ng' ? '每顆內功都可從最左欄刪除；模板身上使用中的內功會一起卸下。' : ''}</div>
+        <div class="formula-note" style="margin-bottom:10px;">計入登錄詞條、已確認的常駐核心效果與最佳化的核心微調（PVP 用 PVP 最佳化的、PVE 用 PVE 最佳化的）。汲川按搭配後的會心加 7%，最多 1000 點。數字是「換上這件」比「目前身上」多或少幾 %：${metricNote}。身上那件顯示的是它本身的貢獻。名稱下方的紅字「明顯較…差」列出同${filter.kind === 'ng' ? '核心' : '部位'}裡 PVP 與 PVE 三項都不比它差、至少一項更好的那幾${unit}；換上這${unit}會換掉的身上那${unit}也算，換上後三項都沒變好就是比不過它，寫「（身上）」；其中有${filter.kind === 'ng' ? '五行' : '類別'}相同的標「可拆」，都不同的標「${filter.kind === 'ng' ? '五行不同' : '類別不同'}」。${filter.kind === 'ng' ? '每顆內功都可從最左欄刪除；模板身上使用中的內功會一起卸下。' : ''}</div>
         <div class="tpl-row">
           <select id="tplcmp_kind" class="db-sel tplcmp-select" onchange="setTemplateCompareFilter('kind', this.value)">
             <option value="ng" ${filter.kind === 'ng' ? 'selected' : ''}>內功</option>
