@@ -1709,6 +1709,9 @@
     border-radius: 14px !important;
     background: rgba(255, 252, 247, 0.88) !important;
   }
+  #tab-optimize.opt-mode-pve .opt-pvp-only {
+    display: none !important;
+  }
   #tab-optimize .opt-block .section-body > div[id$="_panel"] {
     position: relative;
   }
@@ -1748,7 +1751,8 @@
   <button class="tab-btn" onclick="switchTab('database')">📦 資料庫</button>
   <button class="tab-btn" onclick="switchTab('template')">模板</button>
   <button class="tab-btn" onclick="switchTab('template-compare')">模板比較</button>
-  <button class="tab-btn" onclick="switchTab('optimize')">最佳化</button>
+  <button class="tab-btn" data-optimize-mode="pvp" onclick="switchOptimizeTab('pvp')">PVP 最佳化</button>
+  <button class="tab-btn" data-optimize-mode="pve" onclick="switchOptimizeTab('pve')">PVE 最佳化</button>
   <button class="tab-btn" onclick="switchTab('settings')">⚙ 公式設定</button>
 </div>
 
@@ -3359,13 +3363,6 @@
     <div class="section-body">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;">
         <div>
-          <div style="font-size:12px;color:#555555;margin-bottom:4px;">模式</div>
-          <select id="opt_mode" onchange="updateOptimizeSearchControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;">
-            <option value="pve">PVE</option>
-            <option value="pvp">PVP</option>
-          </select>
-        </div>
-        <div>
           <div style="font-size:12px;color:#555555;margin-bottom:4px;">排序目標</div>
           <select id="opt_sort" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
         </div>
@@ -3373,8 +3370,8 @@
           <button type="button" onclick="runLowerOptimize()" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">開始最佳化</button>
         </div>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
-        <span>結果篩選（只在 PVP 有效）</span>
+      <div class="opt-pvp-only" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
+        <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('lower', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('lower', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('lower', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
@@ -3433,13 +3430,6 @@
     <div class="section-body">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;">
         <div>
-          <div style="font-size:12px;color:#555555;margin-bottom:4px;">模式</div>
-          <select id="opt_upper_mode" onchange="updateUpperOptimizeSearchControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;">
-            <option value="pve">PVE</option>
-            <option value="pvp">PVP</option>
-          </select>
-        </div>
-        <div>
           <div style="font-size:12px;color:#555555;margin-bottom:4px;">排序目標</div>
           <select id="opt_upper_sort" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
         </div>
@@ -3447,8 +3437,8 @@
           <button type="button" onclick="runUpperOptimize()" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">開始最佳化</button>
         </div>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
-        <span>結果篩選（只在 PVP 有效）</span>
+      <div class="opt-pvp-only" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
+        <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_upper_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('upper', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_upper_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('upper', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('upper', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
@@ -3510,13 +3500,6 @@
     <div class="section-body">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;">
         <div>
-          <div style="font-size:12px;color:#555555;margin-bottom:4px;">模式</div>
-          <select id="opt_joint_mode" onchange="updateJointOptimizeSearchControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;">
-            <option value="pve">PVE</option>
-            <option value="pvp">PVP</option>
-          </select>
-        </div>
-        <div>
           <div style="font-size:12px;color:#555555;margin-bottom:4px;">排序目標</div>
           <select id="opt_joint_sort" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
         </div>
@@ -3524,8 +3507,8 @@
           <button type="button" onclick="runOptimizeWithBusy(this, runJointOptimize)" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">開始聯合最佳化</button>
         </div>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
-        <span>結果篩選（只在 PVP 有效）</span>
+      <div class="opt-pvp-only" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
+        <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_joint_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('joint', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_joint_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('joint', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('joint', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
@@ -3666,13 +3649,6 @@
     <div class="section-body">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;">
         <div>
-          <div style="font-size:12px;color:#555555;margin-bottom:4px;">模式</div>
-          <select id="opt_ng_mode" onchange="updateNgOptimizeSearchControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;">
-            <option value="pve">PVE</option>
-            <option value="pvp">PVP</option>
-          </select>
-        </div>
-        <div>
           <div style="font-size:12px;color:#555555;margin-bottom:4px;">排序目標</div>
           <select id="opt_ng_sort" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
         </div>
@@ -3721,8 +3697,8 @@
           <button type="button" onclick="runOptimizeWithBusy(this, runNgOptimize)" style="width:100%;background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">開始最佳化</button>
         </div>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
-        <span>結果篩選（只在 PVP 有效）</span>
+      <div class="opt-pvp-only" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
+        <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_ng_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('ng', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_ng_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('ng', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('ng', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
@@ -3789,13 +3765,6 @@
     <div class="section-body">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;">
         <div>
-          <div style="font-size:12px;color:#555555;margin-bottom:4px;">模式</div>
-          <select id="opt_final_mode" onchange="updateFinalOptimizeSearchControls()" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;">
-            <option value="pve">PVE</option>
-            <option value="pvp">PVP</option>
-          </select>
-        </div>
-        <div>
           <div style="font-size:12px;color:#555555;margin-bottom:4px;">排序目標</div>
           <select id="opt_final_sort" style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;"></select>
         </div>
@@ -3807,8 +3776,8 @@
         <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="opt_final_require_effect2" checked onchange="scheduleFinalOptimizeRerun()" style="margin:0;">只列上半效果二：有</label>
         <span style="color:#7b6a4e;">預設打勾；取消勾選就不限（有效果二的仍排前面），改了會自動重新執行。下半效果三一定有</span>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
-        <span>結果篩選（只在 PVP 有效）</span>
+      <div class="opt-pvp-only" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555555;">
+        <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_final_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('final', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_final_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('final', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('final', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
@@ -6564,8 +6533,13 @@ const TAB_INPUT_IDS = {
             'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
             'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'],
-  optimize: ['opt_mode','opt_sort','opt_upper_mode','opt_upper_sort','opt_joint_mode','opt_joint_sort','opt_ng_mode','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_mode','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_require_effect2']
+  optimize: ['opt_sort','opt_upper_sort','opt_joint_sort','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_require_effect2']
 };
+
+// PVE 最佳化的搜尋條件另存一份（2026-12-08 最佳化拆成 PVP、PVE 兩個分頁）
+function tabInputStorageKey(tab) {
+  return tab === 'optimize' && optimizeMode === 'pve' ? `${STORAGE_KEY}_tab_optimize_pve` : `${STORAGE_KEY}_tab_${tab}`;
+}
 
 function saveTabInputs(tab) {
   const ids = TAB_INPUT_IDS[tab]; if (!ids) return;
@@ -6581,7 +6555,7 @@ function saveTabInputs(tab) {
       const el = document.getElementById(id); if (!el) return;
       data[id] = el.type === 'checkbox' ? el.checked : (isPctInputId(id) ? boxToPct(el.value) : el.value);
     });
-    let saved = trySetItem(`${STORAGE_KEY}_tab_${tab}`, JSON.stringify(data));
+    let saved = trySetItem(tabInputStorageKey(tab), JSON.stringify(data));
     // PVP裝備比較：額外儲存攻方陣列（動態渲染，不在 TAB_INPUT_IDS 內）
     if (saved && tab === 'pvpcmp') {
       saved = trySetItem(`${STORAGE_KEY}_tab_pvpcmp_attackers`, JSON.stringify(pvpCmpAttackers));
@@ -6600,8 +6574,8 @@ function saveTabInputs(tab) {
   }
 }
 
-function getOptimizeSnapshotStorageKey() {
-  return `${STORAGE_KEY}_tab_optimize_snapshot`;
+function getOptimizeSnapshotStorageKey(mode = optimizeMode) {
+  return `${STORAGE_KEY}_tab_optimize${mode === 'pve' ? '_pve' : ''}_snapshot`;
 }
 
 // 第六版的 PVE 與 PVP 攻克不再加固定基底，舊排名需重新計算。
@@ -6656,7 +6630,7 @@ function compactOptimizeResultsForSnapshot(results) {
     .filter(Boolean);
 }
 
-function collectOptimizeSnapshot() {
+function collectOptimizeTextMap() {
   const textIds = [
     'opt_ring_count','opt_bracelet_count','opt_necklace_count','opt_combo_count','opt_candidate_note','opt_result_empty',
     'opt_upper_head_count','opt_upper_body_count','opt_upper_waist_count','opt_upper_hand_count','opt_upper_foot_count','opt_upper_wrist_count','opt_upper_combo_count','opt_upper_candidate_note','opt_upper_result_empty',
@@ -6670,6 +6644,11 @@ function collectOptimizeSnapshot() {
     const el = document.getElementById(id);
     if (el) textMap[id] = el.textContent;
   });
+  return textMap;
+}
+
+function collectOptimizeSnapshot() {
+  const textMap = collectOptimizeTextMap();
   return {
     version: OPTIMIZE_SNAPSHOT_VERSION,
     rareNgCores: [...rareNgCores],
@@ -6691,33 +6670,33 @@ function hasOptimizeSnapshotResults(results) {
 
 function restoreOptimizeResultData(resultMap) {
   if (!resultMap || typeof resultMap !== 'object') return false;
-  // 裝備與內功的屬性用各區模式目前基底的職業標籤換算（模板或內功/裝備比較頁）
-  const clsFor = id => getOptimizeBaseSource(document.getElementById(id)?.value || 'pve').cls;
-  optimizeLastLowerResults = hydrateOptimizeStoredResults('lower', resultMap.lower, null, clsFor('opt_mode'));
-  optimizeLastUpperResults = hydrateOptimizeStoredResults('upper', resultMap.upper, null, clsFor('opt_upper_mode'));
-  optimizeLastJointResults = hydrateOptimizeStoredResults('joint', resultMap.joint, null, clsFor('opt_joint_mode'));
-  optimizeLastNgResults = hydrateOptimizeStoredResults('ng', resultMap.ng, null, clsFor('opt_ng_mode'));
+  // 裝備與內功的屬性用本頁模式目前基底的職業標籤換算（模板或內功/裝備比較頁）
+  const cls = getOptimizeBaseSource(optimizeMode).cls;
+  optimizeLastLowerResults = hydrateOptimizeStoredResults('lower', resultMap.lower, null, cls);
+  optimizeLastUpperResults = hydrateOptimizeStoredResults('upper', resultMap.upper, null, cls);
+  optimizeLastJointResults = hydrateOptimizeStoredResults('joint', resultMap.joint, null, cls);
+  optimizeLastNgResults = hydrateOptimizeStoredResults('ng', resultMap.ng, null, cls);
   optimizeLastNgPool = null;
-  optimizeLastFinalResults = hydrateOptimizeStoredResults('final', resultMap.final, null, clsFor('opt_final_mode'));
+  optimizeLastFinalResults = hydrateOptimizeStoredResults('final', resultMap.final, null, cls);
   let restored = false;
   if (hasOptimizeSnapshotResults(optimizeLastLowerResults)) {
-    renderLowerOptimizeResults(document.getElementById('opt_mode')?.value || 'pve', optimizeLastLowerResults);
+    renderLowerOptimizeResults(optimizeMode, optimizeLastLowerResults);
     restored = true;
   }
   if (hasOptimizeSnapshotResults(optimizeLastUpperResults)) {
-    renderUpperOptimizeResults(document.getElementById('opt_upper_mode')?.value || 'pve', optimizeLastUpperResults);
+    renderUpperOptimizeResults(optimizeMode, optimizeLastUpperResults);
     restored = true;
   }
   if (hasOptimizeSnapshotResults(optimizeLastJointResults)) {
-    renderJointOptimizeResults(document.getElementById('opt_joint_mode')?.value || 'pve', optimizeLastJointResults);
+    renderJointOptimizeResults(optimizeMode, optimizeLastJointResults);
     restored = true;
   }
   if (hasOptimizeSnapshotResults(optimizeLastNgResults)) {
-    renderNgOptimizeResults(document.getElementById('opt_ng_mode')?.value || 'pve', optimizeLastNgResults);
+    renderNgOptimizeResults(optimizeMode, optimizeLastNgResults);
     restored = true;
   }
   if (hasOptimizeSnapshotResults(optimizeLastFinalResults)) {
-    renderFinalOptimizeResults(document.getElementById('opt_final_mode')?.value || 'pve', optimizeLastFinalResults);
+    renderFinalOptimizeResults(optimizeMode, optimizeLastFinalResults);
     restored = true;
   }
   return restored;
@@ -6786,7 +6765,7 @@ function restoreOptimizeSnapshot(snapshot) {
 }
 
 function restoreOptimizeTabInputs() {
-  const saved = localStorage.getItem(`${STORAGE_KEY}_tab_optimize`);
+  const saved = localStorage.getItem(tabInputStorageKey('optimize'));
   if (!saved) return;
   try {
     const data = JSON.parse(saved);
@@ -6808,13 +6787,19 @@ function saveOptimizePage() {
   }
 }
 
-function restoreOptimizePage() {
-  restoreOptimizeTabInputs();
+function updateAllOptimizeSearchControls() {
   updateOptimizeSearchControls();
   updateUpperOptimizeSearchControls();
   updateJointOptimizeSearchControls();
   updateNgOptimizeSearchControls();
   updateFinalOptimizeSearchControls();
+}
+
+function restoreOptimizePage() {
+  // 先照本頁模式建好排序選項，存的排序才放得回去
+  updateAllOptimizeSearchControls();
+  restoreOptimizeTabInputs();
+  updateAllOptimizeSearchControls();
   try {
     const saved = localStorage.getItem(getOptimizeSnapshotStorageKey());
     if (saved) restoreOptimizeSnapshot(JSON.parse(saved));
@@ -6824,6 +6809,111 @@ function restoreOptimizePage() {
   applyOptimizePanelState('joint');
   applyOptimizePanelState('ng');
   applyOptimizePanelState('final');
+}
+
+// PVP、PVE 最佳化兩個分頁共用同一套畫面：切換時把目前模式的搜尋條件、結果與忽略清單留在記憶體，換上另一個模式的；
+// 「儲存此頁」只存目前這個模式（2026-12-08 使用者決定拆成兩個分頁）
+const OPTIMIZE_RESULT_KINDS = ['lower', 'upper', 'joint', 'ng', 'final'];
+const OPTIMIZE_RESULT_CONTAINER_IDS = ['opt_results', 'opt_upper_results', 'opt_joint_results', 'opt_ng_results', 'opt_final_results'];
+const optimizeModeViews = {};
+let optimizePristineTexts = null;
+
+function captureOptimizeView() {
+  const inputs = {};
+  (TAB_INPUT_IDS.optimize || []).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) inputs[id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  return {
+    inputs,
+    saved: tabSavedSnapshots.optimize,
+    texts: collectOptimizeTextMap(),
+    results: {
+      lower: optimizeLastLowerResults, upper: optimizeLastUpperResults, joint: optimizeLastJointResults,
+      ng: optimizeLastNgResults, final: optimizeLastFinalResults,
+    },
+    ngPool: optimizeLastNgPool,
+    ignored: { ...optimizeIgnoredResults },
+    runFilterKeys: { ...optimizeRunFilterKeys },
+    finalHasRun: finalOptimizeHasRun,
+  };
+}
+
+function applyOptimizeView(view) {
+  clearTimeout(finalOptimizeRerunTimer);
+  optimizeLastLowerResults = view.results.lower;
+  optimizeLastUpperResults = view.results.upper;
+  optimizeLastJointResults = view.results.joint;
+  optimizeLastNgResults = view.results.ng;
+  optimizeLastFinalResults = view.results.final;
+  optimizeLastNgPool = view.ngPool;
+  OPTIMIZE_RESULT_KINDS.forEach(kind => { optimizeIgnoredResults[kind] = view.ignored[kind] || new Set(); });
+  Object.keys(optimizeRunFilterKeys).forEach(key => delete optimizeRunFilterKeys[key]);
+  Object.assign(optimizeRunFilterKeys, view.runFilterKeys);
+  finalOptimizeHasRun = view.finalHasRun;
+  if (view.inputs) {
+    updateAllOptimizeSearchControls();
+    Object.entries(view.inputs).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = value;
+      else el.value = value;
+    });
+  }
+  updateAllOptimizeSearchControls();
+  Object.entries(view.texts || {}).forEach(([id, text]) => {
+    const el = document.getElementById(id);
+    if (el && !OPTIMIZE_DYNAMIC_TEXT_IDS.has(id)) el.textContent = text;
+  });
+  OPTIMIZE_RESULT_CONTAINER_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+  OPTIMIZE_RESULT_KINDS.forEach(kind => {
+    if (hasOptimizeSnapshotResults(view.results[kind])) rerenderOptimizeResults(kind);
+    updateOptimizeIgnoreClearButton(kind);
+  });
+  if (view.saved !== undefined) {
+    tabSavedSnapshots.optimize = view.saved;
+    updateTabDirtyFlag('optimize');
+  }
+}
+
+// 這次開頁還沒看過這個模式：先清成沒跑過的樣子，再讀它存的搜尋條件與結果；沒存過搜尋條件就沿用畫面上的
+function loadOptimizeModeView() {
+  applyOptimizeView({
+    texts: optimizePristineTexts || {},
+    results: { lower: [], upper: [], joint: [], ng: [], final: [] },
+    ngPool: null,
+    ignored: {},
+    runFilterKeys: {},
+    finalHasRun: false,
+  });
+  restoreOptimizePage();
+  markTabInputsSaved('optimize');
+}
+
+function setOptimizeMode(mode) {
+  if (!TEMPLATE_MODES.includes(mode) || mode === optimizeMode) return;
+  const next = getOptimizeModeSettings(mode);
+  optimizeModeSettings[optimizeMode] = getOptimizeModeSettings(optimizeMode);
+  optimizeModeViews[optimizeMode] = captureOptimizeView();
+  optimizeMode = mode;
+  useOptimizeModeSettings(next);
+  if (optimizeModeViews[mode]) applyOptimizeView(optimizeModeViews[mode]);
+  else loadOptimizeModeView();
+  document.getElementById('tab-optimize')?.classList.toggle('opt-mode-pve', mode === 'pve');
+  renderOptimizeExcludeList();
+  renderOptimizeRequiredGearList();
+  renderNgRequiredCoreList();
+  renderNgExcludedCoreList();
+  renderNgAdjustCoreList();
+  renderNgCandidateList(getNgOptimizeCandidates().filter(item => !optimizeNgExcludedCores.has(item.coreName)));
+}
+
+function switchOptimizeTab(mode) {
+  setOptimizeMode(mode);
+  switchTab('optimize', { currentTarget: document.querySelector(`.tab-btn[data-optimize-mode="${mode}"]`) });
 }
 
 function resetTabInputs(tab, recalcFn) {
@@ -7551,6 +7641,17 @@ function clearRareNgResults() {
     const empty = document.getElementById(`opt_${kind}_result_empty`);
     if (empty) empty.textContent = '稀有核心設定已變更，請重新執行最佳化。';
   });
+  // 另一個最佳化分頁留在記憶體的內功、最終結果也一樣作廢
+  Object.values(optimizeModeViews).forEach(view => {
+    view.results.ng = [];
+    view.results.final = [];
+    view.ngPool = null;
+    ['opt_ng_combo_count', 'opt_final_ng_kept_count', 'opt_final_combo_count'].forEach(id => { view.texts[id] = '0'; });
+    ['ng', 'final'].forEach(kind => {
+      view.texts[`opt_${kind}_candidate_note`] = '';
+      view.texts[`opt_${kind}_result_empty`] = '稀有核心設定已變更，請重新執行最佳化。';
+    });
+  });
 }
 
 function renderDB() {
@@ -8130,6 +8231,9 @@ const OPTIMIZE_GEAR_SLOT_CAPACITY = { head:1, body:1, waist:1, hand:1, foot:1, w
 const optimizePanelState = { lower: true, upper: true, joint: true, ng: true, final: true };
 const optimizeDoneSectionState = { upper: true, lower: true, set: true, ng: true };
 const optimizeMetaSectionState = { pending: false, done: false };
+// 目前打開的是 PVP 還是 PVE 最佳化（兩個分頁共用同一套畫面）；另一個模式的設定放在 optimizeModeSettings
+let optimizeMode = 'pvp';
+const optimizeModeSettings = {};
 let optimizeExcludePanelExpanded = false;
 let optimizeExcludedItems = new Set();
 let optimizeRequiredGearPanelExpanded = false;
@@ -8166,53 +8270,125 @@ const NG_ELEMENT_KEYS = ['metal', 'wood', 'water', 'fire', 'earth'];
 const NG_COUNT_KEYS = [...NG_ELEMENT_KEYS, 'wild'];
 const NG_ELEMENT_LABELS = { metal:'金', wood:'木', water:'水', fire:'火', earth:'土', wild:'萬能' };
 
-function getOptimizeExcludeStorageKey() {
-  return `${STORAGE_KEY}_opt_excluded_items`;
+// PVP、PVE 最佳化各存一份設定（2026-12-08 使用者決定拆成兩個分頁）：拆分前的存檔鍵歸 PVP，PVE 的鍵在 opt_ 後面多一段 pve_
+function getOptimizeModeStorageKey(name, mode = optimizeMode) {
+  return `${STORAGE_KEY}_opt_${mode === 'pve' ? 'pve_' : ''}${name}`;
 }
 
-function getOptimizeRequiredGearStorageKey() {
-  return `${STORAGE_KEY}_opt_required_gear`;
+function getOptimizeExcludeStorageKey(mode) {
+  return getOptimizeModeStorageKey('excluded_items', mode);
 }
 
-function getNgRequiredCoreStorageKey() {
-  return `${STORAGE_KEY}_opt_ng_required_cores`;
+function getOptimizeRequiredGearStorageKey(mode) {
+  return getOptimizeModeStorageKey('required_gear', mode);
 }
 
-function getNgExcludedCoreStorageKey() {
-  return `${STORAGE_KEY}_opt_ng_excluded_cores`;
+function getNgRequiredCoreStorageKey(mode) {
+  return getOptimizeModeStorageKey('ng_required_cores', mode);
 }
 
-function getNgAdjustCoreStorageKey() {
-  return `${STORAGE_KEY}_opt_ng_core_adjustments`;
+function getNgExcludedCoreStorageKey(mode) {
+  return getOptimizeModeStorageKey('ng_excluded_cores', mode);
 }
 
-function persistOptimizeExcludedItems() {
+function getNgAdjustCoreStorageKey(mode) {
+  return getOptimizeModeStorageKey('ng_core_adjustments', mode);
+}
+
+function readOptimizeModeSettings(mode) {
+  const readList = (key, keepEmpty) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      return new Set(Array.isArray(saved) ? saved.filter(v => typeof v === 'string' && (keepEmpty || v)) : []);
+    } catch(e) { return new Set(); }
+  };
+  let ngAdjust = {};
   try {
-    localStorage.setItem(getOptimizeExcludeStorageKey(), JSON.stringify(Array.from(optimizeExcludedItems)));
+    const saved = JSON.parse(localStorage.getItem(getNgAdjustCoreStorageKey(mode)) || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) ngAdjust = saved;
+  } catch(e) {}
+  return {
+    excludedItems: readList(getOptimizeExcludeStorageKey(mode), true),
+    requiredGear: readList(getOptimizeRequiredGearStorageKey(mode), true),
+    ngRequired: readList(getNgRequiredCoreStorageKey(mode), false),
+    ngExcluded: readList(getNgExcludedCoreStorageKey(mode), false),
+    ngAdjust,
+  };
+}
+
+// 目前模式的設定就是那幾個全域變數；另一個模式的放在 optimizeModeSettings
+function getOptimizeModeSettings(mode = optimizeMode) {
+  if (mode === optimizeMode) {
+    return {
+      excludedItems: optimizeExcludedItems, requiredGear: optimizeRequiredGearItems,
+      ngRequired: optimizeNgRequiredCores, ngExcluded: optimizeNgExcludedCores, ngAdjust: optimizeNgCoreAdjustments,
+    };
+  }
+  if (!optimizeModeSettings[mode]) optimizeModeSettings[mode] = readOptimizeModeSettings(mode);
+  return optimizeModeSettings[mode];
+}
+
+function useOptimizeModeSettings(settings) {
+  optimizeExcludedItems = settings.excludedItems;
+  optimizeRequiredGearItems = settings.requiredGear;
+  optimizeNgRequiredCores = settings.ngRequired;
+  optimizeNgExcludedCores = settings.ngExcluded;
+  optimizeNgCoreAdjustments = settings.ngAdjust;
+}
+
+// 拆分前只有一份設定：第一次開新版時 PVE 從這份複製（使用者決定），之後兩份各改各的；結果不複製
+function copyOptimizeSettingsToPve() {
+  const marker = `${STORAGE_KEY}_opt_pve_copied`;
+  if (localStorage.getItem(marker)) return;
+  const pairs = ['excluded_items', 'required_gear', 'ng_required_cores', 'ng_excluded_cores', 'ng_core_adjustments']
+    .map(name => [getOptimizeModeStorageKey(name, 'pvp'), getOptimizeModeStorageKey(name, 'pve')]);
+  pairs.push([`${STORAGE_KEY}_tab_optimize`, `${STORAGE_KEY}_tab_optimize_pve`]);
+  const sources = pairs.filter(([from]) => localStorage.getItem(from) !== null);
+  // 新開的瀏覽器還沒有任何設定：先不記成已複製，之後匯入舊備份再開頁時才複製得到
+  if (!sources.length) return;
+  sources.forEach(([from, to]) => {
+    if (localStorage.getItem(to) === null) trySetItem(to, localStorage.getItem(from));
+  });
+  // 拆分前各區有自己的模式選單：存的時候是 PVE 的那幾區，結果不留在 PVP 頁
+  try {
+    const inputs = JSON.parse(localStorage.getItem(`${STORAGE_KEY}_tab_optimize`) || 'null');
+    const snapshot = JSON.parse(localStorage.getItem(getOptimizeSnapshotStorageKey('pvp')) || 'null');
+    const pveKinds = Object.keys(OPTIMIZE_FILTER_PREFIX).filter(kind => inputs?.[`${OPTIMIZE_FILTER_PREFIX[kind]}_mode`] === 'pve');
+    if (snapshot?.resultMap && pveKinds.length) {
+      pveKinds.forEach(kind => { snapshot.resultMap[kind] = []; });
+      trySetItem(getOptimizeSnapshotStorageKey('pvp'), JSON.stringify(snapshot));
+    }
+  } catch(e) {}
+  trySetItem(marker, '1');
+}
+
+function persistOptimizeExcludedItems(mode = optimizeMode) {
+  try {
+    localStorage.setItem(getOptimizeExcludeStorageKey(mode), JSON.stringify(Array.from(getOptimizeModeSettings(mode).excludedItems)));
   } catch(e) {}
 }
 
-function persistOptimizeRequiredGearItems() {
+function persistOptimizeRequiredGearItems(mode = optimizeMode) {
   try {
-    localStorage.setItem(getOptimizeRequiredGearStorageKey(), JSON.stringify(Array.from(optimizeRequiredGearItems)));
+    localStorage.setItem(getOptimizeRequiredGearStorageKey(mode), JSON.stringify(Array.from(getOptimizeModeSettings(mode).requiredGear)));
   } catch(e) {}
 }
 
-function persistNgRequiredCores() {
+function persistNgRequiredCores(mode = optimizeMode) {
   try {
-    localStorage.setItem(getNgRequiredCoreStorageKey(), JSON.stringify(Array.from(optimizeNgRequiredCores)));
+    localStorage.setItem(getNgRequiredCoreStorageKey(mode), JSON.stringify(Array.from(getOptimizeModeSettings(mode).ngRequired)));
   } catch(e) {}
 }
 
-function persistNgExcludedCores() {
+function persistNgExcludedCores(mode = optimizeMode) {
   try {
-    localStorage.setItem(getNgExcludedCoreStorageKey(), JSON.stringify(Array.from(optimizeNgExcludedCores)));
+    localStorage.setItem(getNgExcludedCoreStorageKey(mode), JSON.stringify(Array.from(getOptimizeModeSettings(mode).ngExcluded)));
   } catch(e) {}
 }
 
-function persistNgCoreAdjustments() {
+function persistNgCoreAdjustments(mode = optimizeMode) {
   try {
-    localStorage.setItem(getNgAdjustCoreStorageKey(), JSON.stringify(optimizeNgCoreAdjustments));
+    localStorage.setItem(getNgAdjustCoreStorageKey(mode), JSON.stringify(getOptimizeModeSettings(mode).ngAdjust));
   } catch(e) {}
 }
 
@@ -8249,7 +8425,8 @@ function getOptimizeRequiredGearListItems() {
   });
 }
 
-function pruneOptimizeExcludedItems() {
+function pruneOptimizeExcludedItems(mode = optimizeMode) {
+  const items = getOptimizeModeSettings(mode).excludedItems;
   const validKeys = new Set();
   DB.gear.forEach((entry, index) => {
     const normalized = normalizeDBEntryMeta(entry);
@@ -8258,56 +8435,60 @@ function pruneOptimizeExcludedItems() {
     validKeys.add(`gear_${index}`);
   });
   let changed = false;
-  Array.from(optimizeExcludedItems).forEach(key => {
+  Array.from(items).forEach(key => {
     if (!validKeys.has(key)) {
-      optimizeExcludedItems.delete(key);
+      items.delete(key);
       changed = true;
     }
   });
-  if (changed) persistOptimizeExcludedItems();
+  if (changed) persistOptimizeExcludedItems(mode);
 }
 
-function pruneOptimizeRequiredGearItems() {
+function pruneOptimizeRequiredGearItems(mode = optimizeMode) {
+  const items = getOptimizeModeSettings(mode).requiredGear;
   const validKeys = new Set(getOptimizeRequiredGearListItems().map(item => item.key));
   let changed = false;
-  Array.from(optimizeRequiredGearItems).forEach(key => {
+  Array.from(items).forEach(key => {
     if (!validKeys.has(key)) {
-      optimizeRequiredGearItems.delete(key);
+      items.delete(key);
       changed = true;
     }
   });
-  if (changed) persistOptimizeRequiredGearItems();
+  if (changed) persistOptimizeRequiredGearItems(mode);
 }
 
-function pruneNgRequiredCores() {
+function pruneNgRequiredCores(mode = optimizeMode) {
+  const cores = getOptimizeModeSettings(mode).ngRequired;
   const validCores = new Set(getNgOptimizeCoreItems());
   let changed = false;
-  Array.from(optimizeNgRequiredCores).forEach(coreName => {
+  Array.from(cores).forEach(coreName => {
     if (!validCores.has(coreName)) {
-      optimizeNgRequiredCores.delete(coreName);
+      cores.delete(coreName);
       changed = true;
     }
   });
-  if (changed) persistNgRequiredCores();
+  if (changed) persistNgRequiredCores(mode);
 }
 
-function pruneNgExcludedCores() {
+function pruneNgExcludedCores(mode = optimizeMode) {
+  const cores = getOptimizeModeSettings(mode).ngExcluded;
   const validCores = new Set(getNgOptimizeCoreItems());
   let changed = false;
-  Array.from(optimizeNgExcludedCores).forEach(coreName => {
+  Array.from(cores).forEach(coreName => {
     if (!validCores.has(coreName)) {
-      optimizeNgExcludedCores.delete(coreName);
+      cores.delete(coreName);
       changed = true;
     }
   });
-  if (changed) persistNgExcludedCores();
+  if (changed) persistNgExcludedCores(mode);
 }
 
-function pruneNgCoreAdjustments() {
+function pruneNgCoreAdjustments(mode = optimizeMode) {
+  const settings = getOptimizeModeSettings(mode);
   const validCores = new Set(getNgOptimizeCoreItems());
   const next = {};
   let changed = false;
-  Object.entries(optimizeNgCoreAdjustments || {}).forEach(([coreName, raw]) => {
+  Object.entries(settings.ngAdjust || {}).forEach(([coreName, raw]) => {
     if (!validCores.has(coreName)) {
       changed = true;
       return;
@@ -8320,13 +8501,14 @@ function pruneNgCoreAdjustments() {
       changed = true;
     }
   });
-  if (!changed && Object.keys(next).length !== Object.keys(optimizeNgCoreAdjustments || {}).length) changed = true;
-  optimizeNgCoreAdjustments = next;
-  if (changed) persistNgCoreAdjustments();
+  if (!changed && Object.keys(next).length !== Object.keys(settings.ngAdjust || {}).length) changed = true;
+  if (mode === optimizeMode) optimizeNgCoreAdjustments = next;
+  else settings.ngAdjust = next;
+  if (changed) persistNgCoreAdjustments(mode);
 }
 
-function isOptimizeItemExcluded(type, index) {
-  return optimizeExcludedItems.has(`${type}_${index}`);
+function isOptimizeItemExcluded(type, index, mode = optimizeMode) {
+  return getOptimizeModeSettings(mode).excludedItems.has(`${type}_${index}`);
 }
 
 function setOptimizeExcludedItem(type, index, checked) {
@@ -8484,7 +8666,7 @@ function toggleNgAdjustCorePanel() {
 }
 
 function renderOptimizeExcludeList() {
-  pruneOptimizeExcludedItems();
+  TEMPLATE_MODES.forEach(mode => pruneOptimizeExcludedItems(mode));
   const listEl = document.getElementById('opt_exclude_list');
   const emptyEl = document.getElementById('opt_exclude_empty');
   const summaryEl = document.getElementById('opt_exclude_summary');
@@ -8535,7 +8717,7 @@ function renderOptimizeExcludeList() {
 }
 
 function renderOptimizeRequiredGearList() {
-  pruneOptimizeRequiredGearItems();
+  TEMPLATE_MODES.forEach(mode => pruneOptimizeRequiredGearItems(mode));
   const listEl = document.getElementById('opt_required_gear_list');
   const emptyEl = document.getElementById('opt_required_gear_empty');
   const summaryEl = document.getElementById('opt_required_gear_summary');
@@ -8576,7 +8758,7 @@ function renderOptimizeRequiredGearList() {
 }
 
 function renderNgRequiredCoreList() {
-  pruneNgRequiredCores();
+  TEMPLATE_MODES.forEach(mode => pruneNgRequiredCores(mode));
   const listEl = document.getElementById('opt_ng_required_list');
   const emptyEl = document.getElementById('opt_ng_required_empty');
   const summaryEl = document.getElementById('opt_ng_required_summary');
@@ -8606,7 +8788,7 @@ function renderNgRequiredCoreList() {
 }
 
 function renderNgExcludedCoreList() {
-  pruneNgExcludedCores();
+  TEMPLATE_MODES.forEach(mode => pruneNgExcludedCores(mode));
   const listEl = document.getElementById('opt_ng_excluded_list');
   const emptyEl = document.getElementById('opt_ng_excluded_empty');
   const summaryEl = document.getElementById('opt_ng_excluded_summary');
@@ -8636,7 +8818,7 @@ function renderNgExcludedCoreList() {
 }
 
 function renderNgAdjustCoreList() {
-  pruneNgCoreAdjustments();
+  TEMPLATE_MODES.forEach(mode => pruneNgCoreAdjustments(mode));
   const listEl = document.getElementById('opt_ng_adjust_list');
   const emptyEl = document.getElementById('opt_ng_adjust_empty');
   const summaryEl = document.getElementById('opt_ng_adjust_summary');
@@ -8730,7 +8912,7 @@ function toggleOptimizeMetaSection(kind) {
 }
 
 function updateOptimizeSearchControls() {
-  const mode = document.getElementById('opt_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sortEl = document.getElementById('opt_sort');
   const noteEl = document.getElementById('opt_search_note');
   if (!sortEl || !noteEl) return;
@@ -8744,14 +8926,16 @@ function updateOptimizeSearchControls() {
     : [
         ['expected', '輸出期望最高'],
       ];
+  const previousSort = sortEl.value;
   sortEl.innerHTML = options.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  sortEl.value = options.some(([v]) => v === previousSort) ? previousSort : options[0][0];
   noteEl.textContent = mode === 'pvp'
     ? 'PVP 候選池只吃 PVP 裝備與獨珍；下半 PVP 件數未達 2 的組合會直接排除。'
     : 'PVE 候選池只吃 PVE 裝備與獨珍；下半 PVE 件數未達 2 的組合會直接排除。';
 }
 
 function updateUpperOptimizeSearchControls() {
-  const mode = document.getElementById('opt_upper_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sortEl = document.getElementById('opt_upper_sort');
   const noteEl = document.getElementById('opt_upper_search_note');
   if (!sortEl || !noteEl) return;
@@ -8765,14 +8949,16 @@ function updateUpperOptimizeSearchControls() {
     : [
         ['expected', '輸出期望最高'],
       ];
+  const previousSort = sortEl.value;
   sortEl.innerHTML = options.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  sortEl.value = options.some(([v]) => v === previousSort) ? previousSort : options[0][0];
   noteEl.textContent = mode === 'pvp'
     ? 'PVP 候選池只吃 PVP 裝備與獨珍；上半未達效果一（模式件數 2）直接排除，達效果二（模式件數 4）的組合永遠優先排序。'
     : 'PVE 候選池只吃 PVE 裝備與獨珍；上半未達效果一（模式件數 2）直接排除，達效果二（模式件數 4）的組合永遠優先排序。';
 }
 
 function updateNgOptimizeSearchControls() {
-  const mode = document.getElementById('opt_ng_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sortEl = document.getElementById('opt_ng_sort');
   const noteEl = document.getElementById('opt_ng_search_note');
   if (!sortEl || !noteEl) return;
@@ -8787,14 +8973,16 @@ function updateNgOptimizeSearchControls() {
     : [
         ['expected', '輸出期望最高'],
       ];
+  const previousSort = sortEl.value;
   sortEl.innerHTML = options.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  sortEl.value = options.some(([v]) => v === previousSort) ? previousSort : options[0][0];
   noteEl.textContent = prefilter.enabled
     ? `第一版固定選 6 個內功；已啟用同核心快速預篩，每核心先保留單顆分數前 ${prefilter.limit} 顆，再依指定元素補差異元素外卡。`
     : '第一版固定選 6 個內功；可指定最多 2 種元素最低顆數門檻，合法組合之間直接依排序指標比較。';
 }
 
 function updateJointOptimizeSearchControls() {
-  const mode = document.getElementById('opt_joint_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sortEl = document.getElementById('opt_joint_sort');
   const noteEl = document.getElementById('opt_joint_search_note');
   if (!sortEl || !noteEl) return;
@@ -8808,12 +8996,14 @@ function updateJointOptimizeSearchControls() {
     : [
         ['expected', '輸出期望最高'],
       ];
+  const previousSort = sortEl.value;
   sortEl.innerHTML = options.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  sortEl.value = options.some(([v]) => v === previousSort) ? previousSort : options[0][0];
   noteEl.textContent = '直接窮舉目前候選池中的上半合法組與下半合法組，再以目前的基底（見最上方「最佳化基底」）做 11 件完整重算。';
 }
 
 function updateFinalOptimizeSearchControls() {
-  const mode = document.getElementById('opt_final_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sortEl = document.getElementById('opt_final_sort');
   const noteEl = document.getElementById('opt_final_search_note');
   if (!sortEl || !noteEl) return;
@@ -8827,7 +9017,9 @@ function updateFinalOptimizeSearchControls() {
     : [
         ['expected', '輸出期望最高'],
       ];
+  const previousSort = sortEl.value;
   sortEl.innerHTML = options.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+  sortEl.value = options.some(([v]) => v === previousSort) ? previousSort : options[0][0];
   noteEl.textContent = `沿用已跑出的聯合裝備前 ${FINAL_OPT_JOINT_LIMIT} 組；內功候選先以「目前基底 + 聯合第一名裝備」重新排序後取前 ${FINAL_OPT_NG_LIMIT} 組，交叉後用目前基底重新計算完整裝備 + 內功結果。`;
 }
 
@@ -9198,8 +9390,17 @@ function getNgCoreAdjustment(coreName) {
   };
 }
 
-function getNgOptimizeCandidates(cls) {
-  return DB.ng.map((entry, index) => {
+// 同一顆內功拆成兩筆時，名稱是評分後面加 P（PVP 用）或 E、PVE（PVE 用）
+function splitNgVariantName(name) {
+  const text = String(name || '');
+  const match = text.match(/^(.*\d)(PVE|P|E)$/u);
+  return match ? { base: match[1], suffix: match[2] } : { base: text, suffix: '' };
+}
+
+// PVE 版（E、PVE）只進 PVE 最佳化、P 版只進 PVP；同一顆有一般版也有本模式的版本時只留本模式的版本。
+// 模板比較在沒有本模式版本、也沒有一般版時借用另一版；最佳化不放進候選
+function getNgOptimizeCandidates(cls, mode = optimizeMode) {
+  const candidates = DB.ng.map((entry, index) => {
     const normalized = normalizeDBEntryMeta(entry);
     const meta = normalized.meta || {};
     if (meta.category !== 'inner_skill' || !hasNgTagSlots(meta.tags) || meta.tags.some(tag => !tag)) return null;
@@ -9217,7 +9418,14 @@ function getNgOptimizeCandidates(cls) {
       tagCounts: getNgTagCounts(meta.tags),
       applied,
     };
-  }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+  }).filter(Boolean);
+  const ownSuffixes = mode === 'pve' ? ['E', 'PVE'] : ['P'];
+  const hasOwnVersion = new Set(candidates.map(item => splitNgVariantName(item.name))
+    .filter(variant => ownSuffixes.includes(variant.suffix)).map(variant => variant.base));
+  return candidates.filter(item => {
+    const { base, suffix } = splitNgVariantName(item.name);
+    return suffix ? ownSuffixes.includes(suffix) : !hasOwnVersion.has(base);
+  }).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
 }
 
 function getOptimizeStoredItemIndex(item) {
@@ -9619,7 +9827,7 @@ function setOptimizeBaseNote(section, mode, source) {
 function renderOptimizeBaseBox() {
   const box = document.getElementById('opt_base_box');
   if (!box) return;
-  const rows = TEMPLATE_MODES.map(mode => {
+  const rows = [optimizeMode].map(mode => {
     const source = getOptimizeBaseSource(mode);
     const label = TEMPLATE_MODE_LABELS[mode];
     const problems = templateCompareProblems(buildTemplateCompareContext(mode));
@@ -9907,7 +10115,7 @@ function getOptimizeResultKey(result) {
 // 最終最佳化另有「只列上半效果二」（使用者 2026-11-30：預設打勾，不要的自己取消），PVE、PVP 都有效。
 const OPTIMIZE_FILTER_PREFIX = { lower: 'opt', upper: 'opt_upper', joint: 'opt_joint', ng: 'opt_ng', final: 'opt_final' };
 
-function getOptimizeResultFilter(kind, mode = document.getElementById(`${OPTIMIZE_FILTER_PREFIX[kind]}_mode`)?.value) {
+function getOptimizeResultFilter(kind, mode = optimizeMode) {
   const read = suffix => {
     if (mode !== 'pvp') return null;
     const raw = String(document.getElementById(`${OPTIMIZE_FILTER_PREFIX[kind]}_${suffix}`)?.value ?? '').trim();
@@ -10011,15 +10219,15 @@ function resetOptimizeIgnoredResults(kind) {
 
 function rerenderOptimizeResults(kind) {
   if (kind === 'lower') {
-    renderLowerOptimizeResults(document.getElementById('opt_mode')?.value || 'pve', optimizeLastLowerResults);
+    renderLowerOptimizeResults(optimizeMode, optimizeLastLowerResults);
   } else if (kind === 'upper') {
-    renderUpperOptimizeResults(document.getElementById('opt_upper_mode')?.value || 'pve', optimizeLastUpperResults);
+    renderUpperOptimizeResults(optimizeMode, optimizeLastUpperResults);
   } else if (kind === 'joint') {
-    renderJointOptimizeResults(document.getElementById('opt_joint_mode')?.value || 'pve', optimizeLastJointResults);
+    renderJointOptimizeResults(optimizeMode, optimizeLastJointResults);
   } else if (kind === 'ng') {
-    renderNgOptimizeResults(document.getElementById('opt_ng_mode')?.value || 'pve', optimizeLastNgResults);
+    renderNgOptimizeResults(optimizeMode, optimizeLastNgResults);
   } else if (kind === 'final') {
-    renderFinalOptimizeResults(document.getElementById('opt_final_mode')?.value || 'pve', optimizeLastFinalResults);
+    renderFinalOptimizeResults(optimizeMode, optimizeLastFinalResults);
   }
 }
 
@@ -10279,7 +10487,7 @@ function renderUpperOptimizeResults(mode, results) {
 }
 
 function runLowerOptimize() {
-  const mode = document.getElementById('opt_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sort = document.getElementById('opt_sort')?.value || (mode === 'pvp' ? 'damageRatio' : 'expected');
   resetOptimizeIgnoredResults('lower');
   const counts = {
@@ -10313,7 +10521,7 @@ function runLowerOptimize() {
 }
 
 function runUpperOptimize() {
-  const mode = document.getElementById('opt_upper_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sort = document.getElementById('opt_upper_sort')?.value || (mode === 'pvp' ? 'damageRatio' : 'expected');
   resetOptimizeIgnoredResults('upper');
   const counts = {
@@ -10542,7 +10750,7 @@ function renderJointOptimizeResults(mode, results) {
 }
 
 function runJointOptimize() {
-  const mode = document.getElementById('opt_joint_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sort = document.getElementById('opt_joint_sort')?.value || (mode === 'pvp' ? 'damageRatio' : 'expected');
   resetOptimizeIgnoredResults('joint');
   optimizeLastJointResults = [];
@@ -10650,7 +10858,7 @@ function buildNgOptimizeResults(mode, sort, baseSource = getOptimizeBaseSource(m
     };
   }
 
-  const allCandidates = getNgOptimizeCandidates(baseSource.cls).filter(item => !excludedCores.has(item.coreName));
+  const allCandidates = getNgOptimizeCandidates(baseSource.cls, mode).filter(item => !excludedCores.has(item.coreName));
   const allUniqueCores = new Set(allCandidates.map(item => item.coreName));
   if (new Set(allCandidates.map(item => item.conflictName)).size < 6) {
     return {
@@ -11139,7 +11347,7 @@ function saveFinalOptimizeResultAsStacks(resultKey, rank = 0) {
 }
 
 function runNgOptimize() {
-  const mode = document.getElementById('opt_ng_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sort = document.getElementById('opt_ng_sort')?.value || (mode === 'pvp' ? 'damageRatio' : 'expected');
   resetOptimizeIgnoredResults('ng');
   optimizeLastNgResults = [];
@@ -11595,7 +11803,7 @@ function renderFinalOptimizeResults(mode, results) {
 }
 
 function runFinalOptimize() {
-  const mode = document.getElementById('opt_final_mode')?.value || 'pve';
+  const mode = optimizeMode;
   const sort = document.getElementById('opt_final_sort')?.value || (mode === 'pvp' ? 'damageRatio' : 'expected');
   resetOptimizeIgnoredResults('final');
   optimizeLastFinalResults = [];
@@ -12889,7 +13097,7 @@ function migrateSeasonNgInventory(replacements, marker) {
       if (stacks) save('ng_stacks', stacks);
       if (ui) save('ng_ui', ui);
       // 快照的排行與索引都以舊庫計算。搜尋條件另存，可直接重跑。
-      writes.set(getOptimizeSnapshotStorageKey(), null);
+      TEMPLATE_MODES.forEach(mode => writes.set(getOptimizeSnapshotStorageKey(mode), null));
     }
     writes.set(marker, '1');
   } catch (e) {
@@ -14001,7 +14209,7 @@ function templateCompareCandidates(kind) {
       .map(({ entry, index, meta }) => ({
         key: `gear:${entry.name}`, kind, group: meta.slot, groupLabel: OPTIMIZE_GEAR_SLOT_LABELS[meta.slot], label: entry.name,
         shortName: entry.name, names: [entry.name], pvp: entry, pve: entry, detail: OPTIMIZE_GEAR_CATEGORY_LABELS[meta.category] || '',
-        similarKey: meta.category, excluded: isOptimizeItemExcluded('gear', index),
+        similarKey: meta.category, excludedModes: TEMPLATE_MODES.filter(mode => isOptimizeItemExcluded('gear', index, mode)),
       }));
   }
   // 同一顆內功拆成 P、E 兩筆的合成一列：PVP 用 P 版，PVE 用 E 版
@@ -14010,10 +14218,9 @@ function templateCompareCandidates(kind) {
     if (!entry?.name || isTemplateRoutineEntry(entry)) return;
     const meta = normalizeDBEntryMeta(entry).meta || {};
     if (meta.category !== 'inner_skill' || !templateNgTags(entry.name)) return;
-    const match = entry.name.match(/^(.*\d)(PVE|P|E)$/u);
-    const base = match ? match[1] : entry.name;
+    const { base, suffix } = splitNgVariantName(entry.name);
     if (!byBase.has(base)) byBase.set(base, []);
-    byBase.get(base).push({ entry, index, suffix: match ? match[2] : '' });
+    byBase.get(base).push({ entry, index, suffix });
   });
   return [...byBase.entries()].map(([base, list]) => {
     const pvpItem = list.find(item => item.suffix === 'P') || list.find(item => !item.suffix) || list[0];
@@ -14027,7 +14234,7 @@ function templateCompareCandidates(kind) {
       shortName: base.replace(/^\D+/u, '') || base,
       names: list.map(item => item.entry.name), pvp: pvpItem.entry, pve: pveItem.entry,
       detail: templateTagText(tags), similarKey: tags.slice().sort().join(','),
-      excluded: list.some(item => isOptimizeItemExcluded('ng', item.index)),
+      excludedModes: TEMPLATE_MODES.filter(mode => list.some(item => isOptimizeItemExcluded('ng', item.index, mode))),
     };
   });
 }
@@ -14425,7 +14632,7 @@ function renderTemplateCompareTable() {
           `<button type="button" class="db-btn" data-tplcmp-mode="${mode}" data-tplcmp-key="${escHtml(row.key)}" ${row[mode].rareWarning ? 'disabled title="超過稀有內功上限"' : ''} onclick="swapTemplateItemFromCompare(this.dataset.tplcmpMode, this.dataset.tplcmpKey)">${TEMPLATE_MODE_LABELS[mode]} 換上</button>`).join('');
         const target = view === 'all' ? templateCompareTargetText(row) : templateCompareSideText(row[view]);
         return `<tr${equippedHere(row) ? ' class="tplcmp-equipped"' : ''}>
-          ${deleteCell}<td>${escHtml(row.label)}${row.excluded ? ' <span class="tplcmp-label tplcmp-label-note">已排除</span>' : ''}<div class="tpl-note">${escHtml(row.detail)}</div>${row.dominatedByShort.length ? `<div class="tplcmp-dominated">明顯較 ${row.dominatedByShort.map(escHtml).join('、')} 差</div>` : ''}</td>
+          ${deleteCell}<td>${escHtml(row.label)}${row.excludedModes?.length ? ` <span class="tplcmp-label tplcmp-label-note">${row.excludedModes.length > 1 ? '' : `${TEMPLATE_MODE_LABELS[row.excludedModes[0]]} `}已排除</span>` : ''}<div class="tpl-note">${escHtml(row.detail)}</div>${row.dominatedByShort.length ? `<div class="tplcmp-dominated">明顯較 ${row.dominatedByShort.map(escHtml).join('、')} 差</div>` : ''}</td>
           ${metricColumns.map(([, value]) => `<td class="tplcmp-num">${fmtTemplatePct(value(row))}</td>`).join('')}
           <td>${labels}</td>
           <td class="tplcmp-small">${target}</td>
@@ -14829,28 +15036,8 @@ window.onload = function() {
     const s = localStorage.getItem(`${STORAGE_KEY}_ng_stacks`);
     if (s) normalizeNgStacks(JSON.parse(s));
   } catch(e) {}
-  try {
-    const savedExcluded = JSON.parse(localStorage.getItem(getOptimizeExcludeStorageKey()) || '[]');
-    optimizeExcludedItems = new Set(Array.isArray(savedExcluded) ? savedExcluded.filter(v => typeof v === 'string') : []);
-  } catch(e) { optimizeExcludedItems = new Set(); }
-  try {
-    const savedRequiredGear = JSON.parse(localStorage.getItem(getOptimizeRequiredGearStorageKey()) || '[]');
-    optimizeRequiredGearItems = new Set(Array.isArray(savedRequiredGear) ? savedRequiredGear.filter(v => typeof v === 'string') : []);
-  } catch(e) { optimizeRequiredGearItems = new Set(); }
-  try {
-    const savedRequiredCores = JSON.parse(localStorage.getItem(getNgRequiredCoreStorageKey()) || '[]');
-    optimizeNgRequiredCores = new Set(Array.isArray(savedRequiredCores) ? savedRequiredCores.filter(v => typeof v === 'string' && v) : []);
-  } catch(e) { optimizeNgRequiredCores = new Set(); }
-  try {
-    const savedExcludedCores = JSON.parse(localStorage.getItem(getNgExcludedCoreStorageKey()) || '[]');
-    optimizeNgExcludedCores = new Set(Array.isArray(savedExcludedCores) ? savedExcludedCores.filter(v => typeof v === 'string' && v) : []);
-  } catch(e) { optimizeNgExcludedCores = new Set(); }
-  try {
-    const savedAdjustments = JSON.parse(localStorage.getItem(getNgAdjustCoreStorageKey()) || '{}');
-    optimizeNgCoreAdjustments = savedAdjustments && typeof savedAdjustments === 'object' && !Array.isArray(savedAdjustments)
-      ? savedAdjustments
-      : {};
-  } catch(e) { optimizeNgCoreAdjustments = {}; }
+  copyOptimizeSettingsToPve();
+  useOptimizeModeSettings(readOptimizeModeSettings('pvp'));
   loadNgZhoutianEffects();
   renderNgZhoutianEffectsTable();
   restoreNeigongUiState();
@@ -14870,6 +15057,7 @@ window.onload = function() {
   refreshDBDropdowns();
   renderTemplatePage();
   renderOptimizePage();
+  optimizePristineTexts = collectOptimizeTextMap();
   restoreOptimizePage();
   renderOptimizeExcludeList();
   renderOptimizeRequiredGearList();
