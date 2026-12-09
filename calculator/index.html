@@ -4578,7 +4578,8 @@ function compactOptimizeResultForSnapshot(result) {
   if (result.elementCounts && typeof result.elementCounts === 'object') out.elementCounts = { ...result.elementCounts };
   if (result.zhoutianCounts && typeof result.zhoutianCounts === 'object') out.zhoutianCounts = { ...result.zhoutianCounts };
   if (result.appliedTotal && typeof result.appliedTotal === 'object') out.appliedTotal = { ...result.appliedTotal };
-  if (result.coreZones && typeof result.coreZones === 'object') out.coreZones = { ...result.coreZones };
+  // 沒用分類的結果是空的，不寫進快照，存檔大小和以前相同
+  if (result.coreZones && typeof result.coreZones === 'object' && Object.keys(result.coreZones).length) out.coreZones = { ...result.coreZones };
   return out;
 }
 
