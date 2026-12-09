@@ -1010,6 +1010,82 @@
     font-size: 12px;
     letter-spacing: 1px;
   }
+  /* 武蘊：節點多，列高收緊 */
+  #wuyun_table td { vertical-align: middle; }
+  #wuyun_table select.db-sel { width: auto; padding: 3px 8px; }
+  /* 武蘊的提醒列（使用者 12/9 要求）：固定在分頁列下方，邊點邊看剩下點數、累計效益，違規用紅字 */
+  .wuyun-bar {
+    position: sticky;
+    top: calc(var(--tabbar-h, 124px) + 8px);
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    align-items: baseline;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border: 1px solid rgba(168, 122, 47, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 252, 246, 0.97);
+    box-shadow: 0 6px 16px rgba(24, 33, 43, 0.08);
+    color: #4f4538;
+    font-size: 13px;
+  }
+  .wuyun-bar > span, .wuyun-gain-line > span, .wuyun-info-gain > span { white-space: nowrap; }
+  .wuyun-bar > span.bad { white-space: normal; }
+  .wuyun-bar > .db-btn { margin-left: auto; }
+  .wuyun-bar b { color: #7a5320; font-size: 15px; }
+  .wuyun-bar .ok { color: #2e6d8f; }
+  .wuyun-bar .bad, .wuyun-bar .bad b, .wuyun-bad { color: #b24842; font-weight: bold; }
+  .wuyun-prompt {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(168, 122, 47, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 249, 239, 0.9);
+    color: #4f4538;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  /* 圓盤在左、選到的節點內容在右；窄螢幕上下排 */
+  .wuyun-board { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .wuyun-board { grid-template-columns: minmax(0, 1fr); } }
+  .wuyun-info {
+    padding: 14px 16px;
+    border: 1px solid rgba(168, 122, 47, 0.18);
+    border-radius: 14px;
+    background: rgba(255, 252, 247, 0.72);
+    color: #333333;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .wuyun-info-title { color: #4f4538; font-size: 15px; font-weight: bold; }
+  .wuyun-info .tpl-row { margin: 8px 0 0; }
+  .wuyun-info-gain, .wuyun-gain-line { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; color: #333333; line-height: 1.9; }
+  /* 武蘊的圓盤：照遊戲羅盤的位置，點節點是選取 */
+  .wuyun-compass-wrap { overflow-x: auto; }
+  /* 用 block＋左右 auto 置中：比容器寬時只往右溢出，才捲得到左半邊（text-align 置中會有一半捲不到） */
+  .wuyun-compass { display: block; width: 100%; min-width: 560px; max-width: 760px; height: auto; margin: 0 auto; }
+  .wuyun-compass text { text-anchor: middle; dominant-baseline: central; font-size: 24px; fill: #8a7a63; }
+  .wuyun-compass .edge { fill: none; stroke: #d9cdb2; stroke-width: 4; }
+  .wuyun-compass .node, .wuyun-compass .slot, .wuyun-compass .center { cursor: pointer; }
+  .wuyun-compass g:focus-visible { outline: 2px solid #2e6d8f; outline-offset: 2px; }
+  .wuyun-compass .ring { fill: none; stroke: #2e6d8f; stroke-width: 4; }
+  .wuyun-compass .ring.next { stroke: #a87a2f; stroke-width: 3; stroke-dasharray: 8 7; }
+  .wuyun-compass .node circle { fill: #fffdf8; stroke: #c9bda8; stroke-width: 2.5; }
+  .wuyun-compass .node.on circle { fill: #f6e9c8; stroke: #a87a2f; stroke-width: 3.5; }
+  .wuyun-compass .node.on text { fill: #4f4538; font-weight: bold; }
+  .wuyun-compass .node.on circle.badge { fill: #8b6230; stroke: none; }
+  .wuyun-compass .node.on text.badge-text { fill: #fffaf1; font-size: 19px; }
+  .wuyun-compass .locked circle { fill: #f6f3ee; stroke: #c9bda8; stroke-width: 2; stroke-dasharray: 6 5; }
+  .wuyun-compass .slot circle { fill: #f7fafc; stroke: #c3d0dd; stroke-width: 2.5; }
+  .wuyun-compass .slot text { fill: #7d8fa3; font-size: 20px; }
+  .wuyun-compass .slot.on circle { fill: #dfe9f2; stroke: #5d748d; stroke-width: 3.5; }
+  .wuyun-compass .slot.on text { fill: #36506b; font-weight: bold; }
+  .wuyun-compass .center circle { fill: #fffdf8; stroke: #a87a2f; stroke-width: 3; }
+  .wuyun-compass .center text { fill: #7a5320; font-size: 26px; }
+  .wuyun-compass .center.on circle { fill: #8b6230; }
+  .wuyun-compass .center.on text { fill: #fffaf1; font-weight: bold; }
   /* 敵方區塊沿用 PVP 裝備比較「對手」的灰藍配色 */
   .tpl-enemy-box {
     margin-top: 16px;
@@ -1498,6 +1574,7 @@
   <button class="tab-btn" onclick="switchTab('database')">📦 資料庫</button>
   <button class="tab-btn" onclick="switchTab('template')">模板</button>
   <button class="tab-btn" onclick="switchTab('template-compare')">模板比較</button>
+  <button class="tab-btn" onclick="switchTab('wuyun')">武蘊</button>
   <button class="tab-btn" data-optimize-mode="pvp" onclick="switchOptimizeTab('pvp')">PVP 最佳化</button>
   <button class="tab-btn" data-optimize-mode="pve" onclick="switchOptimizeTab('pve')">PVE 最佳化</button>
   <button class="tab-btn" onclick="switchTab('settings')">⚙ 公式設定</button>
@@ -2186,6 +2263,11 @@
 <!-- ==================== TAB: 模板比較 ==================== -->
 <div id="tab-template-compare" class="tab-pane">
   <div id="tplcmp_box"></div>
+</div>
+
+<!-- ==================== TAB: 武蘊 ==================== -->
+<div id="tab-wuyun" class="tab-pane">
+  <div id="wuyun_box"></div>
 </div>
 
 <!-- ==================== TAB: 最佳化 ==================== -->
@@ -4273,6 +4355,7 @@ function switchTab(tab, evt) {
   if (tab === 'ng-season-reference') renderSeasonReference();
   if (typeof checkAllFieldRanges === 'function') checkAllFieldRanges(document.getElementById('tab-' + tab));
   if (tab === 'template-compare') renderTemplateComparePage();
+  if (tab === 'wuyun') renderWuyunPage();
   if (tab === 'optimize') renderOptimizeBaseBox();
 }
 
@@ -13107,6 +13190,637 @@ function deleteTemplateCompareItem(key) {
   refreshDBDropdowns();
   renderOptimizePage();
   renderTemplateComparePage();
+}
+
+// ===================== TAB: 武蘊 =====================
+// 星樞羅盤（2026-12-09 使用者截圖 掃描/20261209_1540 與說明）：算每個屬性節點下一級的收益，並排出建議點法；
+// 中心與技能格只計點數、不算傷害；還沒開放的「?」節點只顯示、不能點；不花點數的被動小節點不列。
+// 模板的數值面板本來就含一套武蘊（使用者 12/9 說明）：目前點法（選單、圓盤）之外，PVP、PVE 模板各記一套「模板的武蘊」（tpl）。
+// 算的時候是「扣掉模板那套、換上目前點法」：只把兩者的差加減到模板面板上，已經含的不可以再加（會重複算），
+// 累計效益、再點一點、建議點法都從這塊面板算起。把目前點法設為模板時，可以把差額寫回模板的數值面板（模板頁跟著變）。
+const WUYUN_STORAGE_KEY = `${STORAGE_KEY}_wuyun`;
+const WUYUN_MAX_STEPS = 3;
+const WUYUN_DEFAULT_POINTS = 37;
+const WUYUN_UNLOCK_COST = 2;
+const WUYUN_ARMS = [['up', '上（首領）'], ['down', '下（流派）'], ['left', '左'], ['right', '右']];
+const WUYUN_STAT_LABELS = {
+  bossOver: '首領克制', bossRes: '首領抵禦', styleOver: '流派克制', styleRes: '流派抵禦', atk: '攻擊', hit: '命中', crit: '會心',
+  elemAtk: '元素攻擊', breakDef: '破防', ignoreElem: '忽視元素抗性', def: '防禦', block: '格擋', critRes: '會心抗性', elemRes: '全元素抗性', hp: '氣血上限',
+};
+// 屬性加到模板面板的哪一欄。首領克制只進 PVE（PVE 面板的 styleOver 就是首領克制），流派克制、流派抵禦只進 PVP；
+// 首領抵禦不進任何公式（本頁沒有算 PVE 防禦），模板也沒有這一欄。PVE 公式用不到防禦欄，
+// 列進來是為了把點法設為 PVE 模板時，數值面板的防禦、氣血一起更新
+const WUYUN_PANEL_KEYS = {
+  pvp: { styleOver: 'styleOver', styleRes: 'bStyleRes', atk: 'atk', hit: 'hit', crit: 'crit', elemAtk: 'elemAtk', breakDef: 'breakDef', ignoreElem: 'ignoreElem',
+    def: 'bDef', block: 'bBlock', critRes: 'bCritRes', elemRes: 'bElemRes', hp: 'hp' },
+  pve: { bossOver: 'styleOver', atk: 'atk', hit: 'hit', crit: 'crit', elemAtk: 'elemAtk', breakDef: 'breakDef', ignoreElem: 'ignoreElem',
+    def: 'bDef', block: 'bBlock', critRes: 'bCritRes', elemRes: 'bElemRes', hp: 'hp' },
+};
+// 每個節點最多點 3 次，每次 1 點（使用者 12/9 確認）。steps 每一筆是「點這一點之後是第幾級、加多少、花幾點」，規則改了只改這裡。
+// stats 是遊戲畫面上的數值；前兩層（ring 1、2）的第一點直接到 2 級、兩個屬性都加兩倍，所以點滿是 3 點、4 級；第三層一點一級
+function wuyunSteps(stats, ring) {
+  const double = ring <= 2;
+  return [1, 2, 3].map(n => ({
+    level: double ? n + 1 : n,
+    cost: 1,
+    stats: Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, value * (n === 1 && double ? 2 : 1)])),
+  }));
+}
+// side 是圓盤上的位置：0 在那條線上，-1、1 在同一圈的兩側（上下兩條線是左、右，左右兩條線是上、下）
+function wuyunNode(id, name, arm, ring, side, prev, stats) {
+  return { id, name, arm, ring, side, prev, stats, steps: wuyunSteps(stats, ring) };
+}
+// prev 是前置節點（null 是中心），照羅盤的連線；同一條線由內往外排，前置一定排在前面
+const WUYUN_NODES = [
+  wuyunNode('yudi', '禦敵', 'up', 1, 0, null, { bossOver: 250, bossRes: 520 }),
+  wuyunNode('zhenge', '枕戈', 'up', 2, 0, 'yudi', { bossOver: 250, bossRes: 520 }),
+  wuyunNode('baizhan', '百戰', 'up', 3, 0, 'zhenge', { bossOver: 250, hp: 4800 }),
+  wuyunNode('budong', '不動', 'up', 3, -1, 'baizhan', { crit: 105, hp: 3800 }),
+  wuyunNode('tiebi', '鐵壁', 'up', 3, 1, 'baizhan', { crit: 105, hp: 3800 }),
+  wuyunNode('xingyao', '星曜', 'down', 1, 0, null, { styleOver: 250, styleRes: 520 }),
+  wuyunNode('fenghua', '風華', 'down', 2, 0, 'xingyao', { styleOver: 250, styleRes: 520 }),
+  wuyunNode('tianrui', '天瑞', 'down', 3, 0, 'fenghua', { styleOver: 250, hp: 4800 }),
+  wuyunNode('mogong', '墨攻', 'down', 3, -1, 'tianrui', { crit: 105, hp: 3800 }),
+  wuyunNode('suiqiong', '碎瓊', 'down', 3, 1, 'tianrui', { crit: 105, hp: 3800 }),
+  wuyunNode('yuxin', '御心', 'left', 1, 0, null, { hit: 165, critRes: 90 }),
+  wuyunNode('huajie', '化解', 'left', 2, 0, 'yuxin', { elemAtk: 105, hp: 4500 }),
+  wuyunNode('kundou', '困鬥', 'left', 2, -1, 'huajie', { breakDef: 250, hp: 4500 }),
+  wuyunNode('chenzhou', '沉舟', 'left', 2, 1, 'huajie', { ignoreElem: 85, hp: 4500 }),
+  wuyunNode('jiaozhun', '矯準', 'left', 3, 0, 'huajie', { crit: 70, def: 470 }),
+  wuyunNode('huodou', '禍斗', 'right', 1, 0, null, { hit: 165, block: 105 }),
+  wuyunNode('huyou', '護佑', 'right', 2, 0, 'huodou', { ignoreElem: 85, hp: 4500 }),
+  wuyunNode('guixin', '歸心', 'right', 2, -1, 'huyou', { elemAtk: 105, elemRes: 150 }),
+  wuyunNode('suren', '速刃', 'right', 2, 1, 'huyou', { atk: 170, def: 420 }),
+  wuyunNode('wanjun', '萬鈞', 'right', 3, 0, 'huyou', { crit: 70, def: 470 }),
+];
+const WUYUN_SLOTS = [
+  { id: 'up_left', side: -1, name: '技能格・左', arm: 'up', prev: 'budong' },
+  { id: 'up_mid', side: 0, name: '技能格・中', arm: 'up', prev: 'baizhan' },
+  { id: 'up_right', side: 1, name: '技能格・右', arm: 'up', prev: 'tiebi' },
+  { id: 'down_left', side: -1, name: '技能格・左', arm: 'down', prev: 'mogong' },
+  { id: 'down_mid', side: 0, name: '技能格・中', arm: 'down', prev: 'tianrui' },
+  { id: 'down_right', side: 1, name: '技能格・右', arm: 'down', prev: 'suiqiong' },
+  { id: 'left', side: 0, name: '技能格', arm: 'left', prev: 'jiaozhun' },
+  { id: 'right', side: 0, name: '技能格', arm: 'right', prev: 'wanjun' },
+];
+// 還沒開放的「?」節點：只顯示、不能點（使用者 12/9 要求先放上去）。after 是排在哪個節點後面，link 是羅盤上接在誰後面
+const WUYUN_LOCKED = [
+  { arm: 'up', ring: 2, side: -1, after: 'zhenge', link: '枕戈' }, { arm: 'up', ring: 2, side: 1, after: 'zhenge', link: '枕戈' },
+  { arm: 'down', ring: 2, side: -1, after: 'fenghua', link: '風華' }, { arm: 'down', ring: 2, side: 1, after: 'fenghua', link: '風華' },
+  { arm: 'left', ring: 3, side: -1, after: 'jiaozhun', link: '矯準' }, { arm: 'left', ring: 3, side: -1, outer: true, after: 'jiaozhun', link: '上一個？' },
+  { arm: 'left', ring: 3, side: 1, after: 'jiaozhun', link: '矯準' }, { arm: 'left', ring: 3, side: 1, outer: true, after: 'jiaozhun', link: '上一個？' },
+  { arm: 'right', ring: 3, side: -1, after: 'wanjun', link: '萬鈞' }, { arm: 'right', ring: 3, side: -1, outer: true, after: 'wanjun', link: '上一個？' },
+  { arm: 'right', ring: 3, side: 1, after: 'wanjun', link: '萬鈞' }, { arm: 'right', ring: 3, side: 1, outer: true, after: 'wanjun', link: '上一個？' },
+];
+const WUYUN_NODE_BY_ID = Object.fromEntries(WUYUN_NODES.map(node => [node.id, node]));
+let wuyunState = null;
+
+function wuyunClampSteps(value) {
+  return Math.min(WUYUN_MAX_STEPS, Math.max(0, Math.floor(templateNumber(value))));
+}
+
+// 一套點法：中心、每個節點點了幾點（0～3，不是級數；級數看節點資料的 steps[].level）、技能格
+function normalizeWuyunBuild(src) {
+  return {
+    center: src?.center === true,
+    steps: Object.fromEntries(WUYUN_NODES.map(node => [node.id, wuyunClampSteps(src?.steps?.[node.id])])),
+    slots: Object.fromEntries(WUYUN_SLOTS.map(slot => [slot.id, src?.slots?.[slot.id] === true])),
+  };
+}
+
+// 最上層是目前點法；tpl 是 PVP、PVE 模板各自的武蘊（set 是設定過了沒，沒設定過當成模板不含武蘊）
+function normalizeWuyunState(data) {
+  const src = data && typeof data === 'object' ? data : {};
+  const points = parseFloat(src.points);
+  return {
+    points: Number.isFinite(points) && points >= 0 ? Math.floor(points) : WUYUN_DEFAULT_POINTS,
+    sort: TEMPLATE_COMPARE_SORTS[src.sort] ? src.sort : 'both',
+    ...normalizeWuyunBuild(src),
+    tpl: Object.fromEntries(TEMPLATE_MODES.map(mode => [mode, { set: src.tpl?.[mode]?.set === true, ...normalizeWuyunBuild(src.tpl?.[mode]) }])),
+  };
+}
+
+function getWuyunState() {
+  if (!wuyunState) {
+    try {
+      wuyunState = normalizeWuyunState(JSON.parse(localStorage.getItem(WUYUN_STORAGE_KEY) || 'null'));
+    } catch (e) {
+      wuyunState = normalizeWuyunState(null);
+    }
+  }
+  return wuyunState;
+}
+
+function saveWuyunState() {
+  if (!trySetItem(WUYUN_STORAGE_KEY, JSON.stringify(getWuyunState()))) alertStorageFull('武蘊');
+}
+
+// build 是一套點法（目前點法或某個模板的武蘊）
+function wuyunSpent(build) {
+  const levelCost = WUYUN_NODES.reduce((sum, node) => sum + node.steps.slice(0, build.steps[node.id]).reduce((total, step) => total + step.cost, 0), 0);
+  return levelCost + WUYUN_SLOTS.filter(slot => build.slots[slot.id]).length * WUYUN_UNLOCK_COST + (build.center ? WUYUN_UNLOCK_COST : 0);
+}
+
+// 由內往外的前置節點（不含自己）
+function wuyunAncestors(item) {
+  const path = [];
+  for (let node = WUYUN_NODE_BY_ID[item.prev]; node; node = WUYUN_NODE_BY_ID[node.prev]) path.unshift(node);
+  return path;
+}
+
+function wuyunStatsText(stats) {
+  return Object.entries(stats).map(([key, value]) => `${WUYUN_STAT_LABELS[key]} +${value}`).join('、');
+}
+
+function addWuyunStatsToPanel(panel, mode, stats, sign = 1) {
+  Object.entries(stats).forEach(([key, value]) => {
+    const target = WUYUN_PANEL_KEYS[mode][key];
+    if (target) panel[target] += sign * value;
+  });
+  return panel;
+}
+
+// 基準是模板比較的「目前」（含身上內功的周天與核心微調）；模板沒設定好的那個模式不算
+function buildWuyunContexts() {
+  return Object.fromEntries(TEMPLATE_MODES.map(mode => {
+    const ctx = buildTemplateCompareContext(mode);
+    const ready = templatePanelHasValues(ctx.tpl.self) && (mode !== 'pvp' || templatePanelHasValues(ctx.tpl.enemy));
+    return [mode, { ctx, ready }];
+  }));
+}
+
+function wuyunBasePanels(contexts) {
+  return Object.fromEntries(TEMPLATE_MODES.map(mode => [mode, { ...contexts[mode].ctx.panel }]));
+}
+
+// 兩套點法的差：to 比 from 多出來的那幾點 sign 是 1，少掉的是 -1
+function forEachWuyunDiff(from, to, fn) {
+  WUYUN_NODES.forEach(node => {
+    const a = from[node.id];
+    const b = to[node.id];
+    for (let i = Math.min(a, b); i < Math.max(a, b); i++) fn(node.steps[i].stats, b > a ? 1 : -1);
+  });
+}
+
+// 目前點法的面板：模板面板扣掉模板那套武蘊、換上目前點法（PVP、PVE 模板各扣各的）
+function wuyunPlanPanels(state, contexts) {
+  const panels = wuyunBasePanels(contexts);
+  TEMPLATE_MODES.forEach(mode => forEachWuyunDiff(state.tpl[mode].steps, state.steps, (stats, sign) => addWuyunStatsToPanel(panels[mode], mode, stats, sign)));
+  return panels;
+}
+
+// 把目前點法設為模板時，模板的數值面板各欄要加減多少（給人核對用的文字）
+function wuyunTemplateDiffText(state, mode) {
+  const sum = {};
+  forEachWuyunDiff(state.tpl[mode].steps, state.steps, (stats, sign) => {
+    Object.entries(stats).forEach(([key, value]) => { if (WUYUN_PANEL_KEYS[mode][key]) sum[key] = (sum[key] || 0) + sign * value; });
+  });
+  return Object.entries(sum).filter(([, value]) => value).map(([key, value]) => `${WUYUN_STAT_LABELS[key]} ${value > 0 ? '+' : '−'}${Math.abs(value)}`).join('、');
+}
+
+function wuyunEvaluate(contexts, panels) {
+  const out = { pvpAtk: null, pvpDef: null, pveAtk: null };
+  if (contexts.pvp.ready) {
+    const { ctx } = contexts.pvp;
+    const result = evaluateTemplatePanel('pvp', ctx.tpl, panels.pvp, ctx.counts, ctx.adjust);
+    out.pvpAtk = result.myExpected;
+    out.pvpDef = result.myHits;
+  }
+  if (contexts.pve.ready) {
+    const { ctx } = contexts.pve;
+    out.pveAtk = evaluateTemplatePanel('pve', ctx.tpl, panels.pve, ctx.counts, ctx.adjust).expected;
+  }
+  return out;
+}
+
+function wuyunChange(after, before) {
+  return { pvpAtk: templatePct(after.pvpAtk, before.pvpAtk), pvpDef: templatePct(after.pvpDef, before.pvpDef), pveAtk: templatePct(after.pveAtk, before.pveAtk) };
+}
+
+// 排序目標的分數；那個模式的模板沒設定好就是 null
+function wuyunScore(sort, change) {
+  if (sort === 'both') return change.pvpAtk == null || change.pvpDef == null ? null : change.pvpAtk + change.pvpDef;
+  return change[sort];
+}
+
+// 每個節點在目前點法上單獨再點一點的收益（不含補前置）。done 是打算點幾點，level 是對應第幾級
+function computeWuyunRows(state, contexts) {
+  const before = wuyunEvaluate(contexts, wuyunPlanPanels(state, contexts));
+  return WUYUN_NODES.map(node => {
+    const done = state.steps[node.id];
+    const level = done ? node.steps[done - 1].level : 0;
+    const step = node.steps[done];
+    if (!step) return { node, done, level, next: null };
+    const panels = wuyunPlanPanels(state, contexts);
+    TEMPLATE_MODES.forEach(mode => addWuyunStatsToPanel(panels[mode], mode, step.stats));
+    return { node, done, level, next: { ...step, change: wuyunChange(wuyunEvaluate(contexts, panels), before) } };
+  });
+}
+
+// 已點或已勾的東西，前置還沒點的節點（照 WUYUN_NODES 的順序，由內往外）
+function wuyunMissingPrereqs(state) {
+  const need = new Set();
+  [...WUYUN_NODES.filter(node => state.steps[node.id] > 0), ...WUYUN_SLOTS.filter(slot => state.slots[slot.id])]
+    .forEach(item => wuyunAncestors(item).forEach(node => { if (!state.steps[node.id]) need.add(node.id); }));
+  return WUYUN_NODES.filter(node => need.has(node.id));
+}
+
+// 違規：超出點數、沒點前置、中心沒開（前置點 1 點就算有）
+function wuyunViolations(state) {
+  const list = [];
+  const over = wuyunSpent(state) - state.points;
+  if (over > 0) list.push(`超出 ${over} 點`);
+  const chosen = WUYUN_NODES.some(node => state.steps[node.id] > 0) || WUYUN_SLOTS.some(slot => state.slots[slot.id]);
+  if (chosen && !state.center) list.push('中心還沒開');
+  const missing = wuyunMissingPrereqs(state);
+  if (missing.length) list.push(`沒點前置：${missing.map(node => node.name).join('、')}`);
+  return list;
+}
+
+// 目前點法相對模板的累計效益
+function computeWuyunTotal(state, contexts) {
+  return wuyunChange(wuyunEvaluate(contexts, wuyunPlanPanels(state, contexts)), wuyunEvaluate(contexts, wuyunBasePanels(contexts)));
+}
+
+// 建議點法：先補齊已點、已勾項目缺的前置（含中心；前置點 1 點就夠），剩下的點數每次挑「補前置＋這一點」整串算起來每點收益最高的，
+// 每挑一次都在累積後的面板上重算。是逐步挑的走法，不保證是最佳解
+function computeWuyunSuggestion(state, contexts) {
+  const done = { ...state.steps };
+  let center = state.center;
+  let remaining = state.points - wuyunSpent(state);
+  const panels = wuyunPlanPanels(state, contexts);
+  const base = wuyunEvaluate(contexts, panels);
+  let current = base;
+  const steps = [];
+  const take = (step, required) => {
+    if (step.node) {
+      TEMPLATE_MODES.forEach(mode => addWuyunStatsToPanel(panels[mode], mode, step.stats));
+      done[step.node.id] += 1;
+    } else {
+      center = true;
+    }
+    const after = wuyunEvaluate(contexts, panels);
+    remaining -= step.cost;
+    steps.push({ ...step, required, change: wuyunChange(after, current), used: state.points - remaining });
+    current = after;
+  };
+  const centerStep = () => ({ node: null, cost: WUYUN_UNLOCK_COST });
+  const nodeStep = node => ({ node, ...node.steps[done[node.id]] });
+  const missing = wuyunMissingPrereqs(state);
+  const anyChosen = WUYUN_NODES.some(node => done[node.id] > 0) || WUYUN_SLOTS.some(slot => state.slots[slot.id]);
+  if (!center && anyChosen) take(centerStep(), true);
+  missing.forEach(node => take(nodeStep(node), true));
+  const shortage = Math.max(0, -remaining);
+  const ready = wuyunScore(state.sort, wuyunChange(base, base)) != null;
+  while (ready && remaining > 0) {
+    let best = null;
+    for (const node of WUYUN_NODES) {
+      if (done[node.id] >= WUYUN_MAX_STEPS) continue;
+      const chain = [...(center ? [] : [centerStep()]), ...wuyunAncestors(node).filter(prev => !done[prev.id]).map(nodeStep), nodeStep(node)];
+      const cost = chain.reduce((sum, step) => sum + step.cost, 0);
+      if (cost > remaining) continue;
+      const trial = Object.fromEntries(TEMPLATE_MODES.map(mode => [mode, { ...panels[mode] }]));
+      chain.forEach(step => { if (step.node) TEMPLATE_MODES.forEach(mode => addWuyunStatsToPanel(trial[mode], mode, step.stats)); });
+      const score = wuyunScore(state.sort, wuyunChange(wuyunEvaluate(contexts, trial), current)) / cost;
+      if (score > 1e-9 && (!best || score > best.score)) best = { chain, score };
+    }
+    if (!best) break;
+    best.chain.forEach(step => take(step, false));
+  }
+  return { steps, remaining, shortage, ready, total: wuyunChange(current, base) };
+}
+
+function wuyunChangeCells(change) {
+  return ['pvpAtk', 'pvpDef', 'pveAtk'].map(key => `<td class="tplcmp-num">${fmtTemplatePct(change ? change[key] : null)}</td>`).join('');
+}
+
+function wuyunChangeText(change) {
+  return `<span>PVP 攻擊 ${fmtTemplatePct(change ? change.pvpAtk : null)}</span><span>PVP 防禦 ${fmtTemplatePct(change ? change.pvpDef : null)}</span><span>PVE 攻擊 ${fmtTemplatePct(change ? change.pveAtk : null)}</span>`;
+}
+
+// 圓盤上的座標（中心是 0,0，y 往下）。side 在上下兩條線是左（-1）右（1），在左右兩條線是上（-1）下（1），和遊戲畫面同方向
+const WUYUN_COMPASS_RADIUS = { 1: 150, 2: 250, 3: 350, outer: 440, slot: 470 };
+const WUYUN_COMPASS_ANGLE = 27 * Math.PI / 180;
+function wuyunCompassPoint(arm, radius, side = 0) {
+  const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[arm];
+  const [px, py] = dx === 0 ? [1, 0] : [0, 1];
+  const angle = side * WUYUN_COMPASS_ANGLE;
+  return [radius * (dx * Math.cos(angle) + px * Math.sin(angle)), radius * (dy * Math.cos(angle) + py * Math.sin(angle))].map(value => Math.round(value * 10) / 10);
+}
+
+// 畫面上選到的東西（'node:yudi'、'slot:left'、'center'），右邊顯示它的內容；不存檔
+let wuyunSelected = null;
+// 正在問「設為哪個模板」的模式（'pvp'、'pve'），不存檔
+let wuyunSetPrompt = null;
+// 最近一次整頁算出來的結果，右邊的內容直接拿來顯示
+let wuyunPageData = null;
+
+// 照遊戲的羅盤位置畫出目前的點法；點一下只是選到（右邊顯示內容），不改點法（使用者 12/9 要求）。next 是建議的下一點
+function renderWuyunCompass(state, next) {
+  const radius = WUYUN_COMPASS_RADIUS;
+  const point = node => wuyunCompassPoint(node.arm, radius[node.ring], node.side);
+  const line = (a, b) => `<path class="edge" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}"/>`;
+  // 同一圈的兩個點沿著圓弧連：以中心為圓心，順時針（y 往下時外積為正）就用 sweep 1
+  const arc = (a, b, r) => `<path class="edge" d="M${a[0]} ${a[1]}A${r} ${r} 0 0 ${a[0] * b[1] - a[1] * b[0] > 0 ? 1 : 0} ${b[0]} ${b[1]}"/>`;
+  const edges = [];
+  const rings = [];
+  const marks = [];
+  const mark = (cls, key, at, r, text, label, extra = '') => {
+    if (key && key === wuyunSelected) rings.push(`<circle class="ring" cx="${at[0]}" cy="${at[1]}" r="${r + 7}"/>`);
+    if (key && key === next) rings.push(`<circle class="ring next" cx="${at[0]}" cy="${at[1]}" r="${r + 13}"/>`);
+    const act = key ? ` role="button" tabindex="0" aria-label="${label}" onclick="clickWuyunCompass('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clickWuyunCompass('${key}')}"` : '';
+    marks.push(`<g class="${cls}"${act}><circle cx="${at[0]}" cy="${at[1]}" r="${r}"/><text x="${at[0]}" y="${at[1]}">${text}</text>${extra}</g>`);
+  };
+  WUYUN_NODES.forEach(node => {
+    const prev = WUYUN_NODE_BY_ID[node.prev];
+    const at = point(node);
+    edges.push(!prev ? line([0, 0], at) : prev.ring === node.ring ? arc(point(prev), at, radius[node.ring]) : line(point(prev), at));
+    const done = state.steps[node.id];
+    const level = done ? node.steps[done - 1].level : 0;
+    const badge = done ? `<circle class="badge" cx="${at[0] + 27}" cy="${at[1] - 27}" r="16"/><text class="badge-text" x="${at[0] + 27}" y="${at[1] - 27}">${level}</text>` : '';
+    mark(`node${done ? ' on' : ''}`, `node:${node.id}`, at, 36, node.name, `${node.name}，第 ${level} 級`, badge);
+  });
+  WUYUN_SLOTS.forEach(slot => {
+    const prev = WUYUN_NODE_BY_ID[slot.prev];
+    const at = wuyunCompassPoint(prev.arm, radius.slot, slot.side);
+    edges.push(line(point(prev), at));
+    mark(`slot${state.slots[slot.id] ? ' on' : ''}`, `slot:${slot.id}`, at, 40, '技能', `技能格，接在${prev.name}後面，${state.slots[slot.id] ? '已開' : '未開'}`);
+  });
+  WUYUN_LOCKED.forEach(locked => {
+    const inner = wuyunCompassPoint(locked.arm, radius[locked.ring], locked.side);
+    const at = locked.outer ? wuyunCompassPoint(locked.arm, radius.outer, locked.side) : inner;
+    edges.push(locked.outer ? line(inner, at) : arc(point(WUYUN_NODE_BY_ID[locked.after]), at, radius[locked.ring]));
+    mark('locked', null, at, 28, '？');
+  });
+  mark(`center${state.center ? ' on' : ''}`, 'center', [0, 0], 58, '中心', `中心，${state.center ? '已開' : '未開'}`);
+  return `<svg class="wuyun-compass" viewBox="-550 -550 1100 1100" role="group" aria-label="星樞羅盤目前的點法">${edges.join('')}${rings.join('')}${marks.join('')}</svg>`;
+}
+
+// 右邊的內容：選到的節點、技能格或中心；改動都從這裡的按鈕
+function wuyunInfoHtml(key) {
+  const data = wuyunPageData;
+  if (!data || !key) return '<div class="tpl-note">點圓盤上的節點、技能格或中心，這裡會顯示內容；要改動再按這裡的「點一點」「退一點」或開關。</div>';
+  const { state } = data;
+  if (key === 'center') {
+    return `<div class="wuyun-info-title">中心</div>
+      <div>${WUYUN_UNLOCK_COST} 點，不加屬性；所有節點都要先開中心。</div>
+      <div>目前：${state.center ? '已開' : '未開'}</div>
+      <div class="tpl-row"><button type="button" class="db-btn" onclick="setWuyunCenter(${!state.center})">${state.center ? '關掉' : '開（2 點）'}</button></div>`;
+  }
+  const [type, id] = key.split(':');
+  if (type === 'slot') {
+    const slot = WUYUN_SLOTS.find(item => item.id === id);
+    const prev = WUYUN_NODE_BY_ID[slot.prev];
+    const armLabel = WUYUN_ARMS.find(([arm]) => arm === slot.arm)[1];
+    return `<div class="wuyun-info-title">${slot.name} <span class="tplcmp-small">${armLabel}・接在${prev.name}後面</span></div>
+      <div>${WUYUN_UNLOCK_COST} 點，只花一次，不算傷害。</div>
+      <div>目前：${state.slots[id] ? '已開' : '未開'}</div>
+      ${!state.steps[prev.id] ? `<div class="wuyun-bad">前置 ${prev.name} 還沒點</div>` : ''}
+      <div class="tpl-row"><button type="button" class="db-btn" onclick="setWuyunSlot('${id}',${!state.slots[id]})">${state.slots[id] ? '關掉' : '開（2 點）'}</button></div>`;
+  }
+  const row = data.rows.find(item => item.node.id === id);
+  const { node, done, level, next } = row;
+  const prev = WUYUN_NODE_BY_ID[node.prev];
+  const lacking = prev ? !state.steps[prev.id] : !state.center;
+  const tplText = TEMPLATE_MODES.filter(mode => state.tpl[mode].set).map(mode => {
+    const base = state.tpl[mode].steps[id];
+    return `${TEMPLATE_MODE_LABELS[mode]} 模板 ${base ? node.steps[base - 1].level : 0} 級`;
+  }).join('、');
+  return `<div class="wuyun-info-title">${node.name} <span class="tplcmp-small">第 ${node.ring} 層・接在${prev ? prev.name : '中心'}後面</span></div>
+    <div>畫面數值：${wuyunStatsText(node.stats)}${node.steps[0].level > 1 ? ` <span class="tplcmp-small">第一點直接到 ${node.steps[0].level} 級</span>` : ''}</div>
+    <div>目前：第 ${level} 級（點了 ${done}／${WUYUN_MAX_STEPS} 點）${tplText ? ` <span class="tplcmp-small">${tplText}</span>` : ''}</div>
+    ${next ? `<div>再點一點到第 ${next.level} 級（${next.cost} 點）：${wuyunStatsText(next.stats)}</div>
+    <div class="wuyun-info-gain">${wuyunChangeText(next.change)}</div>` : '<div class="neutral">已點滿</div>'}
+    ${done && lacking ? `<div class="wuyun-bad">前置 ${prev ? prev.name : '中心'} 還沒點</div>` : ''}
+    <div class="tpl-row"><button type="button" class="db-btn" onclick="stepWuyunNode('${id}',-1)"${done ? '' : ' disabled'}>退一點</button><button type="button" class="db-btn" onclick="stepWuyunNode('${id}',1)"${next ? '' : ' disabled'}>點一點</button></div>`;
+}
+
+function renderWuyunPage() {
+  const box = document.getElementById('wuyun_box');
+  if (!box) return;
+  const state = getWuyunState();
+  const contexts = buildWuyunContexts();
+  const rows = computeWuyunRows(state, contexts);
+  const suggestion = computeWuyunSuggestion(state, contexts);
+  const total = computeWuyunTotal(state, contexts);
+  const violations = wuyunViolations(state);
+  const spent = wuyunSpent(state);
+  const left = state.points - spent;
+  wuyunPageData = { state, rows };
+  const warnings = [];
+  if (!contexts.pvp.ready) warnings.push('PVP 模板的數值面板或敵方面板是空的，PVP 攻擊、PVP 防禦兩欄不算。');
+  if (!contexts.pve.ready) warnings.push('PVE 模板的數值面板是空的，PVE 攻擊那一欄不算。');
+  const sameBuild = build => build.center === state.center && WUYUN_NODES.every(node => build.steps[node.id] === state.steps[node.id]) && WUYUN_SLOTS.every(slot => build.slots[slot.id] === state.slots[slot.id]);
+  const templateRows = TEMPLATE_MODES.map(mode => {
+    const label = TEMPLATE_MODE_LABELS[mode];
+    const tpl = state.tpl[mode];
+    const diff = wuyunTemplateDiffText(state, mode);
+    // 模板的數值面板是空的時不能連動：寫進去會變成一份只有武蘊數值的面板，還會被當成設定好了
+    const hasPanel = templatePanelHasValues(getTemplateState()[mode].self);
+    const prompt = wuyunSetPrompt !== mode ? '' : `<div class="wuyun-prompt" id="wuyun_prompt_${mode}">
+        <div>把目前點法設為 ${label} 模板的武蘊。和${tpl.set ? `${label} 模板現在記的那套` : '「模板不含武蘊」'}相比，${diff ? `數值差：${diff}` : '數值沒有差別'}。${hasPanel ? '' : `${label} 模板的數值面板是空的，只能記錄。`}</div>
+        <div class="tpl-row" style="margin:8px 0 0;">
+          <button type="button" class="db-btn" onclick="setWuyunTemplate('${mode}',false)">模板的數值面板已經是這套，只記錄</button>
+          <button type="button" class="db-btn" onclick="setWuyunTemplate('${mode}',true)"${diff && hasPanel ? '' : ' disabled'}>把差額加進 ${label} 模板的數值面板</button>
+          <button type="button" class="db-btn" onclick="askWuyunTemplate(null)">取消</button>
+        </div>
+      </div>`;
+    return `<div class="tpl-check-row" style="margin-bottom:8px;">
+        <span id="wuyun_tpl_text_${mode}">${label} 模板的武蘊：${tpl.set ? `用了 ${wuyunSpent(tpl)} 點${sameBuild(tpl) ? '，和目前點法相同' : '，和目前點法不同'}` : '還沒設定（當成模板不含武蘊）'}</span>
+        <button type="button" class="db-btn" id="wuyun_set_${mode}" onclick="askWuyunTemplate('${mode}')">把目前點法設為 ${label} 模板</button>
+        <button type="button" class="db-btn" id="wuyun_load_${mode}" onclick="loadWuyunTemplate('${mode}')"${tpl.set ? '' : ' disabled'}>載入 ${label} 模板的點法</button>
+      </div>${prompt}`;
+  }).join('');
+  // 縮排照第幾層（同一層對齊）；同一層接在別的節點後面的，名稱後面寫出來
+  const nameCell = (ring, name, link) => `<td style="padding-left:${8 + (ring - 1) * 18}px;white-space:nowrap;">${ring > 1 ? '<span class="neutral">└ </span>' : ''}${name}${link ? ` <span class="tplcmp-small">接在${link}後面</span>` : ''}</td>`;
+  const lockedRow = locked => `<tr>${nameCell(locked.ring, '？', locked.link)}
+        <td colspan="6"><span class="neutral">還沒開放</span></td>
+      </tr>`;
+  const armRows = WUYUN_ARMS.map(([arm, label]) => {
+    const nodeRows = rows.filter(row => row.node.arm === arm).map(({ node, done, next }) => {
+      const prev = WUYUN_NODE_BY_ID[node.prev];
+      const options = [0, ...node.steps.map(step => step.level)].map((level, index) => `<option value="${index}"${index === done ? ' selected' : ''}>${level}</option>`).join('');
+      return `<tr${done > 0 ? ' class="tplcmp-equipped"' : ''}>
+        ${nameCell(node.ring, node.name, prev && prev.ring === node.ring ? prev.name : '')}
+        <td>${wuyunStatsText(node.stats)}${node.steps[0].level > 1 ? ` <span class="tplcmp-small">第一點直接到 ${node.steps[0].level} 級</span>` : ''}</td>
+        <td><select class="db-sel" id="wuyun_level_${node.id}" aria-label="${node.name} 點到第幾級" onchange="setWuyunSteps('${node.id}',this.value)">${options}</select></td>
+        <td>${next ? `第 ${next.level} 級：${wuyunStatsText(next.stats)}（${next.cost} 點）` : '<span class="neutral">已點滿</span>'}</td>
+        ${wuyunChangeCells(next && next.change)}
+      </tr>${WUYUN_LOCKED.filter(locked => locked.after === node.id).map(lockedRow).join('')}`;
+    }).join('');
+    const slots = WUYUN_SLOTS.filter(slot => slot.arm === arm).map(slot =>
+      `<label><input type="checkbox" id="wuyun_slot_${slot.id}" ${state.slots[slot.id] ? 'checked' : ''} onchange="setWuyunSlot('${slot.id}',this.checked)"> ${slot.name}（接在${WUYUN_NODE_BY_ID[slot.prev].name}後面）</label>`).join('');
+    return `<tr class="tplcmp-group-row"><td colspan="7">${label}</td></tr>${nodeRows}
+      <tr><td colspan="7"><div class="tpl-check-row">${slots}<span class="tpl-note">每格 ${WUYUN_UNLOCK_COST} 點，不算傷害</span></div></td></tr>`;
+  }).join('');
+  const stepName = step => (step.node ? `${step.node.name} 第 ${step.level} 級` : '中心');
+  const stepRows = suggestion.steps.map((step, index) => `<tr>
+      <td>${index + 1}</td>
+      <td>${stepName(step)}${step.required ? ' <span class="tplcmp-label tplcmp-label-note">補前置</span>' : ''}${step.node ? `<div class="tplcmp-small">${wuyunStatsText(step.stats)}</div>` : ''}</td>
+      <td>${step.cost}</td>
+      <td>${step.used}</td>
+      ${wuyunChangeCells(step.change)}
+    </tr>`).join('');
+  const emptyText = !suggestion.ready ? '排序用的模板還沒設定好，排不出順序。' : left <= 0 ? '沒有剩下的點數。' : '剩下的點數沒有能再加的節點。';
+  const sortOptions = Object.entries(TEMPLATE_COMPARE_SORTS).map(([key, text]) => `<option value="${key}"${key === state.sort ? ' selected' : ''}>${text}</option>`).join('');
+  const first = suggestion.steps[0];
+  const canApply = suggestion.steps.length > 0 && !suggestion.shortage;
+  const nextKey = first ? (first.node ? `node:${first.node.id}` : 'center') : null;
+  // 每點一下整頁重畫；窄螢幕上表格和圓盤是左右捲的，捲到哪要留著，不然點右邊的節點會一直跳回最左
+  const keepScroll = ['wuyun_table_wrap', 'wuyun_compass_wrap'].map(id => [id, document.getElementById(id)?.scrollLeft || 0]);
+  box.innerHTML = `
+  <div class="wuyun-bar" id="wuyun_bar" aria-live="polite">
+    <span${left < 0 ? ' class="bad"' : ''}>剩 <b>${left}</b> 點（已用 ${spent}／${state.points}）</span>
+    <span>累計</span>${wuyunChangeText(total)}
+    ${violations.length ? `<span class="bad">${violations.join('；')}</span>` : '<span class="ok">沒有違規</span>'}
+    <button type="button" class="db-btn" id="wuyun_clear_btn" onclick="clearWuyunPlan()">清空目前點法</button>
+  </div>
+  <div class="section" style="margin-bottom:16px;">
+    <div class="section-title">武蘊・星樞羅盤</div>
+    <div class="section-body">
+      <div class="formula-note" style="margin-bottom:10px;">模板的數值面板本來就含一套武蘊。第一次用：照遊戲裡現在的點法點好，按「把目前點法設為 PVP／PVE 模板」，選「只記錄」。之後改點法，累計效益就是「扣掉模板那套、換上新點法」的變化；要把新點法變成模板時再按一次，選「把差額加進數值面板」，模板頁的數值會跟著改。每個節點最多點 ${WUYUN_MAX_STEPS} 次、每次 1 點；緊鄰中心的兩層第一點直接到 2 級、效果兩倍，點滿是 4 級。首領克制只影響 PVE，流派克制、流派抵禦只影響 PVP，首領抵禦沒有算。</div>
+      ${warnings.map(text => `<div class="tplcmp-warning">${text}</div>`).join('')}
+      <div class="tpl-check-row" style="margin-bottom:8px;">
+        <label>總點數 <input type="number" class="db-sel" id="wuyun_points" min="0" step="1" value="${state.points}" onchange="setWuyunPoints(this.value)" style="width:84px;font-size:14px;"></label>
+        <span id="wuyun_points_text">已用 ${spent} 點，剩 ${left} 點</span>
+        <label><input type="checkbox" id="wuyun_center" ${state.center ? 'checked' : ''} onchange="setWuyunCenter(this.checked)"> 中心（${WUYUN_UNLOCK_COST} 點，不加屬性）</label>
+      </div>
+      ${templateRows}
+      <div class="wuyun-board" style="margin-top:12px;">
+        <div>
+          <div class="wuyun-compass-wrap" id="wuyun_compass_wrap">${renderWuyunCompass(state, nextKey)}</div>
+          <div class="tpl-note" style="margin:6px 0 12px;">點節點看右邊的內容，再按「點一點」或「退一點」。金色是已點、數字是級數；藍灰色是技能格，虛線是還沒開放；藍圈是選到的，金色虛線圈是建議的下一點</div>
+          <div class="tpl-check-row">
+            <label>排序 <select class="db-sel tplcmp-select" id="wuyun_sort" onchange="setWuyunSort(this.value)">${sortOptions}</select></label>
+            <span id="wuyun_next_text">${first ? `建議下一點：<b>${stepName(first)}</b>${first.required ? '（補前置）' : ''}` : emptyText}</span>
+            <button type="button" class="db-btn" id="wuyun_next_btn" onclick="applyWuyunSuggestion(1)"${first && left >= first.cost ? '' : ' disabled'}>點這一點</button>
+            <button type="button" class="db-btn" id="wuyun_apply_btn" onclick="applyWuyunSuggestion()"${canApply ? '' : ' disabled'}>照建議全部點完</button>
+          </div>
+          ${first ? `<div class="wuyun-gain-line" id="wuyun_next_gain"><span>這一點</span>${wuyunChangeText(first.change)}</div>` : ''}
+          <div class="wuyun-gain-line" id="wuyun_total_gain"><span>累計</span>${wuyunChangeText(total)}</div>
+        </div>
+        <div class="wuyun-info" id="wuyun_node_info">${wuyunInfoHtml(wuyunSelected)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="margin-bottom:16px;">
+    <div class="section-title">節點清單</div>
+    <div class="section-body">
+      <div class="tplcmp-table-wrap" id="wuyun_table_wrap"><table class="tplcmp-table" id="wuyun_table">
+        <thead><tr><th>節點</th><th>畫面數值</th><th>點到（級）</th><th>再點一點</th><th>PVP 攻擊</th><th>PVP 防禦</th><th>PVE 攻擊</th></tr></thead>
+        <tbody>${armRows}</tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">建議的完整順序</div>
+    <div class="section-body">
+      <div class="tpl-note" style="margin-bottom:10px;">把剩下的點數照順序點完；每一步的 % 是點了這一步多出來的。想開的技能格先勾起來，點數會先扣掉、缺的前置會排在最前面。逐步挑每點收益最高的走法，不保證是最佳解。排序在圓盤下方選</div>
+      ${suggestion.shortage ? `<div class="tplcmp-warning">補前置還差 ${suggestion.shortage} 點。</div>` : ''}
+      ${suggestion.steps.length ? `<div class="tplcmp-table-wrap"><table class="tplcmp-table" id="wuyun_suggest_table">
+        <thead><tr><th>#</th><th>步驟</th><th>花費</th><th>累計已用</th><th>PVP 攻擊</th><th>PVP 防禦</th><th>PVE 攻擊</th></tr></thead>
+        <tbody>${stepRows}
+          <tr class="tplcmp-group-row"><td colspan="2">全部照做的合計</td><td colspan="2">剩 ${suggestion.remaining} 點</td>${wuyunChangeCells(suggestion.total)}</tr>
+        </tbody>
+      </table></div>` : `<div class="tpl-note">${emptyText}</div>`}
+    </div>
+  </div>`;
+  keepScroll.forEach(([id, left]) => {
+    const el = document.getElementById(id);
+    if (el && left) el.scrollLeft = left;
+  });
+}
+
+function updateWuyunState(change) {
+  change(getWuyunState());
+  saveWuyunState();
+  renderWuyunPage();
+}
+
+// value 是點幾點（選單顯示的是對應的級數）
+function setWuyunSteps(id, value) {
+  if (!WUYUN_NODE_BY_ID[id]) return;
+  updateWuyunState(state => { state.steps[id] = wuyunClampSteps(value); });
+}
+
+function stepWuyunNode(id, delta) {
+  if (WUYUN_NODE_BY_ID[id]) setWuyunSteps(id, getWuyunState().steps[id] + delta);
+}
+
+function setWuyunSlot(id, checked) {
+  if (!WUYUN_SLOTS.some(slot => slot.id === id)) return;
+  updateWuyunState(state => { state.slots[id] = !!checked; });
+}
+
+function setWuyunCenter(checked) {
+  updateWuyunState(state => { state.center = !!checked; });
+}
+
+// 點圓盤只是選到，右邊顯示內容；要改動再按右邊的按鈕
+function clickWuyunCompass(key) {
+  wuyunSelected = key;
+  renderWuyunPage();
+}
+
+function setWuyunPoints(value) {
+  updateWuyunState(state => { state.points = Math.max(0, Math.floor(templateNumber(value))); });
+}
+
+function setWuyunSort(value) {
+  if (!TEMPLATE_COMPARE_SORTS[value]) return;
+  updateWuyunState(state => { state.sort = value; });
+}
+
+// 照畫面上那份建議點（count 省略是全部）。全部套用時，補前置的點數不夠就不套（套了只會多一條超出點數）；
+// 只點一步時，剩下的點數要夠那一步
+function applyWuyunSuggestion(count) {
+  const state = getWuyunState();
+  const suggestion = computeWuyunSuggestion(state, buildWuyunContexts());
+  const steps = suggestion.steps.slice(0, count || suggestion.steps.length);
+  if (!steps.length) return;
+  if (count ? state.points - wuyunSpent(state) < steps.reduce((sum, step) => sum + step.cost, 0) : suggestion.shortage) return;
+  updateWuyunState(current => {
+    steps.forEach(step => {
+      if (step.node) current.steps[step.node.id] += 1;
+      else current.center = true;
+    });
+  });
+}
+
+// 只清目前點法；模板的武蘊記錄留著（模板的數值面板還含那一套）
+function clearWuyunPlan() {
+  if (!confirm('清空目前的點法（節點、中心、技能格）？\n模板的武蘊記錄不會動。')) return;
+  updateWuyunState(state => { Object.assign(state, normalizeWuyunBuild(null)); });
+}
+
+function askWuyunTemplate(mode) {
+  wuyunSetPrompt = mode;
+  renderWuyunPage();
+}
+
+// 把目前點法設為某個模板的武蘊。updatePanel 是把和原本那套的差額加減進模板的數值面板（模板頁跟著變）；
+// false 是模板的數值面板已經是這套（第一次設定，或已經照遊戲改過面板），只記錄
+function setWuyunTemplate(mode, updatePanel) {
+  const state = getWuyunState();
+  if (updatePanel) {
+    const tpl = getTemplateState()[mode];
+    if (!templatePanelHasValues(tpl.self)) return;
+    const panel = templateBeforeCoreEffects(tpl);
+    forEachWuyunDiff(state.tpl[mode].steps, state.steps, (stats, sign) => addWuyunStatsToPanel(panel, mode, stats, sign));
+    storeTemplatePanel(tpl, panel);
+    if (!saveTemplates()) {
+      templateState = loadTemplates();
+      return;
+    }
+  }
+  wuyunSetPrompt = null;
+  updateWuyunState(current => { current.tpl[mode] = { set: true, ...normalizeWuyunBuild(current) }; });
+}
+
+function loadWuyunTemplate(mode) {
+  const tpl = getWuyunState().tpl[mode];
+  if (!tpl.set) return;
+  updateWuyunState(state => { Object.assign(state, normalizeWuyunBuild(tpl)); });
 }
 
 // ===================== 結果摘要列（C-03）=====================
