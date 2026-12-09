@@ -986,6 +986,30 @@
   .tpl-picker-modal {
     width: min(640px, 100%);
   }
+  /* 數值面板的攻擊、防禦左右各半，卡片樣式比照內功/裝備比較的我方、對手 */
+  .tpl-panel-split { align-items: start; }
+  .tpl-panel-split > div {
+    background: rgba(255, 252, 247, 0.72);
+    border: 1px solid rgba(168, 122, 47, 0.12);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .tpl-enemy-box .tpl-panel-split > div {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: #c3d0dd;
+  }
+  /* PVE 首領在我方數值面板的右半，沿用敵方的灰藍配色 */
+  .tpl-panel-split > .tpl-panel-boss {
+    background: linear-gradient(135deg, #f7fafc 0%, #edf3f8 100%);
+    border-color: #c3d0dd;
+  }
+  .tpl-panel-boss .tpl-panel-head { color: #36506b; }
+  .tpl-panel-head {
+    margin-bottom: 8px;
+    color: #666666;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
   /* 敵方區塊沿用 PVP 裝備比較「對手」的灰藍配色 */
   .tpl-enemy-box {
     margin-top: 16px;
@@ -11894,11 +11918,18 @@ function templateTagText(tags) {
   return isWildcardNg(tags) ? '萬能 × 6' : tags ? tags.map(tag => NG_ELEMENT_LABELS[tag]).join('') : '未補登五行';
 }
 
+// 攻擊欄、防禦欄左右各半，比照內功/裝備比較；PVE 用不到我方防禦，右半改放首領（2026-12-09 使用者要求）
 function renderTemplatePanelInputs(mode, side) {
   const panel = getTemplateState()[mode][side];
-  return `<div class="form-grid">${TEMPLATE_PANEL_FIELDS.map(([key, label, step]) => `
+  const who = side === 'self' ? '我方' : '敵方';
+  const defStart = TEMPLATE_PANEL_FIELDS.findIndex(([key]) => key === 'bDef');
+  const half = (title, fields) => `<div><div class="tpl-panel-head">${who}${title}</div><div class="form-grid">${fields.map(([key, label, step]) => `
     <div class="field"><label>${templateFieldLabel(mode, key, label)}</label><input type="number" id="tpl_${mode}_${side}_${key}" value="${fmtTemplatePanelValue(key, panel[key])}" ${step ? `step="${step}"` : ''} oninput="setTemplateField('${mode}','${side}','${key}',this.value)"></div>`).join('')}
-  </div>`;
+  </div></div>`;
+  const right = mode === 'pve' && side === 'self'
+    ? `<div class="tpl-panel-boss"><div class="tpl-panel-head">敵方首領</div>${renderTemplateBossInputs()}</div>`
+    : half('防禦', TEMPLATE_PANEL_FIELDS.slice(defStart));
+  return `<div class="form-grid-2 tpl-panel-split">${half('攻擊', TEMPLATE_PANEL_FIELDS.slice(0, defStart))}${right}</div>`;
 }
 
 function renderTemplateBossInputs() {
@@ -11936,14 +11967,18 @@ function renderTemplateBox(mode) {
     const checked = tpl.cls.includes(key);
     return `<label><input type="checkbox" ${checked ? 'checked' : ''} ${clsFull && !checked ? 'disabled' : ''} onchange="setTemplateCls('${mode}','${key}',this.checked)"> ${TEMPLATE_CLS_LABELS[key]}</label>`;
   }).join('');
-  const enemyBlock = mode === 'pvp'
-    ? `<div class="tpl-row">
+  // PVE 的首領放在我方數值面板的右半（renderTemplatePanelInputs），底下不再另開敵方框
+  const enemyBox = mode === 'pvp'
+    ? `<div class="tpl-enemy-box">
+        <div class="tpl-subtitle">敵方</div>
+        <div class="tpl-row">
         <select class="db-sel db-sel-set" id="tpl_pvp_enemy_sel"></select>
         <button type="button" class="db-btn" onclick="loadTemplatePanelFromDB('pvp','enemy','tpl_pvp_enemy_sel')">← 載入套裝</button>
         <button type="button" class="db-btn" onclick="saveTemplatePanelToDB('pvp','enemy')">存入套裝</button>
         <button type="button" class="db-btn" onclick="loadTemplatePanelFromNeigong('pvp','enemy')">← 從內功/裝備比較的對手帶入</button>
-      </div>${renderTemplatePanelInputs('pvp', 'enemy')}${renderTemplateEnemyZhoutian()}`
-    : renderTemplateBossInputs();
+      </div>${renderTemplatePanelInputs('pvp', 'enemy')}${renderTemplateEnemyZhoutian()}
+      </div>`
+    : '';
   return `
   <div class="section" style="margin-bottom:16px;">
     <div class="section-title">${label} 模板</div>
@@ -11972,10 +12007,7 @@ function renderTemplateBox(mode) {
       <div id="tpl_${mode}_status"></div>
       <div class="tpl-subtitle">裸面板 <span class="tpl-note">數值面板 − 身上裝備 − 身上內功，給依模板比較與最佳化用</span></div>
       <div id="tpl_${mode}_bare"></div>
-      <div class="tpl-enemy-box">
-        <div class="tpl-subtitle">敵方${mode === 'pve' ? '（首領）' : ''}</div>
-        ${enemyBlock}
-      </div>
+      ${enemyBox}
     </div>
   </div>`;
 }
