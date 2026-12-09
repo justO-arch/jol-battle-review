@@ -2522,7 +2522,7 @@
     <div class="section-body">
       <div id="opt_ng_adjust_panel" style="display:none;">
         <div class="formula-note" style="margin-bottom:10px;">
-          這裡是最佳化時的手動校正值，不會寫回內功資料本身。輸入格式和內功/裝備比較頁相同，0.05 = 5%。例如結果同時選到 A 5% 和 B 3%，進攻特性就多 8%。
+          核心效果的手動校正值，最佳化與模板比較都會用，不會寫回內功資料本身。每顆先選類別再填數值，0.05 = 5%。攻擊特性、克制%、全技能提升% 和同一區的其他來源先相加再乘（例如同時選到 A 5% 和 B 3% 的攻擊特性，攻擊特性多 8%）；獨立乘區每顆各自乘 (1 + 數值)。PVP 防守選獨立乘區時，對手打你的傷害乘 (1 − 數值)。
         </div>
         <div style="display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:end;">
           <div>
@@ -2991,8 +2991,9 @@
         <b style="color:#0066cc;">PVE 攻克基底</b>　= max(4465 + 攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制 − 首領抵禦, (4465 + 攻擊 − 剩餘氣盾 + 首領克制 + 技巧克制) ÷ 6, 0)<br>
         <b style="color:#0066cc;">PVE 攻克傷害</b>　= (k₁ + k₂ × PVE 攻克基底 × 防禦穿透率) × (1 + 內功傷害加成)<br>
         <b style="color:#0066cc;">PVP 攻克傷害</b>　= (k₁ + k₂ × max(4465 + 攻擊 − 剩餘氣盾 + 流派克制 − 流派抵禦 − 技能減免 + 技巧差, 0) × 防禦穿透率) × (1 + 內功傷害加成)<br>
-        <b style="color:#0066cc;">PVE 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 首領克制%) × (1 + 攻擊特性%)<br>
-        <b style="color:#0066cc;">PVP 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 流派克制% − 對方流派抵禦%) × (1 + 攻擊特性% − 對方防禦特性%)<br>
+        <b style="color:#0066cc;">PVE 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 首領克制%) × (1 + 攻擊特性%) × (1 + 全技能提升%) × Π(1 + 核心獨立乘區%)<br>
+        <b style="color:#0066cc;">PVP 獨立乘區</b>　= (1 + 乘區1%) × (1 + 乘區2%) × (1 + 流派克制% − 對方流派抵禦%) × (1 + 攻擊特性% − 對方防禦特性%) × (1 + 全技能提升% − 對方全技能減免%) × Π(1 + 我方核心獨立乘區%) × Π(1 − 對方核心獨立乘區%)<br>
+        <span style="color:#666666;">核心微調照選的類別加進對應的區：攻擊／防禦特性、克制%、抵禦%、全技能% 和同一區的其他來源先相加；選獨立乘區的每顆各自乘一個括號，防守那邊是被打方減傷 (1 − 數值)</span><br>
         <b style="color:#0066cc;">PVE 期望</b>　　= (攻克 + 元素) × [ 命中率×(會心率×會心倍率 + (1−會心率)) + 0.5×(1−命中率) ] × PVE 獨立乘區<br>
         <b style="color:#0066cc;">PVP 期望</b>　　= (攻克 + 元素) × [ 命中率×(會心率×(會心倍率−抗會傷) + (1−會心率)) + 0.5×(1−命中率) ] × PVP 獨立乘區
       </div>
@@ -3897,7 +3898,7 @@ function calcPVEExpected(params) {
   const C = PVE_CONST;
   const {atk, hit, crit, critDmg, breakShield, elemAtk, bossOver, ignoreElem, breakDef,
          techOver=0,
-         lei, xinsui, bossOverPct, traitAtk=0,
+         lei, xinsui, bossOverPct, traitAtk=0, allSkillPct=0, indepAtkLn=0,
          bDef, bBlock, bCritRes, bQiShield, bElemRes, bBossRes, antiCrit=0, elemBonus=0, breachBonus=0} = params;
 
   const qiRem = calcQiShield(bQiShield, breakShield);
@@ -3908,7 +3909,8 @@ function calcPVEExpected(params) {
   const breachDmg = calcBreachDmgPVE(atk, qiRem, bossOver, techOver, bBossRes, pen, C) * (1 + breachBonus);
   const base = breachDmg + elemDmg;
 
-  const bonus = (1 + lei/100) * (1 + xinsui/100) * (1 + bossOverPct/100) * (1 + traitAtk);
+  // 全技能提升% 自己一區；核心微調選獨立乘區的每顆各乘 (1 + x)，合計是 ln 的和（2026-12-09 使用者決定的分類）
+  const bonus = (1 + lei/100) * (1 + xinsui/100) * (1 + bossOverPct/100) * (1 + traitAtk) * (1 + allSkillPct/100) * Math.exp(indepAtkLn);
   const expected = (base * hitRate * (critRate * (critDmg - antiCrit) + (1 - critRate))
                   + base * 0.5 * (1 - hitRate)) * bonus;
 
@@ -3920,8 +3922,9 @@ function calcPVEExpected(params) {
 // PVP expected damage (one side attacking the other)
 function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
   const {atk, hit, crit, critDmg, breakShield, elemAtk, styleOver, ignoreElem, breakDef, techOver,
-         lei, xinsui, stylePct=0, elemBonus=0, breachBonus=0, traitAtk=0} = attParams;
-  const {bDef, bBlock, bCritRes, bQiShield, bElemRes, bStyleRes, antiCrit=0, oppTechOver=0, bStyleResPct=0, traitDef=0, skillRed=0} = defParams;
+         lei, xinsui, stylePct=0, elemBonus=0, breachBonus=0, traitAtk=0, allSkillPct=0, indepAtkLn=0} = attParams;
+  const {bDef, bBlock, bCritRes, bQiShield, bElemRes, bStyleRes, antiCrit=0, oppTechOver=0, bStyleResPct=0, traitDef=0, skillRed=0,
+         bAllSkillRedPct=0, bIndepDefLn=0} = defParams;
 
   const qiRem = calcQiShield(bQiShield, breakShield);
   const pen = calcPenetration(bDef, breakDef, C);
@@ -3933,7 +3936,9 @@ function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
   const base = breachDmg + elemDmg;
 
   const netStylePct = stylePct - bStyleResPct;
-  const bonus = (1 + lei/100) * (1 + xinsui/100) * (1 + netStylePct/100) * (1 + traitAtk - traitDef);
+  // 全技能提升% 減被打方的全技能減免%；獨立乘區：攻方核心各乘 (1 + x)、被打方核心各乘 (1 − y)，兩邊的 ln 相加
+  const bonus = (1 + lei/100) * (1 + xinsui/100) * (1 + netStylePct/100) * (1 + traitAtk - traitDef)
+    * (1 + (allSkillPct - bAllSkillRedPct)/100) * Math.exp(indepAtkLn + bIndepDefLn);
   const expected = (base * hitRate * (critRate * (critDmg - antiCrit) + (1 - critRate))
                   + base * 0.5 * (1 - hitRate)) * bonus;
 
@@ -4573,6 +4578,7 @@ function compactOptimizeResultForSnapshot(result) {
   if (result.elementCounts && typeof result.elementCounts === 'object') out.elementCounts = { ...result.elementCounts };
   if (result.zhoutianCounts && typeof result.zhoutianCounts === 'object') out.zhoutianCounts = { ...result.zhoutianCounts };
   if (result.appliedTotal && typeof result.appliedTotal === 'object') out.appliedTotal = { ...result.appliedTotal };
+  if (result.coreZones && typeof result.coreZones === 'object') out.coreZones = { ...result.coreZones };
   return out;
 }
 
@@ -6376,10 +6382,9 @@ function pruneNgCoreAdjustments(mode = optimizeMode) {
       changed = true;
       return;
     }
-    const atk = parseFloat(raw?.traitAtk) || 0;
-    const def = parseFloat(raw?.traitDef) || 0;
-    if (atk || def) {
-      next[coreName] = { traitAtk: atk, traitDef: def };
+    const stored = compactNgCoreAdjustSetting(normalizeNgCoreAdjustSetting(raw));
+    if (stored) {
+      next[coreName] = stored;
     } else {
       changed = true;
     }
@@ -6452,28 +6457,33 @@ function clearNgExcludedCores() {
   renderNgCandidateList(getNgOptimizeCandidates().filter(item => !optimizeNgExcludedCores.has(item.coreName)));
 }
 
+// field 是 traitAtk／traitDef（數值）或 atkCat／defCat（類別）
 function setNgCoreAdjustment(coreName, field, value) {
-  const num = parseFloat(value) || 0;
-  const current = optimizeNgCoreAdjustments[coreName] || { traitAtk: 0, traitDef: 0 };
-  current[field] = num;
-  if ((current.traitAtk || 0) || (current.traitDef || 0)) optimizeNgCoreAdjustments[coreName] = current;
+  const current = getNgCoreAdjustSetting(coreName);
+  if (field === 'atkCat' || field === 'defCat') current[field] = NG_CORE_ADJUST_CATS.includes(value) ? value : 'trait';
+  else current[field] = parseFloat(value) || 0;
+  const stored = compactNgCoreAdjustSetting(current);
+  if (stored) optimizeNgCoreAdjustments[coreName] = stored;
   else delete optimizeNgCoreAdjustments[coreName];
   persistNgCoreAdjustments();
   refreshNgAdjustSummary();
 }
 
+function isNgCoreAdjustSettingActive(setting) {
+  return !!(setting.traitAtk || setting.traitDef);
+}
+
 function refreshNgAdjustSummary() {
   const summaryEl = document.getElementById('opt_ng_adjust_summary');
   if (!summaryEl) return;
-  const configuredCount = Object.values(optimizeNgCoreAdjustments || {}).filter(raw => (parseFloat(raw?.traitAtk) || 0) || (parseFloat(raw?.traitDef) || 0)).length;
+  const configuredCount = Object.values(optimizeNgCoreAdjustments || {}).filter(raw => isNgCoreAdjustSettingActive(normalizeNgCoreAdjustSetting(raw))).length;
   summaryEl.textContent = `已設定 ${configuredCount} 類`;
 }
 
 function updateNgAdjustStatus(el, coreName) {
   const statusEl = el?.closest('[data-ng-adjust-row]')?.querySelector('[data-ng-adjust-status]');
   if (!statusEl) return;
-  const current = optimizeNgCoreAdjustments[coreName] || { traitAtk: 0, traitDef: 0 };
-  const active = (parseFloat(current.traitAtk) || 0) || (parseFloat(current.traitDef) || 0);
+  const active = isNgCoreAdjustSettingActive(getNgCoreAdjustSetting(coreName));
   statusEl.textContent = active ? '已套用微調' : '未設定';
   statusEl.style.color = active ? '#1a7c2a' : '#7b6a4e';
 }
@@ -6720,25 +6730,30 @@ function renderNgAdjustCoreList() {
     listEl.innerHTML = '<div style="padding:10px 12px;color:#666666;font-size:12px;">查無符合搜尋條件的內功類型。</div>';
     return;
   }
+  // PVE 沒有防守計算，只列進攻
+  const catLabels = NG_CORE_ADJUST_CAT_LABELS[optimizeMode === 'pve' ? 'pve' : 'pvp'];
+  const fieldStyle = 'background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;box-sizing:border-box;';
   listEl.innerHTML = filtered.map(coreName => {
-    const current = optimizeNgCoreAdjustments[coreName] || { traitAtk: 0, traitDef: 0 };
-    const active = (parseFloat(current.traitAtk) || 0) || (parseFloat(current.traitDef) || 0);
+    const current = getNgCoreAdjustSetting(coreName);
+    const active = isNgCoreAdjustSettingActive(current);
+    const side = (title, field, catField, labels) => `
+        <div style="flex:0 0 auto;">
+          <div style="font-size:12px;color:#666666;margin-bottom:4px;">${title}</div>
+          <div style="display:flex;gap:6px;">
+            <select aria-label="${escHtml(coreName)} ${title}類別" onchange="setNgCoreAdjustment('${escJs(coreName)}','${catField}',this.value);updateNgAdjustStatus(this,'${escJs(coreName)}')"
+              style="${fieldStyle}width:112px;">${NG_CORE_ADJUST_CATS.map(cat => `<option value="${cat}"${current[catField] === cat ? ' selected' : ''}>${labels[cat]}</option>`).join('')}</select>
+            <input type="number" aria-label="${escHtml(coreName)} ${title}數值" value="${current[field] || 0}" step="0.001" oninput="setNgCoreAdjustment('${escJs(coreName)}','${field}',this.value);updateNgAdjustStatus(this,'${escJs(coreName)}')"
+              style="${fieldStyle}width:84px;">
+          </div>
+        </div>`;
     return `
-      <div data-ng-adjust-row style="display:grid;grid-template-columns:minmax(120px,1fr) 110px 110px auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e6e6;">
-        <div style="min-width:0;">
+      <div data-ng-adjust-row style="display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e6e6;">
+        <div style="flex:1 1 140px;min-width:0;">
           <div style="color:#333333;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(coreName)}</div>
           <div data-ng-adjust-status style="color:${active ? '#1a7c2a' : '#7b6a4e'};font-size:12px;margin-top:2px;">${active ? '已套用微調' : '未設定'}</div>
         </div>
-        <label style="display:block;">
-          <div style="font-size:12px;color:#666666;margin-bottom:4px;">進攻特性</div>
-          <input type="number" value="${current.traitAtk || 0}" step="0.001" oninput="setNgCoreAdjustment('${escJs(coreName)}','traitAtk',this.value);updateNgAdjustStatus(this,'${escJs(coreName)}')"
-            style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;box-sizing:border-box;">
-        </label>
-        <label style="display:block;">
-          <div style="font-size:12px;color:#666666;margin-bottom:4px;">防守特性</div>
-          <input type="number" value="${current.traitDef || 0}" step="0.001" oninput="setNgCoreAdjustment('${escJs(coreName)}','traitDef',this.value);updateNgAdjustStatus(this,'${escJs(coreName)}')"
-            style="width:100%;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;box-sizing:border-box;">
-        </label>
+        ${side('進攻', 'traitAtk', 'atkCat', catLabels.atk)}
+        ${catLabels.def ? side('防守', 'traitDef', 'defCat', catLabels.def) : ''}
         <div style="font-size:12px;color:#666666;white-space:nowrap;">0.05 = 5%</div>
       </div>
     `;
@@ -7243,13 +7258,17 @@ function renderNgZhoutianEffectsTable() {
   </table>`;
 }
 
+// zhoutian 也可能帶著身上內功的核心微調（evaluateTemplatePanel、optimizeSourceZhoutian 用 addNgCoreAdjust 加進來）；
+// 全技能提升％／減免％、獨立乘區只會從核心微調來，周天本身沒有。PVE 的首領克制％在 templatePveParams 加
 function addNgZhoutianAttack(p, zhoutian) {
   return { ...p, critRateAdd: (p.critRateAdd || 0) + zhoutian.critRateAdd, critDmg: p.critDmg + zhoutian.critDmg, traitAtk: (p.traitAtk || 0) + zhoutian.traitAtk,
-    stylePct: (p.stylePct || 0) + zhoutian.stylePct };
+    stylePct: (p.stylePct || 0) + zhoutian.stylePct,
+    allSkillPct: (p.allSkillPct || 0) + (zhoutian.allSkillPct || 0), indepAtkLn: (p.indepAtkLn || 0) + (zhoutian.indepAtkLn || 0) };
 }
 
 function addNgZhoutianDefense(p, zhoutian) {
-  return { ...p, traitDef: (p.traitDef || 0) + zhoutian.traitDef, bStyleResPct: (p.bStyleResPct || 0) + zhoutian.styleResPct };
+  return { ...p, traitDef: (p.traitDef || 0) + zhoutian.traitDef, bStyleResPct: (p.bStyleResPct || 0) + zhoutian.styleResPct,
+    bAllSkillRedPct: (p.bAllSkillRedPct || 0) + (zhoutian.allSkillRedPct || 0), bIndepDefLn: (p.bIndepDefLn || 0) + (zhoutian.indepDefLn || 0) };
 }
 
 function addOptimizeNgAppliedTotals(base, add) {
@@ -7266,14 +7285,86 @@ function setNgAppliedTotalsSum(out, base, add, adjustment) {
   return out;
 }
 
+// 核心微調每顆一個類別（2026-12-09 使用者決定）。進攻：攻擊特性、獨立乘區、克制％（PVP 流派克制、PVE 首領克制）、全技能提升％；
+// PVP 防守：防禦特性、獨立乘區、流派抵禦％、全技能減免％（PVE 沒有防守計算，頁面只有進攻）。數值都填小數（0.05 = 5%）。
+// 同一區的來源先相加再乘；獨立乘區每顆各乘 (1 + x)，防守是對手打你時乘 (1 − y)。存檔的數值照舊在 traitAtk／traitDef，
+// 類別在 atkCat／defCat，舊存檔沒有類別的就是攻擊／防禦特性
+const NG_CORE_ADJUST_CATS = ['trait', 'indep', 'style', 'allSkill'];
+const NG_CORE_ADJUST_CAT_LABELS = {
+  pvp: {
+    atk: { trait: '攻擊特性', indep: '獨立乘區', style: '流派克制%', allSkill: '全技能提升%' },
+    def: { trait: '防禦特性', indep: '獨立乘區', style: '流派抵禦%', allSkill: '全技能減免%' },
+  },
+  pve: { atk: { trait: '攻擊特性', indep: '獨立乘區', style: '首領克制%', allSkill: '全技能提升%' } },
+};
+// getNgCoreAdjustment 的合計可以逐區相加：特性是小數，克制、抵禦、全技能是百分點，獨立乘區是 ln(1 + x)、ln(1 − y) 的和（卸下時直接減）
+const NG_CORE_ADJUST_KEYS = ['traitAtk', 'traitDef', 'stylePct', 'bossOverPct', 'allSkillPct', 'indepAtkLn', 'styleResPct', 'allSkillRedPct', 'indepDefLn'];
+// 攻擊／防禦特性以外的區；內功/裝備比較的內功欄沒有這幾列，帶過去時要說明
+const NG_CORE_ZONE_KEYS = NG_CORE_ADJUST_KEYS.filter(key => key !== 'traitAtk' && key !== 'traitDef');
+
+function emptyNgCoreAdjust() {
+  return Object.fromEntries(NG_CORE_ADJUST_KEYS.map(key => [key, 0]));
+}
+
+// 逐區相加，sign -1 是卸下；acc 的其他欄位（例如周天的會心率）照留
+function addNgCoreAdjust(acc, adjust, sign = 1) {
+  const out = { ...acc };
+  NG_CORE_ADJUST_KEYS.forEach(key => { out[key] = (out[key] || 0) + sign * (adjust?.[key] || 0); });
+  return out;
+}
+
+function hasNgCoreAdjust(adjust, keys = NG_CORE_ADJUST_KEYS) {
+  return keys.some(key => adjust?.[key]);
+}
+
+function normalizeNgCoreAdjustSetting(raw) {
+  const cat = value => (NG_CORE_ADJUST_CATS.includes(value) ? value : 'trait');
+  return { traitAtk: parseFloat(raw?.traitAtk) || 0, traitDef: parseFloat(raw?.traitDef) || 0, atkCat: cat(raw?.atkCat), defCat: cat(raw?.defCat) };
+}
+
+// 存回去的格式：類別是攻擊／防禦特性就不寫（和舊存檔相同）；只選了類別、數值還是 0 的也留著，先選類別再填數字才不會掉類別
+function compactNgCoreAdjustSetting(setting) {
+  const out = { traitAtk: setting.traitAtk || 0, traitDef: setting.traitDef || 0 };
+  if (setting.atkCat && setting.atkCat !== 'trait') out.atkCat = setting.atkCat;
+  if (setting.defCat && setting.defCat !== 'trait') out.defCat = setting.defCat;
+  return out.traitAtk || out.traitDef || out.atkCat || out.defCat ? out : null;
+}
+
 // mode 不是目前分頁的模式時讀另一個模式的設定（模板比較：PVP 模板用 PVP 最佳化的、PVE 模板用 PVE 最佳化的）
-function getNgCoreAdjustment(coreName, mode = optimizeMode) {
+function getNgCoreAdjustSetting(coreName, mode = optimizeMode) {
   const adjust = mode === optimizeMode ? optimizeNgCoreAdjustments : getOptimizeModeSettings(mode).ngAdjust;
-  const raw = adjust?.[coreName] || {};
-  return {
-    traitAtk: parseFloat(raw?.traitAtk) || 0,
-    traitDef: parseFloat(raw?.traitDef) || 0,
-  };
+  return normalizeNgCoreAdjustSetting(adjust?.[coreName]);
+}
+
+function getNgCoreAdjustment(coreName, mode = optimizeMode) {
+  const setting = getNgCoreAdjustSetting(coreName, mode);
+  const out = emptyNgCoreAdjust();
+  const atk = setting.traitAtk;
+  if (setting.atkCat === 'indep') out.indepAtkLn = Math.log(Math.max(0.01, 1 + atk));
+  else if (setting.atkCat === 'style') out[mode === 'pve' ? 'bossOverPct' : 'stylePct'] = atk * 100;
+  else if (setting.atkCat === 'allSkill') out.allSkillPct = atk * 100;
+  else out.traitAtk = atk;
+  const def = setting.traitDef;
+  if (setting.defCat === 'indep') out.indepDefLn = Math.log(Math.max(0.01, 1 - def));
+  else if (setting.defCat === 'style') out.styleResPct = def * 100;
+  else if (setting.defCat === 'allSkill') out.allSkillRedPct = def * 100;
+  else out.traitDef = def;
+  return out;
+}
+
+// 結果卡、基底與帶入說明列出核心微調各區的合計：特性和百分比區寫 +x%，獨立乘區寫乘上的倍數
+const NG_CORE_ADJUST_PART_LABELS = {
+  pvp: [['traitAtk', '攻擊特性', 100], ['stylePct', '流派克制', 1], ['allSkillPct', '全技能提升', 1], ['indepAtkLn', '進攻獨立乘區'],
+    ['traitDef', '防禦特性', 100], ['styleResPct', '流派抵禦', 1], ['allSkillRedPct', '全技能減免', 1], ['indepDefLn', '防守獨立乘區']],
+  pve: [['traitAtk', '攻擊特性', 100], ['bossOverPct', '首領克制', 1], ['allSkillPct', '全技能提升', 1], ['indepAtkLn', '獨立乘區']],
+};
+
+function ngCoreAdjustParts(adjust, mode, keys = NG_CORE_ADJUST_KEYS) {
+  return NG_CORE_ADJUST_PART_LABELS[mode === 'pve' ? 'pve' : 'pvp']
+    .filter(([key]) => keys.includes(key) && adjust?.[key])
+    .map(([key, label, scale]) => key.endsWith('Ln')
+      ? `${label} ×${+Math.exp(adjust[key]).toFixed(4)}`
+      : `${label} ${adjust[key] > 0 ? '+' : ''}${+(adjust[key] * scale).toFixed(2)}%`);
 }
 
 // 同一顆內功拆成兩筆時，名稱是評分後面加 P（PVP 用）或 E、PVE（PVE 用）
@@ -7480,7 +7571,8 @@ function hydrateOptimizeNgResult(result, cls) {
 function hydrateOptimizeFinalResult(result, cls) {
   if (!result || typeof result !== 'object') return null;
   const jointResult = hydrateOptimizeJointResult(result, cls);
-  const ngResult = hydrateOptimizeNgResult(result, cls);
+  // 最終結果的 items 是 11 件裝備加 6 顆內功，內功只取 ngItems；以前整筆當成內功讀，快照讀回時最終結果都被丟掉（12/9 發現）
+  const ngResult = hydrateOptimizeNgResult({ ...result, items: result.ngItems }, cls);
   if (!jointResult || !ngResult) return null;
   const items = [...jointResult.items, ...ngResult.items];
   return {
@@ -7666,8 +7758,7 @@ function getOptimizeBaseSource(mode, section = 'final') {
 
 // 基底的周天加上保留內功的核心微調，加法和 evaluateTemplatePanel 相同；source.zhoutian 本身留給基底說明顯示
 function optimizeSourceZhoutian(source) {
-  const adjust = source.adjust || { traitAtk: 0, traitDef: 0 };
-  return { ...source.zhoutian, traitAtk: source.zhoutian.traitAtk + adjust.traitAtk, traitDef: source.zhoutian.traitDef + adjust.traitDef };
+  return addNgCoreAdjust(source.zhoutian, source.adjust);
 }
 
 const OPTIMIZE_SECTION_BASE_TEXT = {
@@ -7707,9 +7798,7 @@ function describeOptimizeBase(mode, source) {
   const buffs = [source.tpl.buffs.buff && '藥', source.tpl.buffs.tongxin && '同心一力'].filter(Boolean);
   const what = OPTIMIZE_SECTION_BASE_TEXT[source.section] || OPTIMIZE_SECTION_BASE_TEXT.final;
   const zhoutian = getNgZhoutianBonusParts(source.zhoutian, mode);
-  const adjust = source.adjust || { traitAtk: 0, traitDef: 0 };
-  const adjustParts = [['traitAtk', '攻擊特性'], ['traitDef', '防禦特性']].filter(([key]) => adjust[key] && (mode === 'pvp' || key === 'traitAtk'))
-    .map(([key, label]) => `${label} ${adjust[key] > 0 ? '+' : ''}${+(adjust[key] * 100).toFixed(2)}%`);
+  const adjustParts = ngCoreAdjustParts(source.adjust, mode);
   const enemyZhoutian = mode === 'pvp' ? getNgZhoutianBonusParts(templateEnemyZhoutianBonus(source.tpl), 'pvp') : [];
   return `${TEMPLATE_MODE_LABELS[mode]} 模板${what}${buffs.map(name => `＋${name}`).join('')}（${numbers}${zhoutian.length ? `，含保留內功的周天：${zhoutian.join('、')}` : ''}${adjustParts.length ? `，含保留內功的核心微調：${adjustParts.join('、')}` : ''}${enemyZhoutian.length ? `，對手周天：${enemyZhoutian.join('、')}` : ''}）`;
 }
@@ -7941,7 +8030,9 @@ function getNgOptimizeMetrics(mode, bases, appliedTotal, zhoutian = NG_ZHOUTIAN_
       techOver: pvpBase.myAtk.techOver + appliedTotal.techOver,
       traitAtk: (pvpBase.myAtk.traitAtk || 0) + adjustedTraitAtk,
       critRateAdd: (pvpBase.myAtk.critRateAdd || 0) + (appliedTotal.critRateAdd || 0) + zhoutian.critRateAdd,
-      stylePct: (pvpBase.myAtk.stylePct || 0) + zhoutian.stylePct,
+      stylePct: (pvpBase.myAtk.stylePct || 0) + zhoutian.stylePct + (appliedTotal.stylePct || 0),
+      allSkillPct: (pvpBase.myAtk.allSkillPct || 0) + (appliedTotal.allSkillPct || 0),
+      indepAtkLn: (pvpBase.myAtk.indepAtkLn || 0) + (appliedTotal.indepAtkLn || 0),
     };
     const myDef = {
       ...pvpBase.myDef,
@@ -7953,8 +8044,10 @@ function getNgOptimizeMetrics(mode, bases, appliedTotal, zhoutian = NG_ZHOUTIAN_
       bStyleRes: pvpBase.myDef.bStyleRes + appliedTotal.bStyleRes,
       antiCrit: pvpBase.myDef.antiCrit + appliedTotal.antiCrit,
       oppTechOver: pvpBase.myDef.oppTechOver + appliedTotal.techOver,
-      bStyleResPct: (pvpBase.myDef.bStyleResPct || 0) + zhoutian.styleResPct,
+      bStyleResPct: (pvpBase.myDef.bStyleResPct || 0) + zhoutian.styleResPct + (appliedTotal.styleResPct || 0),
       traitDef: (pvpBase.myDef.traitDef || 0) + adjustedTraitDef,
+      bAllSkillRedPct: (pvpBase.myDef.bAllSkillRedPct || 0) + (appliedTotal.allSkillRedPct || 0),
+      bIndepDefLn: (pvpBase.myDef.bIndepDefLn || 0) + (appliedTotal.indepDefLn || 0),
     };
     const myExpected = calcPVPSideExpected(myAtk, pvpBase.oppDef).expected;
     const oppExpected = calcPVPSideExpected(pvpBase.oppAtk, myDef).expected;
@@ -7985,6 +8078,9 @@ function getNgOptimizeMetrics(mode, bases, appliedTotal, zhoutian = NG_ZHOUTIAN_
     techOver: pveBase.techOver + appliedTotal.techOver,
     traitAtk: (pveBase.traitAtk || 0) + adjustedTraitAtk,
     critRateAdd: (pveBase.critRateAdd || 0) + (appliedTotal.critRateAdd || 0) + zhoutian.critRateAdd,
+    bossOverPct: (pveBase.bossOverPct || 0) + (appliedTotal.bossOverPct || 0),
+    allSkillPct: (pveBase.allSkillPct || 0) + (appliedTotal.allSkillPct || 0),
+    indepAtkLn: (pveBase.indepAtkLn || 0) + (appliedTotal.indepAtkLn || 0),
   };
   const baseResult = calcPVEExpected(params);
   const expected = baseResult.expected;
@@ -8814,7 +8910,10 @@ function buildNgOptimizeResults(mode, sort, baseSource = getOptimizeBaseSource(m
   let matchedCount = 0;
   const resultFilter = getOptimizeResultFilter('ng', mode);
   const heap = [];
-  const adjustments = candidates.map(item => getNgCoreAdjustment(item.coreName));
+  // 核心微調只留不是 0 的區；有用到的區才加進每層的加總物件，沒用分類的話內功最佳化不會因為多了幾區變慢
+  const adjustments = candidates.map(item => Object.fromEntries(Object.entries(getNgCoreAdjustment(item.coreName)).filter(([, value]) => value)));
+  const emptyTotal = getEmptyNgAppliedTotal();
+  adjustments.forEach(adjustment => Object.keys(adjustment).forEach(key => { if (!(key in emptyTotal)) emptyTotal[key] = 0; }));
   const rare = candidates.map(item => Number(rareNgCores.has(item.coreName)));
   const poolIndexes = [];
 
@@ -8828,7 +8927,7 @@ function buildNgOptimizeResults(mode, sort, baseSource = getOptimizeBaseSource(m
 
   // 每層重用同一個加總物件，避免每個節點複製物件；加總順序與逐層相加相同，數值不變。
   const countsByDepth = Array.from({ length: 7 }, () => ({ metal:0, wood:0, water:0, fire:0, earth:0, wild: 0 }));
-  const totalsByDepth = Array.from({ length: 7 }, () => getEmptyNgAppliedTotal());
+  const totalsByDepth = Array.from({ length: 7 }, () => ({ ...emptyTotal }));
   const selected = [];
   const selectedIdx = [];
   const usedCores = new Set();
@@ -8890,7 +8989,7 @@ function buildNgOptimizeResults(mode, sort, baseSource = getOptimizeBaseSource(m
   dfs(0, 0);
   const results = heap.sort(compareOptimizeRank).map(rank =>
     evaluateNgOptimizeResult(mode, bases, rank.items, rank.elementCounts, rank.appliedTotal));
-  const keys = Object.keys(getEmptyNgAppliedTotal());
+  const keys = Object.keys(emptyTotal);
   const pool = {
     candidates,
     keys,
@@ -8954,6 +9053,8 @@ function renderNgOptimizeResults(mode, results) {
     const adjustText = ((result.adjustedTraitAtk || 0) || (result.adjustedTraitDef || 0))
       ? `核心微調：進攻 ${(result.adjustedTraitAtk || 0) >= 0 ? '+' : ''}${fmtF((result.adjustedTraitAtk || 0) * 100, 2)}% / 防守 ${(result.adjustedTraitDef || 0) >= 0 ? '+' : ''}${fmtF((result.adjustedTraitDef || 0) * 100, 2)}%<br>`
       : '';
+    const zoneParts = ngCoreAdjustParts(result.appliedTotal, mode, NG_CORE_ZONE_KEYS);
+    const zoneText = zoneParts.length ? `核心微調的其他區：${zoneParts.join('、')}<br>` : '';
     const summary = mode === 'pvp'
       ? `我方期望：${fmt(result.myExpected)}　對手期望：${fmt(result.oppExpected)}　傷害比值：${fmtF(result.damageRatio, 2)}%<br>我打倒對手：${isFinite(result.enemyHits) ? fmtF(result.enemyHits, 2) : '∞'} 下　對手打倒我：${isFinite(result.myHits) ? fmtF(result.myHits, 2) : '∞'} 下　次數差距：${fmtF(result.hitGap, 2)} 下`
       : `PVE 輸出期望：${fmt(result.expected)}　相較基底：${fmtF(result.expectedDeltaPct, 2)}%`;
@@ -8973,7 +9074,7 @@ function renderNgOptimizeResults(mode, results) {
           元素顆數：${elemCountsText}<br>
           周天結果：${ztText} / 合計 ${result.zhoutianCounts.total}<br>
           ${getNgZhoutianBonusText(result.elementCounts, mode)}
-          ${adjustText}
+          ${adjustText}${zoneText}
           ${summary}
         </div>
       </div>
@@ -9102,10 +9203,8 @@ function findOptimizeResult(section, resultKey) {
 
 function optimizeResultCoreAdjust(section, result) {
   const ngItems = section === 'final' ? result.ngItems : section === 'ng' ? result.items : [];
-  return (Array.isArray(ngItems) ? ngItems : []).reduce((acc, item) => {
-    const adjust = getNgCoreAdjustment(item?.coreName || getNgCoreName(item?.name || ''));
-    return { traitAtk: acc.traitAtk + adjust.traitAtk, traitDef: acc.traitDef + adjust.traitDef };
-  }, { traitAtk: 0, traitDef: 0 });
+  return (Array.isArray(ngItems) ? ngItems : []).reduce((acc, item) =>
+    addNgCoreAdjust(acc, getNgCoreAdjustment(item?.coreName || getNgCoreName(item?.name || ''))), emptyNgCoreAdjust());
 }
 
 // 先找空欄（沒有疊加清單、數值全 0），沒有就新增 C、D 欄；四欄都有內容時問要蓋掉哪一欄
@@ -9143,10 +9242,12 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   resultEntries.forEach(entry => addTemplateItemToPanel(after, 'pve', entry, source.cls, 1));
   const adjust = optimizeResultCoreAdjust(section, result);
   after.traitAtkPct = (after.traitAtkPct || 0) + adjust.traitAtk * 100;
+  after.stylePct = (after.stylePct || 0) + adjust.bossOverPct;
   const before = templateBeforeCoreEffects(tpl);
   const wornNg = tpl.ng.filter(name => { const entry = findNgDBEntry(name); return entry && !isTemplateRoutineEntry(entry); });
   const wornAdjust = templateCoreAdjust('pve', wornNg);
   before.traitAtkPct = (before.traitAtkPct || 0) + wornAdjust.traitAtk * 100;
+  before.stylePct = (before.stylePct || 0) + wornAdjust.bossOverPct;
   const buff = getCombatBuffDeltaForToggles(tpl.buffs);
   // 更換後的周天照最佳化：內功、最終用推薦組合的五行，下半、上半、聯合用模板身上保留的內功（含它們的核心微調）
   const beforeZhoutian = computeTemplateStatus('pve', tpl).zhoutianBonus;
@@ -9156,7 +9257,7 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
     atk: panel.atk + buff.atk, hit: panel.hit + buff.hit, crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan),
     elemAtk: panel.elemAtk + buff.elemAtk, breakDef: panel.breakDef + buff.breakDef,
     traitAtkPct: panel.traitAtkPct + zhoutian.traitAtk * 100, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100,
-    critDmg: panel.critDmg + zhoutian.critDmg, breachBonus: panel.breachBonus || 0, stylePct: panel.stylePct || 0,
+    critDmg: panel.critDmg + zhoutian.critDmg, breachBonus: panel.breachBonus || 0, stylePct: (panel.stylePct || 0) + (zhoutian.bossOverPct || 0),
   });
   const buffPage = combatBuffState.pages.neigong;
   const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
@@ -9177,10 +9278,14 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   const kept = getOptimizeKeptTemplateEntries(tpl, section);
   const keptCount = kept.gear.length + kept.ng.length;
   const label = set.toUpperCase();
+  const notCarried = [['allSkillPct', '全技能提升%'], ['indepAtkLn', '獨立乘區']]
+    .filter(([key]) => [adjust, source.adjust, wornAdjust].some(item => item?.[key])).map(([, name]) => name);
   const notes = [
-    `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：基底（上方我方）是 PVE 模板身上那套（數值面板${wornAdjust.traitAtk ? '＋身上內功的核心微調' : ''}），${label} 欄是整套面板：裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${adjust.traitAtk || source.adjust.traitAtk ? '＋核心微調' : ''}`,
+    `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：基底（上方我方）是 PVE 模板身上那套（數值面板${hasNgCoreAdjust(wornAdjust) ? '＋身上內功的核心微調' : ''}），${label} 欄是整套面板：裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${hasNgCoreAdjust(adjust) || hasNgCoreAdjust(source.adjust) ? '＋核心微調' : ''}`,
     '兩邊都加了模板勾的增益與各自的周天（併進會心率、會心傷害、攻擊特性），首領用模板的',
-    `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
+    notCarried.length
+      ? `核心微調的${notCarried.join('、')}本頁還沒有欄位、沒有帶過來，下方「計算結果」的輸出期望會和最佳化、模板比較不同`
+      : `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
   ];
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
   if ([before, after].some(p => p.lei || p.xinsui)) notes.push('本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，期望傷害會和最佳化不同');
@@ -9218,8 +9323,8 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
   ng_names[set] = `${OPTIMIZE_SECTION_LABELS[section] || ''}第${rank}名`;
   applyNgStackSelection(set, 'ng', names);
   const resultAdjust = optimizeResultCoreAdjust(section, result);
-  const keptAdjust = source.useTemplate ? source.adjust : { traitAtk: 0, traitDef: 0 };
-  const adjust = { traitAtk: resultAdjust.traitAtk + keptAdjust.traitAtk, traitDef: resultAdjust.traitDef + keptAdjust.traitDef };
+  const keptAdjust = source.useTemplate ? source.adjust : emptyNgCoreAdjust();
+  const adjust = addNgCoreAdjust(resultAdjust, keptAdjust);
   if (adjust.traitAtk || adjust.traitDef) {
     ng_vals[set].trait_atk = (parseFloat(ng_vals[set].trait_atk) || 0) + adjust.traitAtk;
     ng_vals[set].trait_def = (parseFloat(ng_vals[set].trait_def) || 0) + adjust.traitDef;
@@ -9231,7 +9336,10 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
   }
   const keptCount = kept.gear.length + kept.ng.length;
   notes.unshift(`已把「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」放進 ${set.toUpperCase()} 欄：推薦的 ${resultNames.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}`);
-  notes.push(`看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
+  const notCarried = ngCoreAdjustParts(adjust, mode, NG_CORE_ZONE_KEYS);
+  notes.push(notCarried.length
+    ? `核心微調的其他區（${notCarried.join('、')}）本頁的內功欄沒有欄位、沒有帶過來，下方「計算結果」的 ${set.toUpperCase()} 欄會和最佳化結果不同`
+    : `看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
   if (mode === 'pve') notes.push('設定好 PVE 模板再帶，會改成更換前後對照：基底是模板身上那套，這組推薦放成一欄整套面板');
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
@@ -9340,6 +9448,9 @@ function combineFinalOptimizeDelta(gear, ng) {
     traitAtk: gear.traitAtk + (ng.traitAtk || 0),
     critRateAdd: (gear.critRateAdd || 0) + (ng.critRateAdd || 0),
     traitDef: gear.traitDef + (ng.traitDef || 0),
+    // 核心微調的其他區只會從內功的核心微調來
+    stylePct: ng.stylePct || 0, bossOverPct: ng.bossOverPct || 0, allSkillPct: ng.allSkillPct || 0, indepAtkLn: ng.indepAtkLn || 0,
+    styleResPct: ng.styleResPct || 0, allSkillRedPct: ng.allSkillRedPct || 0, indepDefLn: ng.indepDefLn || 0,
   };
 }
 
@@ -9357,6 +9468,7 @@ function evaluateFinalOptimizeResult(mode, bases, jointResult, ngResult, precomp
     zhoutianCounts: ngResult?.zhoutianCounts ? { ...ngResult.zhoutianCounts } : { metal:0, wood:0, water:0, fire:0, earth:0, total:0 },
     adjustedTraitAtk: delta.traitAtk,
     adjustedTraitDef: delta.traitDef,
+    coreZones: Object.fromEntries(NG_CORE_ZONE_KEYS.filter(key => delta[key]).map(key => [key, delta[key]])),
     effect1: !!jointResult?.effect1,
     effect2: !!jointResult?.effect2,
     upperCount: jointResult?.upperCount,
@@ -9383,7 +9495,9 @@ function getFinalOptimizeMetrics(mode, bases, delta, zhoutian = NG_ZHOUTIAN_NONE
       techOver: pvpBase.myAtk.techOver + delta.techOver,
       traitAtk: (pvpBase.myAtk.traitAtk || 0) + delta.traitAtk + zhoutian.traitAtk,
       critRateAdd: (pvpBase.myAtk.critRateAdd || 0) + (delta.critRateAdd || 0) + zhoutian.critRateAdd,
-      stylePct: (pvpBase.myAtk.stylePct || 0) + zhoutian.stylePct,
+      stylePct: (pvpBase.myAtk.stylePct || 0) + zhoutian.stylePct + (delta.stylePct || 0),
+      allSkillPct: (pvpBase.myAtk.allSkillPct || 0) + (delta.allSkillPct || 0),
+      indepAtkLn: (pvpBase.myAtk.indepAtkLn || 0) + (delta.indepAtkLn || 0),
     };
     const myDef = {
       ...pvpBase.myDef,
@@ -9395,8 +9509,10 @@ function getFinalOptimizeMetrics(mode, bases, delta, zhoutian = NG_ZHOUTIAN_NONE
       bStyleRes: pvpBase.myDef.bStyleRes + delta.bStyleRes,
       antiCrit: pvpBase.myDef.antiCrit + delta.antiCrit,
       oppTechOver: pvpBase.myDef.oppTechOver + delta.techOver,
-      bStyleResPct: (pvpBase.myDef.bStyleResPct || 0) + zhoutian.styleResPct,
+      bStyleResPct: (pvpBase.myDef.bStyleResPct || 0) + zhoutian.styleResPct + (delta.styleResPct || 0),
       traitDef: (pvpBase.myDef.traitDef || 0) + delta.traitDef + zhoutian.traitDef,
+      bAllSkillRedPct: (pvpBase.myDef.bAllSkillRedPct || 0) + (delta.allSkillRedPct || 0),
+      bIndepDefLn: (pvpBase.myDef.bIndepDefLn || 0) + (delta.indepDefLn || 0),
     };
     const myExpected = calcPVPSideExpected(myAtk, pvpBase.oppDef).expected;
     const oppExpected = calcPVPSideExpected(pvpBase.oppAtk, myDef).expected;
@@ -9427,6 +9543,9 @@ function getFinalOptimizeMetrics(mode, bases, delta, zhoutian = NG_ZHOUTIAN_NONE
     techOver: pveBase.techOver + delta.techOver,
     traitAtk: (pveBase.traitAtk || 0) + delta.traitAtk + zhoutian.traitAtk,
     critRateAdd: (pveBase.critRateAdd || 0) + (delta.critRateAdd || 0) + zhoutian.critRateAdd,
+    bossOverPct: (pveBase.bossOverPct || 0) + (delta.bossOverPct || 0),
+    allSkillPct: (pveBase.allSkillPct || 0) + (delta.allSkillPct || 0),
+    indepAtkLn: (pveBase.indepAtkLn || 0) + (delta.indepAtkLn || 0),
   };
   const baseResult = calcPVEExpected(params);
   const expected = baseResult.expected;
@@ -9687,6 +9806,8 @@ function renderFinalOptimizeResults(mode, results) {
     const traitText = ((result.adjustedTraitAtk || 0) || (result.adjustedTraitDef || 0))
       ? `總特質：進攻 ${(result.adjustedTraitAtk || 0) >= 0 ? '+' : ''}${fmtF((result.adjustedTraitAtk || 0) * 100, 2)}% / 防守 ${(result.adjustedTraitDef || 0) >= 0 ? '+' : ''}${fmtF((result.adjustedTraitDef || 0) * 100, 2)}%<br>`
       : '';
+    const zoneParts = ngCoreAdjustParts(result.coreZones, mode, NG_CORE_ZONE_KEYS);
+    const zoneText = zoneParts.length ? `核心微調的其他區：${zoneParts.join('、')}<br>` : '';
     const summary = mode === 'pvp'
       ? `我方期望：${fmt(result.myExpected)}　對手期望：${fmt(result.oppExpected)}　傷害比值：${fmtF(result.damageRatio, 2)}%<br>我打倒對手：${isFinite(result.enemyHits) ? fmtF(result.enemyHits, 2) : '∞'} 下　對手打倒我：${isFinite(result.myHits) ? fmtF(result.myHits, 2) : '∞'} 下　次數差距：${fmtF(result.hitGap, 2)} 下`
       : `PVE 輸出期望：${fmt(result.expected)}　相較基底：${fmtF(result.expectedDeltaPct, 2)}%`;
@@ -9708,7 +9829,7 @@ function renderFinalOptimizeResults(mode, results) {
           元素顆數：${elemCountsText}<br>
           周天結果：${ztText} / 合計 ${result.zhoutianCounts?.total || 0}<br>
           ${getNgZhoutianBonusText(result.elementCounts, mode)}
-          ${traitText}
+          ${traitText}${zoneText}
           ${summary}
         </div>
       </div>
@@ -12080,7 +12201,8 @@ function templateDefenseParams(p, delta) {
 function templatePveParams(tpl, panel, zhoutian = NG_ZHOUTIAN_NONE) {
   const boss = tpl.enemy;
   return {
-    ...addNgZhoutianAttack(templateAttackParams(panel, getCombatBuffDeltaForToggles(tpl.buffs)), zhoutian), bossOver: panel.styleOver, bossOverPct: panel.stylePct || 0,
+    ...addNgZhoutianAttack(templateAttackParams(panel, getCombatBuffDeltaForToggles(tpl.buffs)), zhoutian), bossOver: panel.styleOver,
+    bossOverPct: (panel.stylePct || 0) + (zhoutian.bossOverPct || 0),
     bDef: boss.bDef, bBlock: boss.bBlock, bCritRes: boss.bCritRes, bQiShield: boss.bQiShield, bElemRes: boss.bElemRes, bBossRes: boss.bBossRes,
   };
 }
@@ -12104,10 +12226,10 @@ function defaultTemplateCompareTarget() {
   return { pvp: { ng: '', ring: '', bracelet: '' }, pve: { ng: '', ring: '', bracelet: '' } };
 }
 
-// adjust 是身上內功的核心微調合計，和最佳化一樣加進攻擊／防禦特性
+// adjust 是身上內功的核心微調合計，和最佳化一樣照類別加進各區（addNgCoreAdjust）
 function evaluateTemplatePanel(mode, tpl, panel, counts, adjust = null) {
   const bonus = getNgZhoutianBonus(counts);
-  const zhoutian = adjust ? { ...bonus, traitAtk: bonus.traitAtk + adjust.traitAtk, traitDef: bonus.traitDef + adjust.traitDef } : bonus;
+  const zhoutian = adjust ? addNgCoreAdjust(bonus, adjust) : bonus;
   if (mode === 'pve') return { expected: calcPVEExpected(templatePveParams(tpl, panel, zhoutian)).expected };
   const params = templatePvpParams(tpl, panel, zhoutian);
   const myExpected = calcPVPSideExpected(params.myAtk, params.oppDef).expected;
@@ -12150,11 +12272,8 @@ function templatePieceCounts(mode, gearItems) {
 }
 
 // 照名稱的核心查核心微調並加總；sign -1 是卸下那幾顆
-function templateCoreAdjust(mode, names, base = { traitAtk: 0, traitDef: 0 }, sign = 1) {
-  return names.reduce((acc, name) => {
-    const adjust = getNgCoreAdjustment(getNgCoreName(name), mode);
-    return { traitAtk: acc.traitAtk + sign * adjust.traitAtk, traitDef: acc.traitDef + sign * adjust.traitDef };
-  }, base);
+function templateCoreAdjust(mode, names, base = emptyNgCoreAdjust(), sign = 1) {
+  return names.reduce((acc, name) => addNgCoreAdjust(acc, getNgCoreAdjustment(getNgCoreName(name), mode), sign), base);
 }
 
 function buildTemplateCompareContext(mode, chosen = {}) {
