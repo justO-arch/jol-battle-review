@@ -1664,103 +1664,6 @@
     </div>
   </div>
 
-  <!-- 2026-12-09 特效換算併進本頁：三個工具預設收合，邊際收益與基礎屬性換算用上方的面板屬性與職業標籤 -->
-  <details class="section save-as-details ng-tool" id="ng_tool_xj">
-    <summary class="section-title"><span>玄機大特 命中轉換</span><span class="ng-tool-toggle"></span></summary>
-    <div class="section-body">
-      <div class="formula-note" style="margin-bottom:14px;">
-        超出命中上限後可轉換為其他屬性。換算比例可依版本調整。上限 250 命中（拉滿：256 元素 / 400 攻擊 / 600 破防）
-      </div>
-      <div class="form-grid" style="max-width:600px;">
-        <div class="field"><label>超出命中量（0–250）</label><input type="number" id="xj_excess" value="0" min="0" max="250" oninput="calcXuanJi()"></div>
-        <div class="field"><label>命中→元素攻擊 比例</label><input type="number" id="xj_ratio_elem" value="1.03" step="0.01" oninput="calcXuanJi()"></div>
-        <div class="field"><label>命中→攻擊 比例</label><input type="number" id="xj_ratio_atk" value="1.6" step="0.01" oninput="calcXuanJi()"></div>
-        <div class="field"><label>命中→破防 比例</label><input type="number" id="xj_ratio_bdef" value="2.4" step="0.01" oninput="calcXuanJi()"></div>
-      </div>
-      <div class="results-grid" style="margin-top:14px; max-width:700px;">
-        <div class="result-item highlight">
-          <div class="result-label">等效 元素攻擊</div>
-          <div class="result-value" id="xj_result_elem">—</div>
-        </div>
-        <div class="result-item highlight">
-          <div class="result-label">等效 攻擊</div>
-          <div class="result-value" id="xj_result_atk">—</div>
-        </div>
-        <div class="result-item highlight">
-          <div class="result-label">等效 破防</div>
-          <div class="result-value" id="xj_result_bdef">—</div>
-        </div>
-      </div>
-      <div class="formula-note" id="xj_capped" style="margin-top:8px;color:#b24842;"></div>
-    </div>
-  </details>
-
-  <details class="section save-as-details ng-tool" id="ng_tool_mgn">
-    <summary class="section-title"><span>面板邊際收益換算</span><span class="ng-tool-toggle"></span></summary>
-    <div class="section-body">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-          <span style="font-size:12px;color:#666666;">填入要測試的基礎屬性增量</span>
-          <button onclick="resetMgnBaseInputs()" style="background:#ffffff;border:1px solid #cccccc;color:#d93025;padding:3px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">清零增量</button>
-        </div>
-        <div class="form-grid" style="max-width:500px;">
-          <div class="field"><label>氣海 / 力量</label><input type="number" id="mgn_base_qihai" value="0" oninput="calcMarginal()"></div>
-          <div class="field"><label>身法</label><input type="number" id="mgn_base_shenfa" value="0" oninput="calcMarginal()"></div>
-          <div class="field"><label>耐力</label><input type="number" id="mgn_base_naili" value="0" oninput="calcMarginal()"></div>
-          <div class="field"><label>根骨</label><input type="number" id="mgn_base_gengu" value="0" oninput="calcMarginal()"></div>
-        </div>
-      <!-- Results -->
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;min-width:500px;">
-          <thead>
-            <tr style="background:#e8eef5;color:#555555;font-size:12px;">
-              <th style="padding:7px 10px;text-align:left;border-bottom:1px solid #d0d0d0;">屬性</th>
-              <th style="padding:7px 10px;text-align:right;border-bottom:1px solid #d0d0d0;">增量</th>
-              <th style="padding:7px 10px;text-align:right;border-bottom:1px solid #d0d0d0;">輸出提升%</th>
-              <th style="padding:7px 10px;text-align:right;border-bottom:1px solid #d0d0d0;">等效攻擊</th>
-              <th style="padding:7px 10px;text-align:right;border-bottom:1px solid #d0d0d0;">被打降低%</th>
-              <th style="padding:7px 10px;text-align:right;border-bottom:1px solid #d0d0d0;">等效氣血</th>
-            </tr>
-          </thead>
-          <tbody id="mgn_results"></tbody>
-          <tfoot id="mgn_totals"></tfoot>
-        </table>
-      </div>
-            <div class="formula-note" style="margin-top:8px;">用上方面板屬性的我方、對手、公式與職業標籤。進攻屬性以「+Δ攻擊 = Δ等效攻擊」為基準；防禦屬性以被打傷害降低換算等效氣血（能多承受的傷害量）。</div>
-    </div>
-  </details>
-
-  <details class="section save-as-details ng-tool" id="ng_tool_base">
-    <summary class="section-title"><span>基礎屬性換算</span><span class="ng-tool-toggle"></span></summary>
-    <div class="section-body">
-      <!-- Input -->
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-        <span style="font-size:12px;color:#0066cc;">輸入各基礎屬性數值</span>
-        <button onclick="resetBaseAttrInputs()" style="background:#ffffff;border:1px solid #cccccc;color:#d93025;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">全部清零</button>
-      </div>
-      <div class="form-grid" style="max-width:600px;margin-bottom:16px;">
-        <div class="field"><label>氣海 / 力量</label><input type="number" id="base_qihai" value="0" oninput="calcBaseAttr()"></div>
-        <div class="field"><label>身法</label><input type="number" id="base_shenfa" value="0" oninput="calcBaseAttr()"></div>
-        <div class="field"><label>耐力</label><input type="number" id="base_naili" value="0" oninput="calcBaseAttr()"></div>
-        <div class="field"><label>根骨</label><input type="number" id="base_gengu" value="0" oninput="calcBaseAttr()"></div>
-      </div>
-
-      <!-- Results table -->
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;min-width:380px;">
-          <thead>
-            <tr style="background:#e8eef5;color:#555555;font-size:12px;">
-              <th style="padding:8px 12px;text-align:left;border-bottom:1px solid #d0d0d0;width:90px;">屬性</th>
-              <th style="padding:8px 12px;text-align:right;border-bottom:1px solid #d0d0d0;width:100px;">轉換量</th>
-              <th style="padding:8px 12px;text-align:left;border-bottom:1px solid #d0d0d0;">來源說明</th>
-            </tr>
-          </thead>
-          <tbody id="base_attr_results"></tbody>
-        </table>
-      </div>
-            <div class="formula-note" style="margin-top:8px;">以每 10 點基礎屬性計算；職業加成照上方面板屬性勾選的職業標籤。</div>
-    </div>
-  </details>
-
 </div>
 
 <div id="tab-ng-season-reference" class="tab-pane">
@@ -2294,7 +2197,7 @@
     <div class="section-body">
       <div id="opt_exclude_panel" style="display:none;">
         <div class="formula-note" style="margin-bottom:10px;">
-          勾選後，該裝備不會納入上下半最佳化的候選池。此設定會保存在瀏覽器中。
+          PVP 最佳化只列 PVP 裝備與獨珍，PVE 最佳化只列 PVE 裝備與獨珍。勾選後，該裝備不會納入上下半最佳化的候選池。此設定會保存在瀏覽器中。
         </div>
         <div style="display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:end;">
           <div>
@@ -2321,7 +2224,7 @@
     <div class="section-body">
       <div id="opt_required_gear_panel" style="display:none;">
         <div class="formula-note" style="margin-bottom:10px;">
-          勾選後，下半、上半與上下聯合最佳化會要求結果包含該裝備。若必選裝備與排除清單、PVE/PVP 模式或部位容量衝突，會直接提示無法滿足。
+          PVP 最佳化只列 PVP 裝備與獨珍，PVE 最佳化只列 PVE 裝備與獨珍。勾選後，下半、上半與上下聯合最佳化會要求結果包含該裝備。若必選裝備與排除清單或部位容量衝突，會直接提示無法滿足。
         </div>
         <div style="display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:end;">
           <div>
@@ -3015,6 +2918,57 @@
       <div id="opt_ng_zhoutian_table" style="overflow:auto;"></div>
     </div>
   </div>
+
+  <!-- 基礎屬性換算：2026-12-09 從內功/裝備比較搬來，只顯示每 1 點換多少 -->
+  <div class="section" style="margin-bottom:16px;">
+    <div class="section-title">基礎屬性換算（每 1 點）</div>
+    <div class="section-body">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_shenxiang" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">神相</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_longyin" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">龍吟</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_suimeng" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">碎夢</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_xuanji" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">玄機</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_jiuling" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">九靈</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_xuehe" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">血河</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="set_cls_chaoguang" onchange="enforceBaseAttrCls();renderBaseAttrFormula()"><span style="color:#0055aa;font-size:13px;">潮光</span></label>
+      </div>
+      <div id="set_cls_warning" style="color:#d93025;font-size:12px;display:none;margin-bottom:6px;">已達 2 個上限</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;"><tbody id="base_attr_formula"></tbody></table>
+      </div>
+      <div class="formula-note" style="margin-top:8px;">這裡的職業勾選只影響這張表；計算時用內功/裝備比較、模板勾的職業標籤。內功、裝備上的基礎屬性照這個換算，藥的氣海、耐力不加職業加成。</div>
+    </div>
+  </div>
+
+  <details class="section save-as-details ng-tool" id="ng_tool_xj" style="margin-bottom:16px;">
+    <summary class="section-title"><span>玄機大特 命中轉換</span><span class="ng-tool-toggle"></span></summary>
+    <div class="section-body">
+      <div class="formula-note" style="margin-bottom:14px;">
+        超出命中上限後可轉換為其他屬性。換算比例可依版本調整，和上方「儲存公式與 BOSS」一起存。上限 250 命中（拉滿：256 元素 / 400 攻擊 / 600 破防）
+      </div>
+      <div class="form-grid" style="max-width:600px;">
+        <div class="field"><label>超出命中量（0–250）</label><input type="number" id="xj_excess" value="0" min="0" max="250" oninput="calcXuanJi()"></div>
+        <div class="field"><label>命中→元素攻擊 比例</label><input type="number" id="xj_ratio_elem" value="1.03" step="0.01" oninput="calcXuanJi()"></div>
+        <div class="field"><label>命中→攻擊 比例</label><input type="number" id="xj_ratio_atk" value="1.6" step="0.01" oninput="calcXuanJi()"></div>
+        <div class="field"><label>命中→破防 比例</label><input type="number" id="xj_ratio_bdef" value="2.4" step="0.01" oninput="calcXuanJi()"></div>
+      </div>
+      <div class="results-grid" style="margin-top:14px; max-width:700px;">
+        <div class="result-item highlight">
+          <div class="result-label">等效 元素攻擊</div>
+          <div class="result-value" id="xj_result_elem">—</div>
+        </div>
+        <div class="result-item highlight">
+          <div class="result-label">等效 攻擊</div>
+          <div class="result-value" id="xj_result_atk">—</div>
+        </div>
+        <div class="result-item highlight">
+          <div class="result-label">等效 破防</div>
+          <div class="result-value" id="xj_result_bdef">—</div>
+        </div>
+      </div>
+      <div class="formula-note" id="xj_capped" style="margin-top:8px;color:#b24842;"></div>
+    </div>
+  </details>
 
   <!-- Formula Display -->
   <div class="section">
@@ -4298,7 +4252,7 @@ const DEFAULT_PVE_CONST = Object.assign({}, PVE_CONST);
 const DEFAULT_PVP_CONST = Object.assign({}, PVP_CONST);
 const DEFAULT_PVE_BOSSES = PVE_BOSSES.map(b => Object.assign({}, b));
 
-// ===================== TAB 5: 特效換算 =====================
+// ===================== 公式設定：玄機大特命中轉換、基礎屬性換算 =====================
 function calcXuanJi() {
   const raw = parseFloat(document.getElementById('xj_excess').value) || 0;
   const capped = Math.min(Math.max(raw, 0), 250);
@@ -4312,225 +4266,48 @@ function calcXuanJi() {
   capEl.textContent = (raw > 250) ? `⚠ 已達上限 250，超出部分無效（輸入 ${raw}，截斷至 250）` : '';
 }
 
-const MGN_DELTAS = {
-  atk: 100, hit: 100, crit: 100, critdmg: 0.1, elemAtk: 100,
-  bossover: 100, styleover: 100, ignoreelem: 100, breakdef: 100, breakshield: 0,
-  def: 100, block: 100, critres: 100, qishield: 0, elemres: 100,
-  bossres: 100, styleres: 100, anticrit: 0.1, hp: 1000
-};
-function setMgnDelta(key, val) {
-  const v = parseFloat(val);
-  if (!isNaN(v)) MGN_DELTAS[key] = v;
-  calcMarginal();
+const XUANJI_DEFAULTS = { xj_excess: 0, xj_ratio_elem: 1.03, xj_ratio_atk: 1.6, xj_ratio_bdef: 2.4 };
+
+// 基礎屬性換算（2026-12-09 從內功/裝備比較搬到公式設定，只顯示每 1 點換多少）：數字取自計算用的 getNgBaseRowEffects，
+// 這裡的職業勾選只影響這張表
+const BASE_ATTR_FORMULA_ROWS = [['qihai', '氣海/力量'], ['shenfa', '身法'], ['naili', '耐力'], ['gengu', '根骨']];
+const BASE_ATTR_FORMULA_CLS = [['shenxiang', '神相'], ['longyin', '龍吟'], ['suimeng', '碎夢'], ['xuanji', '玄機'],
+  ['jiuling', '九靈'], ['xuehe', '血河'], ['chaoguang', '潮光']];
+const BASE_ATTR_EFFECT_LABELS = { atk: '攻擊', hit: '命中', crit: '會心', elemAtk: '元素攻擊', breakdef: '破防',
+  def: '防禦力', block: '格擋', critres: '抗會心', hp: '氣血' };
+
+function enforceBaseAttrCls() {
+  const boxes = BASE_ATTR_FORMULA_CLS.map(([key]) => document.getElementById(`set_cls_${key}`)).filter(Boolean);
+  const atMax = boxes.filter(el => el.checked).length >= 2;
+  boxes.forEach(el => { el.disabled = atMax && !el.checked; });
+  const warning = document.getElementById('set_cls_warning');
+  if (warning) warning.style.display = atMax ? 'block' : 'none';
 }
 
-function calcMarginal() {
-  // 用上方面板屬性的我方、對手、公式與職業標籤，算法和比較表相同（2026-12-09 從特效換算搬來；以前另有一份面板，PVP 沒算流派克制％、流派抵禦％與我方技巧克制）
-  const { myAtk, oppDef, oppAtk, myDef, myHp, getOut, cls } = readNeigongPanel();
-  const getMyOut = getOut, getOppOut = getOut;
-
-  const myBaseOut  = getMyOut(myAtk, oppDef);
-  const oppBaseOut = getOppOut(oppAtk, myDef);
-  // Use a fixed normalization delta for atkEq stability (independent of user's atk delta)
-  const NORM_D = 100;
-  const atk1Gain = (getMyOut({...myAtk, atk: myAtk.atk + NORM_D}, oppDef) - myBaseOut) / NORM_D;
-  const myBaseSurv = oppBaseOut > 0 && myHp > 0 ? myHp / oppBaseOut : 0;
-
-  function deltaInput(key) {
-    const d = MGN_DELTAS[key];
-    return `<td style="padding:4px 8px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:right;">` +
-      `<input type="number" value="${d}" step="any" onchange="setMgnDelta('${key}',this.value)" ` +
-      `style="width:68px;background:rgba(255,252,247,0.95);border:1px solid rgba(124,98,60,0.24);border-radius:6px;color:var(--ink-900);` +
-      `padding:2px 5px;font-size:12px;text-align:right;"></td>`;
-  }
-  function staticDelta(val) {
-    return `<td style="padding:4px 8px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:right;color:#7b6a4e;font-size:12px;">${fmtF(val,0)}</td>`;
-  }
-  function cell(v, decimals, suffix) {
-    if (v === null || v === undefined) return `<td style="padding:7px 10px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:right;color:#8a7a63;">—</td>`;
-    const color = v > 0 ? '#2e6d8f' : v < 0 ? '#b24842' : '#8a7a63';
-    return `<td style="padding:7px 10px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:right;color:${color};font-weight:bold;">${fmtF(v,decimals)}${suffix}</td>`;
-  }
-
-  function atkRow(label, key, amod) {
-    const d = MGN_DELTAS[key];
-    if (!d) return { label, dc: deltaInput(key), outPct:null, atkEq:null, defPct:null, hpEq:null };
-    const newAtk = {...myAtk};
-    Object.entries(amod).forEach(([k,v]) => newAtk[k] = (newAtk[k]||0)+v);
-    const gain = getMyOut(newAtk, oppDef) - myBaseOut;
-    const outPct = myBaseOut > 0 ? gain/myBaseOut*100 : 0;
-    const atkEq  = atk1Gain > 0 ? gain/atk1Gain : 0;
-    return { label, dc: deltaInput(key), outPct, atkEq, defPct:null, hpEq:null };
-  }
-  function defRow(label, key, dmod) {
-    const d = MGN_DELTAS[key];
-    if (!d) return { label, dc: deltaInput(key), outPct:null, atkEq:null, defPct:null, hpEq:null };
-    const newDef = {...myDef};
-    Object.entries(dmod).forEach(([k,v]) => newDef[k] = (newDef[k]||0)+v);
-    const newOppOut = getOppOut(oppAtk, newDef);
-    const defPct = oppBaseOut > 0 ? (oppBaseOut - newOppOut)/oppBaseOut*100 : 0;
-    const hpEq = myHp > 0 && newOppOut > 0 ? myHp*(oppBaseOut/newOppOut - 1) : 0;
-    return { label, dc: deltaInput(key), outPct:null, atkEq:null, defPct, hpEq };
-  }
-  function hpRow(label, key, dhp) {
-    const d = MGN_DELTAS[key];
-    if (!d) return { label, dc: deltaInput(key), outPct:null, atkEq:null, defPct:null, hpEq:null };
-    const newSurv = oppBaseOut > 0 ? (myHp + dhp)/oppBaseOut : 0;
-    const defPct = myBaseSurv > 0 ? (newSurv/myBaseSurv - 1)*100 : dhp > 0 ? 100 : 0;
-    return { label, dc: deltaInput(key), outPct:null, atkEq:null, defPct, hpEq: dhp };
-  }
-
-  let rows = [
-    atkRow('攻擊',      'atk',        {atk:       MGN_DELTAS.atk}),
-    atkRow('命中',      'hit',        {hit:       MGN_DELTAS.hit}),
-    atkRow('會心',      'crit',       {crit:      MGN_DELTAS.crit}),
-    atkRow('會心傷害',  'critdmg',    {critDmg:   MGN_DELTAS.critdmg}),
-    atkRow('破盾',      'breakshield',{breakShield:MGN_DELTAS.breakshield}),
-    atkRow('元素攻擊',  'elemAtk',    {elemAtk:   MGN_DELTAS.elemAtk}),
-    atkRow('流派克制',  'styleover',  {styleOver: MGN_DELTAS.styleover}),
-    atkRow('首領克制',  'bossover',   {bossOver:  MGN_DELTAS.bossover}),
-    atkRow('忽視元素抗','ignoreelem', {ignoreElem:MGN_DELTAS.ignoreelem}),
-    atkRow('破防',      'breakdef',   {breakDef:  MGN_DELTAS.breakdef}),
-    defRow('防禦力',    'def',        {bDef:      MGN_DELTAS.def}),
-    defRow('格擋',      'block',      {bBlock:    MGN_DELTAS.block}),
-    defRow('抗會心',    'critres',    {bCritRes:  MGN_DELTAS.critres}),
-    defRow('抗會心傷害','anticrit',   {antiCrit:  MGN_DELTAS.anticrit}),
-    defRow('氣盾',      'qishield',   {bQiShield: MGN_DELTAS.qishield}),
-    defRow('元素抗性',  'elemres',    {bElemRes:  MGN_DELTAS.elemres}),
-    defRow('流派抵禦',  'styleres',   {bStyleRes: MGN_DELTAS.styleres}),
-    defRow('首領抵禦',  'bossres',    {bBossRes:  MGN_DELTAS.bossres}),
-    hpRow ('氣血',      'hp',         MGN_DELTAS.hp),
-  ];
-
-  // 基礎屬性的換算和比較表相同（getNgBaseRowEffects；身法也換算格擋）
-  [['mgn_base_qihai', '氣海/力量', 'qihai'], ['mgn_base_shenfa', '身法', 'shenfa'],
-   ['mgn_base_naili', '耐力', 'naili'], ['mgn_base_gengu', '根骨', 'gengu']].forEach(([id, label, baseKey]) => {
-    const val = n(id); if (!val) return;
-    const e = getNgBaseRowEffects(baseKey, val, cls);
-    const amod = { atk: e.atk, hit: e.hit, crit: e.crit, elemAtk: e.elemAtk, breakDef: e.breakdef };
-    const dmod = { bDef: e.def, bBlock: e.block, bCritRes: e.critres };
-    let outPct = null, atkEq = null, defPct = null, hpEq = null;
-    if (Object.values(amod).some(Boolean)) {
-      const newA = {...myAtk};
-      Object.entries(amod).forEach(([k,v]) => newA[k] = (newA[k]||0)+v);
-      const gain = getMyOut(newA, oppDef) - myBaseOut;
-      outPct = myBaseOut > 0 ? gain/myBaseOut*100 : 0;
-      atkEq  = atk1Gain > 0 ? gain/atk1Gain : 0;
-    }
-    if (Object.values(dmod).some(Boolean)) {
-      const newD = {...myDef};
-      Object.entries(dmod).forEach(([k,v]) => newD[k] = (newD[k]||0)+v);
-      const newOppOut = getOppOut(oppAtk, newD);
-      defPct = oppBaseOut > 0 ? (oppBaseOut - newOppOut)/oppBaseOut*100 : 0;
-      hpEq   = myHp > 0 && newOppOut > 0 ? myHp*(oppBaseOut/newOppOut - 1) : 0;
-    }
-    if (e.hp) {
-      const ns = oppBaseOut > 0 ? (myHp + e.hp)/oppBaseOut : 0;
-      const hpDefPct = myBaseSurv > 0 ? (ns/myBaseSurv - 1)*100 : 0;
-      defPct = defPct !== null ? defPct + hpDefPct : hpDefPct;
-      hpEq = (hpEq || 0) + e.hp;
-    }
-    rows.push({ label: `[${label}] ×${fmtF(val,0)}`, dc: staticDelta(val), outPct, atkEq, defPct, hpEq, isBase:true });
-  });
-
-  document.getElementById('mgn_results').innerHTML = rows.map(r =>
-    `<tr style="${r.isBase ? 'background:rgba(249,241,224,0.7);' : ''}">
-      <td style="padding:7px 10px;border-bottom:1px solid rgba(168,122,47,0.12);color:${r.isBase?'#2e6d8f':'#4f4538'};font-size:12px;">${r.label}</td>
-      ${r.dc}
-      ${cell(r.outPct, 2, '%')}
-      ${cell(r.atkEq, 1, '')}
-      ${cell(r.defPct, 2, '%')}
-      ${cell(r.hpEq, 0, '')}
-    </tr>`).join('');
-
-  // Totals row
-  let sumOut = 0, sumAtk = 0, sumDef = 0, sumHp = 0;
-  rows.forEach(r => {
-    if (r.outPct != null) sumOut += r.outPct;
-    if (r.atkEq  != null) sumAtk += r.atkEq;
-    if (r.defPct != null) sumDef += r.defPct;
-    if (r.hpEq   != null) sumHp  += r.hpEq;
-  });
-  function totalCell(v, decimals, suffix) {
-    const color = v > 0 ? '#7a5320' : v < 0 ? '#b24842' : '#8a7a63';
-    return `<td style="padding:7px 10px;border-top:2px solid rgba(168,122,47,0.26);text-align:right;color:${color};font-weight:bold;">${fmtF(v,decimals)}${suffix}</td>`;
-  }
-  document.getElementById('mgn_totals').innerHTML =
-    `<tr style="background:linear-gradient(180deg, rgba(249,241,224,0.98), rgba(243,232,210,0.94));">
-      <td style="padding:7px 10px;border-top:2px solid rgba(168,122,47,0.26);color:#7a5320;font-size:12px;font-weight:bold;">合計</td>
-      <td style="padding:7px 10px;border-top:2px solid rgba(168,122,47,0.26);"></td>
-      ${totalCell(sumOut, 2, '%')}
-      ${totalCell(sumAtk, 1, '')}
-      ${totalCell(sumDef, 2, '%')}
-      ${totalCell(sumHp, 0, '')}
-    </tr>`;
-}
-
-function resetBaseAttrInputs() {
-  ['base_qihai','base_shenfa','base_naili','base_gengu'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = 0;
-  });
-  calcBaseAttr();
-}
-
-function resetMgnBaseInputs() {
-  ['mgn_base_qihai','mgn_base_shenfa','mgn_base_naili','mgn_base_gengu'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = 0;
-  });
-  Object.keys(MGN_DELTAS).forEach(k => { MGN_DELTAS[k] = 0; });
-  calcMarginal();
-}
-
-function calcBaseAttr() {
-  const qh = n('base_qihai'), sf = n('base_shenfa');
-  const nl = n('base_naili'), gg = n('base_gengu');
-  // 職業標籤用上方面板屬性的（2026-12-09 特效換算併進內功/裝備比較）
-  const cls = readNgCls();
-  const hasShenxiang = cls.shenxiang, hasLongyin = cls.longyin, hasSuimeng = cls.suimeng, hasXuanji = cls.xuanji,
-    hasJiuling = cls.jiuling, hasXuehe = cls.xuehe, hasChaoguang = cls.chaoguang;
-
-  const r = 1 / 10;
-  const v = (base, rate) => base * r * rate;
-
-  const atk      = v(qh,46.6) + (hasJiuling ? v(nl,16.5) : 0) + (hasXuehe ? v(gg,16.5) : 0);
-  const breakDef = v(qh,20)   + (hasLongyin  ? v(gg,20)   : 0);
-  const hit      = v(sf,16.6) + (hasShenxiang? v(sf,8.3)  : 0);
-  const crit     = v(sf,16)   + (hasSuimeng  ? v(sf,6)    : 0) + (hasChaoguang ? v(nl,10) : 0);
-  const block    = v(sf,8.3)  + (hasSuimeng  ? v(sf,3.3)  : 0);
-  const elemAtk  = hasXuanji  ? v(sf,10.7)   : 0;
-  const def      = v(nl,60);
-  const antiCrit = v(nl,8);
-  const hp       = v(gg,960);
-
-  function srcStr(base, rate, label) {
-    const val = v(base, rate); return val !== 0 ? `${label} ${fmtF(val,1)}` : '';
-  }
-  const rows = [
-    { name:'攻擊',     val:atk,
-      src:[srcStr(qh,46.6,'氣海'), hasJiuling?srcStr(nl,16.5,'＋九靈'):'', hasXuehe?srcStr(gg,16.5,'＋血河'):''].filter(Boolean).join(' ') },
-    { name:'破防',     val:breakDef,
-      src:[srcStr(qh,20,'氣海'), hasLongyin?srcStr(gg,20,'＋龍吟'):''].filter(Boolean).join(' ') },
-    { name:'命中',     val:hit,
-      src:[srcStr(sf,16.6,'身法'), hasShenxiang?srcStr(sf,8.3,'＋神相'):''].filter(Boolean).join(' ') },
-    { name:'會心',     val:crit,
-      src:[srcStr(sf,16,'身法'), hasSuimeng?srcStr(sf,6,'＋碎夢'):'', hasChaoguang?srcStr(nl,10,'＋潮光'):''].filter(Boolean).join(' ') },
-    { name:'格擋',     val:block,
-      src:[srcStr(sf,8.3,'身法'), hasSuimeng?srcStr(sf,3.3,'＋碎夢'):''].filter(Boolean).join(' ') },
-    { name:'元素攻擊', val:elemAtk,
-      src: hasXuanji ? srcStr(sf,10.7,'玄機') : '—' },
-    { name:'防禦力',   val:def,      src: srcStr(nl,60,'耐力') },
-    { name:'抗會心',   val:antiCrit, src: srcStr(nl,8,'耐力') },
-    { name:'氣血',     val:hp,       src: gg > 0 ? `根骨 ${fmtF(hp,0)}` : '' },
-  ];
-
-  const tbody = document.getElementById('base_attr_results');
+function renderBaseAttrFormula() {
+  const tbody = document.getElementById('base_attr_formula');
   if (!tbody) return;
-  tbody.innerHTML = rows.map(row => `
-    <tr style="border-bottom:1px solid rgba(168,122,47,0.12);">
-      <td style="padding:8px 12px;color:#4f4538;font-size:13px;">${row.name}</td>
-      <td style="padding:8px 12px;text-align:right;font-size:15px;font-weight:bold;color:${row.val > 0 ? '#2e6d8f' : '#8a7a63'};">${row.val > 0 ? fmtF(row.val, 1) : '—'}</td>
-      <td style="padding:8px 12px;color:#7b6a4e;font-size:12px;">${row.src || '—'}</td>
-    </tr>`).join('');
+  const checked = BASE_ATTR_FORMULA_CLS.filter(([key]) => document.getElementById(`set_cls_${key}`)?.checked);
+  const cls = Object.fromEntries(checked.map(([key]) => [key, true]));
+  const num = v => String(Number(v.toFixed(2)));
+  tbody.innerHTML = BASE_ATTR_FORMULA_ROWS.map(([baseKey, label]) => {
+    const total = getNgBaseRowEffects(baseKey, 1, cls);
+    const plain = getNgBaseRowEffects(baseKey, 1, {});
+    const formula = Object.keys(BASE_ATTR_EFFECT_LABELS).filter(k => total[k])
+      .map(k => `${num(total[k])} ${BASE_ATTR_EFFECT_LABELS[k]}`).join(' + ');
+    const extras = checked.map(([key, name]) => {
+      const only = getNgBaseRowEffects(baseKey, 1, { [key]: true });
+      const added = Object.keys(BASE_ATTR_EFFECT_LABELS).filter(k => Math.abs(only[k] - plain[k]) > 1e-9)
+        .map(k => `+${num(only[k] - plain[k])} ${BASE_ATTR_EFFECT_LABELS[k]}`);
+      return added.length ? `${name} ${added.join('、')}` : '';
+    }).filter(Boolean);
+    // 職業加的部分寫在公式下一行，手機寬度也看得到
+    return `<tr style="border-bottom:1px solid rgba(168,122,47,0.12);">
+      <td style="padding:8px 12px;color:#4f4538;font-size:13px;white-space:nowrap;vertical-align:top;width:1%;">1 ${label}</td>
+      <td style="padding:8px 12px;"><div data-formula style="color:#2e6d8f;font-size:14px;font-weight:bold;">= ${formula}</div>${extras.length
+        ? `<div data-formula-cls style="color:#7b6a4e;font-size:12px;margin-top:2px;">${extras.join('；')}</div>` : ''}</td>
+    </tr>`;
+  }).join('');
 }
 
 // ===================== TAB 6: 公式設定 =====================
@@ -4565,10 +4342,12 @@ function saveSettings() {
 }
 
 function resetSettings() {
-  if (!confirm('確定恢復公式預設值？係數與首領會回到內建值（改過名的首領也會還原），並清除公式存檔。')) return;
+  if (!confirm('確定恢復公式預設值？係數、首領與玄機換算比例會回到內建值（改過名的首領也會還原），並清除公式存檔。')) return;
   Object.assign(PVE_CONST, DEFAULT_PVE_CONST);
   Object.assign(PVP_CONST, DEFAULT_PVP_CONST);
   DEFAULT_PVE_BOSSES.forEach((b,i) => Object.assign(PVE_BOSSES[i], b));
+  Object.entries(XUANJI_DEFAULTS).forEach(([id, value]) => { const el = document.getElementById(id); if (el) el.value = value; });
+  calcXuanJi();
   localStorage.removeItem(`${STORAGE_KEY}_calc_settings`);
   renderSettingsFields();
   updatePresetButtonLabels();
@@ -4652,6 +4431,7 @@ function currentSettingsPayload() {
     formulaVersion: 3,
     pve: Object.assign({}, PVE_CONST), pvp: Object.assign({}, PVP_CONST),
     pveBosses: PVE_BOSSES.map(b => Object.assign({}, b)),
+    xuanji: Object.fromEntries(Object.keys(XUANJI_DEFAULTS).map(id => [id, n(id)])),
   };
 }
 
@@ -4663,6 +4443,10 @@ function loadSavedSettings() {
     if (d.pve) Object.assign(PVE_CONST, d.pve);
     if (d.pvp) Object.assign(PVP_CONST, d.pvp);
     if (d.pveBosses) d.pveBosses.forEach((b,i) => { if (PVE_BOSSES[i]) Object.assign(PVE_BOSSES[i], b); });
+    if (d.xuanji) Object.keys(XUANJI_DEFAULTS).forEach(id => {
+      const el = document.getElementById(id);
+      if (el && d.xuanji[id] !== undefined) el.value = d.xuanji[id];
+    });
     // 舊係數以前只在載入時改，存檔與匯出檔一直是舊值（C-34）；改到了就寫回存檔，公式設定頁提示一次
     const version = d.formulaVersion || 0;
     if (version < 3) {
@@ -4705,10 +4489,7 @@ const TAB_INPUT_IDS = {
             'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield','ng_bskillred',
             'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
-            'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang',
-            'xj_excess','xj_ratio_elem','xj_ratio_atk','xj_ratio_bdef',
-            'mgn_base_qihai','mgn_base_shenfa','mgn_base_naili','mgn_base_gengu',
-            'base_qihai','base_shenfa','base_naili','base_gengu'],
+            'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'],
   optimize: ['opt_sort','opt_upper_sort','opt_joint_sort','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_require_effect2']
 };
 
@@ -6496,12 +6277,18 @@ function getNgOptimizeCoreItems() {
   }).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
 }
 
-function getOptimizeRequiredGearListItems() {
+// 最佳化只用該模式的裝備加獨珍（候選本來就這樣挑）；2026-12-09 起排除、必選清單也只列這些（使用者要求）
+function optimizeModeGearCategories(mode = optimizeMode) {
+  return ['unique_gear', mode === 'pvp' ? 'pvp_gear' : 'pve_gear'];
+}
+
+function getOptimizeRequiredGearListItems(mode = optimizeMode) {
   const allowedSlots = new Set([...UPPER_OPT_SLOTS, ...LOWER_OPT_SLOTS]);
+  const categories = optimizeModeGearCategories(mode);
   return DB.gear.map((entry, index) => {
     const normalized = normalizeDBEntryMeta(entry);
     const meta = normalized.meta || {};
-    if (!['pvp_gear', 'pve_gear', 'unique_gear'].includes(meta.category || '')) return null;
+    if (!categories.includes(meta.category || '')) return null;
     if (!allowedSlots.has(meta.slot || '')) return null;
     return {
       key: `gear_${index}`,
@@ -6539,9 +6326,10 @@ function pruneOptimizeExcludedItems(mode = optimizeMode) {
   if (changed) persistOptimizeExcludedItems(mode);
 }
 
+// 用該模式自己的清單修剪：在 PVP 頁畫清單時不能把 PVE 的必選清掉
 function pruneOptimizeRequiredGearItems(mode = optimizeMode) {
   const items = getOptimizeModeSettings(mode).requiredGear;
-  const validKeys = new Set(getOptimizeRequiredGearListItems().map(item => item.key));
+  const validKeys = new Set(getOptimizeRequiredGearListItems(mode).map(item => item.key));
   let changed = false;
   Array.from(items).forEach(key => {
     if (!validKeys.has(key)) {
@@ -6769,10 +6557,11 @@ function renderOptimizeExcludeList() {
   if (!listEl || !emptyEl || !summaryEl) return;
   const slotLabels = { head:'頭', body:'身', waist:'腰', hand:'手', foot:'鞋', wrist:'臂', ring:'戒', bracelet:'手鐲', necklace:'項鍊' };
   const categoryLabels = { pvp_gear:'PVP', pve_gear:'PVE', unique_gear:'獨珍', set_build:'套裝' };
+  const categories = optimizeModeGearCategories();
   const items = DB.gear.map((entry, index) => {
     const normalized = normalizeDBEntryMeta(entry);
     const meta = normalized.meta || {};
-    if (!meta.category || !meta.slot || meta.category === 'inner_skill') return null;
+    if (!categories.includes(meta.category || '') || !meta.slot) return null;
     return {
       key: `gear_${index}`,
       index,
@@ -6787,7 +6576,7 @@ function renderOptimizeExcludeList() {
     if (!search) return true;
     return [item.name, item.categoryLabel, item.slotLabel].some(text => String(text).toLowerCase().includes(search));
   });
-  summaryEl.textContent = `已排除 ${optimizeExcludedItems.size} 件`;
+  summaryEl.textContent = `已排除 ${items.filter(item => optimizeExcludedItems.has(item.key)).length} 件`;
   emptyEl.style.display = items.length ? 'none' : 'block';
   if (!items.length) {
     listEl.innerHTML = '';
@@ -10725,7 +10514,7 @@ function ngPanelInput(set, id, value) {
   calcNeigong();
 }
 
-// 上方面板屬性的我方、對手、公式與職業標籤；比較表、邊際收益、基礎屬性換算都用這一份（2026-12-09 特效換算併進本頁）
+// 上方面板屬性的我方、對手、公式與職業標籤，比較表用這一份
 function readNgCls() {
   return Object.fromEntries(NG_CLS_IDS.map(id => [id.slice('ng_cls_'.length), !!document.getElementById(id)?.checked]));
 }
@@ -10893,11 +10682,6 @@ function calcNeigong() {
     `<tr><th scope="row">${label}</th>${ng_active.map(s =>
       `<td>${results[s] ? fmtF(results[s][key], decimals) + unit : '—'}</td>`).join('')}</tr>`
   ).join('');
-
-  // 本頁下方的工具（2026-12-09 從特效換算搬來）跟著上方面板更新
-  calcXuanJi();
-  calcMarginal();
-  calcBaseAttr();
 
   const fullNote = document.getElementById('ng_fullcalc_note');
   const fullHead = document.getElementById('ng_full_thead');
@@ -13258,6 +13042,8 @@ window.onload = function() {
     meta: { category: 'set_build', slot: null, tags: null }
   }]);
   loadSavedSettings();
+  calcXuanJi();
+  renderBaseAttrFormula();
   const affixDraft = localStorage.getItem(SEASON_AFFIX_DRAFT_KEY);
   if (affixDraft) {
     try { applySeasonAffixDraft(JSON.parse(affixDraft)); } catch(e) {}
