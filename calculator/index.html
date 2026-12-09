@@ -1542,6 +1542,8 @@
             <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_elemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_critRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_traitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能提升 (小數)</label><input type="number" id="ng_allSkillPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>獨立乘區 (小數)</label><input type="number" id="ng_indepAtkPct" value="0" step="0.001" oninput="calcNeigong()" title="傷害 ×(1 + 這格)；兩個以上相乘後填，例如 ×1.05、×1.03 填 0.0815"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
@@ -1558,6 +1560,8 @@
             <div class="field"><label>技能減免</label><input type="number" id="ng_myskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_myhp" value="150000" oninput="calcNeigong()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_myTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能減免 (小數)</label><input type="number" id="ng_myAllSkillRedPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>獨立乘區 (小數)</label><input type="number" id="ng_myIndepDefPct" value="0" step="0.001" oninput="calcNeigong()" title="對手打你的傷害 ×(1 − 這格)；兩個以上相乘後填，例如 ×0.95、×0.97 填 0.0785"></div>
           </div>
         </div>
         <!-- 對手 -->
@@ -1589,6 +1593,7 @@
             <div class="field"><label>元素傷害加成 (小數)</label><input type="number" id="ng_eelemBonus" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_ecritRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_eTraitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能提升 (小數)</label><input type="number" id="ng_eAllSkillPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
           <div class="divider"></div>
           <div id="ng_boss_preset_row" style="display:none;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#666666;">
@@ -1609,6 +1614,7 @@
             <div class="field"><label>技能減免</label><input type="number" id="ng_bskillred" value="0" oninput="calcNeigong()"></div>
             <div class="field"><label>氣血上限</label><input type="number" id="ng_bhp" value="150000" oninput="calcNeigong()"></div>
             <div class="field"><label>防禦特性 (小數)</label><input type="number" id="ng_bTraitDefPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>全技能減免 (小數)</label><input type="number" id="ng_bAllSkillRedPct" value="0" step="0.001" oninput="calcNeigong()"></div>
           </div>
         </div>
       </div>
@@ -3531,14 +3537,17 @@ const PCT_INPUT_IDS = new Set([
   'ng_stylePct', 'ng_eStylePct',
   'ng_bossOverPct',
   'ng_myStyleResPct', 'ng_bStyleResPct',
+  'ng_allSkillPct', 'ng_eAllSkillPct', 'ng_myAllSkillRedPct', 'ng_bAllSkillRedPct',
+  'ng_indepAtkPct', 'ng_myIndepDefPct',
 ]);
-// 沒有固定 id 的百分比欄位（模板欄位）用欄位鍵判斷；內功屬性列的會心率是 ng_d_<欄>_critrate，整套面板欄是 ng_p_<欄>_<我方欄位 id>
-const PCT_FIELD_KEYS = new Set(['critRatePct', 'traitAtkPct', 'traitDefPct', 'lei', 'xinsui', 'stylePct', 'styleResPct', 'bossOverPct']);
+// 沒有固定 id 的百分比欄位（模板欄位）用欄位鍵判斷；內功屬性列的會心率與各區列（NG_ZONE_ROWS）是 ng_d_<欄>_<鍵>，整套面板欄是 ng_p_<欄>_<我方欄位 id>
+const PCT_FIELD_KEYS = new Set(['critRatePct', 'traitAtkPct', 'traitDefPct', 'lei', 'xinsui', 'stylePct', 'styleResPct', 'bossOverPct', 'allSkillPct', 'allSkillRedPct']);
+const NG_PCT_ROW_ID = /^ng_d_[a-d]_(critrate|stylePct|bossOverPct|allSkillPct|indepAtkPct|styleResPct|allSkillRedPct|indepDefPct)$/;
 function isPctInputId(id) {
   if (!id) return false;
   const ngPanel = String(id).match(/^ng_p_[a-d]_(\w+)$/);
   if (ngPanel) return PCT_INPUT_IDS.has(ngPanel[1]);
-  if (PCT_INPUT_IDS.has(id) || /^ng_d_[a-d]_critrate$/.test(id) || /^opt_gear_value_.+_critrate$/.test(id)) return true;
+  if (PCT_INPUT_IDS.has(id) || NG_PCT_ROW_ID.test(id) || /^opt_gear_value_.+_critrate$/.test(id)) return true;
   const tpl = String(id).match(/^tpl_(?:pvp|pve)_(?:self|enemy)_(\w+)$/);
   return !!tpl && PCT_FIELD_KEYS.has(tpl[1]);
 }
@@ -4486,13 +4495,13 @@ function loadSavedSettings() {
 const TAB_INPUT_IDS = {
   neigong: ['ng_mode',
             'ng_atk','ng_skillenh','ng_traitAtkPct','ng_hit','ng_crit','ng_critRatePct','ng_critdmg','ng_elementatk','ng_elemBonus','ng_breachBonus',
-            'ng_bossover','ng_bossOverPct','ng_styleover','ng_ignoreelem','ng_breakdef','ng_techover','ng_breakshield','ng_stylePct',
+            'ng_bossover','ng_bossOverPct','ng_styleover','ng_ignoreelem','ng_breakdef','ng_techover','ng_breakshield','ng_stylePct','ng_allSkillPct','ng_indepAtkPct',
             'ng_mydef','ng_myblock','ng_mycritres','ng_myqishield','ng_myskillred',
-            'ng_myelemres','ng_mybossres','ng_mystyleres','ng_myanticrit','ng_myTraitDefPct','ng_myhp','ng_myStyleResPct',
+            'ng_myelemres','ng_mybossres','ng_mystyleres','ng_myanticrit','ng_myTraitDefPct','ng_myhp','ng_myStyleResPct','ng_myAllSkillRedPct','ng_myIndepDefPct',
             'ng_eatk','ng_eskillenh','ng_eTraitAtkPct','ng_ehit','ng_ecrit','ng_ecritRatePct','ng_ecritdmg','ng_eelemAtk','ng_eelemBonus','ng_ebreachBonus',
-            'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct',
+            'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct','ng_eAllSkillPct',
             'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield','ng_bskillred',
-            'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct',
+            'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct','ng_bAllSkillRedPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
             'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'],
   optimize: ['opt_sort','opt_upper_sort','opt_joint_sort','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_require_effect2']
@@ -4891,7 +4900,7 @@ function resetTabInputs(tab, recalcFn) {
     ng_active = ['a', 'b'];
     NG_SET_IDS.forEach(set => {
       ng_names[set] = `內功${set.toUpperCase()}`;
-      DB_NG_KEYS.forEach(key => { ng_vals[set][key] = 0; });
+      ngClearColumnVals(set);
       ng_db_stacks[set] = [];
       ng_kinds[set] = 'ng';
       ng_panels[set] = {};
@@ -4977,11 +4986,11 @@ function limitDBStorageArray(type, arr) {
 }
 
 // techOver2 是已移除的「技巧克制(守)」，保留在鍵表只為讀寫既有套裝存檔時不丟欄位。
-const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','breachBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','skillRed','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct'];
+const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','breachBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','skillRed','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct','allSkillPct','allSkillRedPct'];
 
 const DB_SET_FULL_ID_MAPS = {
-  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', skillRed:'ng_myskillred', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp' },
-  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp' },
+  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', skillRed:'ng_myskillred', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp', allSkillPct:'ng_allSkillPct', allSkillRedPct:'ng_myAllSkillRedPct' },
+  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp', allSkillPct:'ng_eAllSkillPct', allSkillRedPct:'ng_bAllSkillRedPct' },
 };
 
 
@@ -5454,6 +5463,7 @@ function dbLoadNG(set, selId) {
   if (rareWarning) { alert(rareWarning); return; }
   ngSaveCurrentVals();
   const data = getNgDBData(entry);
+  ngClearColumnVals(set);
   NG_ATTR_ROWS.forEach(row => { ng_vals[set][row.key] = data[row.key] || 0; });
   // 欄名跟著載入的那一筆（以前欄名不變，看不出這欄載入了什麼；評估報告 C-26）
   ng_names[set] = String(entry.name || ng_names[set]).slice(0, 20);
@@ -7852,7 +7862,8 @@ function getOptimizePVEBase(source = getOptimizeBaseSource('pve')) {
     critDmg: n('ng_critdmg'), breakShield: n('ng_breakshield'),
     elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), breachBonus: n('ng_breachBonus'), bossOver: n('ng_bossover'),
     ignoreElem: n('ng_ignoreelem'), breakDef: n('ng_breakdef'), techOver: n('ng_techover'),
-    lei: 0, xinsui: 0, bossOverPct: n('ng_bossOverPct'), traitAtk: n('ng_traitAtkPct')/100
+    lei: 0, xinsui: 0, bossOverPct: n('ng_bossOverPct'), traitAtk: n('ng_traitAtkPct')/100,
+    allSkillPct: n('ng_allSkillPct'), indepAtkLn: ngIndepAtkLn(n('ng_indepAtkPct'))
   };
   const defParams = {
     bDef: n('ng_bdef'), bBlock: n('ng_bblock'), bCritRes: n('ng_bcritres'),
@@ -7870,14 +7881,14 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
       elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), breachBonus: n('ng_breachBonus'), styleOver: n('ng_styleover'),
       ignoreElem: n('ng_ignoreelem'), breakDef: n('ng_breakdef'),
       techOver: n('ng_techover'), lei: 0, xinsui: 0, stylePct: n('ng_stylePct'),
-      traitAtk: n('ng_traitAtkPct')/100
+      traitAtk: n('ng_traitAtkPct')/100, allSkillPct: n('ng_allSkillPct'), indepAtkLn: ngIndepAtkLn(n('ng_indepAtkPct'))
     },
     oppDef: {
       bDef: n('ng_bdef'), bBlock: n('ng_bblock'), bCritRes: n('ng_bcritres'),
       bQiShield: n('ng_bqishield'), bElemRes: n('ng_belemres'),
       bStyleRes: n('ng_bstyleres'), antiCrit: n('ng_banticrit'),
       oppTechOver: n('ng_etechover'), bStyleResPct: n('ng_bStyleResPct'),
-      traitDef: n('ng_bTraitDefPct')/100, skillRed: n('ng_bskillred')
+      traitDef: n('ng_bTraitDefPct')/100, skillRed: n('ng_bskillred'), bAllSkillRedPct: n('ng_bAllSkillRedPct')
     },
     oppAtk: {
       atk: n('ng_eatk') + n('ng_eskillenh'), hit: n('ng_ehit'), crit: n('ng_ecrit'), critRateAdd: n('ng_ecritRatePct')/100,
@@ -7885,14 +7896,15 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
       elemAtk: n('ng_eelemAtk'), elemBonus: n('ng_eelemBonus'), breachBonus: n('ng_ebreachBonus'), styleOver: n('ng_estyleover'),
       ignoreElem: n('ng_eignoreelem'), breakDef: n('ng_ebreakdef'),
       techOver: n('ng_etechover'), lei: 0, xinsui: 0, stylePct: n('ng_eStylePct'),
-      traitAtk: n('ng_eTraitAtkPct')/100
+      traitAtk: n('ng_eTraitAtkPct')/100, allSkillPct: n('ng_eAllSkillPct')
     },
     myDef: {
       bDef: n('ng_mydef'), bBlock: n('ng_myblock'), bCritRes: n('ng_mycritres'),
       bQiShield: n('ng_myqishield'), bElemRes: n('ng_myelemres'),
       bStyleRes: n('ng_mystyleres'), antiCrit: n('ng_myanticrit'),
       oppTechOver: n('ng_techover'), bStyleResPct: n('ng_myStyleResPct'),
-      traitDef: n('ng_myTraitDefPct')/100, skillRed: n('ng_myskillred')
+      traitDef: n('ng_myTraitDefPct')/100, skillRed: n('ng_myskillred'),
+      bAllSkillRedPct: n('ng_myAllSkillRedPct'), bIndepDefLn: ngIndepDefLn(n('ng_myIndepDefPct'))
     },
     myHp: n('ng_myhp'),
     enemyHp: n('ng_bhp'),
@@ -9212,7 +9224,7 @@ function optimizeResultCoreAdjust(section, result) {
 function pickNgColumnForCarry() {
   ngSaveCurrentVals();
   const isEmpty = set => ng_kinds[set] !== 'set' && !(ng_db_stacks[set] || []).length
-    && DB_NG_KEYS.every(key => !(parseFloat(ng_vals[set]?.[key]) || 0));
+    && NG_COLUMN_KEYS.every(key => !(parseFloat(ng_vals[set]?.[key]) || 0));
   const empty = ng_active.find(isEmpty);
   if (empty) return empty;
   const unused = NG_SET_IDS.find(set => !ng_active.includes(set));
@@ -9229,7 +9241,7 @@ function pickNgColumnForCarry() {
 // （數值面板＋身上內功的核心微調，和模板比較的目前相同），一欄整套面板放更換後＝裸面板＋這組推薦＋模板身上這區沒換的部位＋核心微調。兩邊都加模板勾的增益（PVE 只加我方）與各自的周天
 // （本頁沒有周天欄，併進會心率、會心傷害、攻擊特性），首領用模板的。先用 loadNeigongFromTemplate 帶入模板（它會把本頁的增益勾選改成不勾、帶首領與職業標籤）
 const PVE_CARRY_SET_KEYS = ['atk', 'skillEnh', 'traitAtkPct', 'critRatePct', 'hit', 'crit', 'critDmg', 'breakShield', 'elemAtk', 'elemBonus', 'breachBonus',
-  'styleOver', 'ignoreElem', 'breakDef', 'techOver', 'stylePct'];
+  'styleOver', 'ignoreElem', 'breakDef', 'techOver', 'stylePct', 'allSkillPct'];
 function carryOptimizePveResultBeforeAfter(section, result, rank) {
   const source = getOptimizeBaseSource('pve', section);
   if (!source.useTemplate) return false;
@@ -9244,11 +9256,15 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   const adjust = optimizeResultCoreAdjust(section, result);
   after.traitAtkPct = (after.traitAtkPct || 0) + adjust.traitAtk * 100;
   after.stylePct = (after.stylePct || 0) + adjust.bossOverPct;
+  after.allSkillPct = (after.allSkillPct || 0) + adjust.allSkillPct;
+  after.indepAtkLn = adjust.indepAtkLn;
   const before = templateBeforeCoreEffects(tpl);
   const wornNg = tpl.ng.filter(name => { const entry = findNgDBEntry(name); return entry && !isTemplateRoutineEntry(entry); });
   const wornAdjust = templateCoreAdjust('pve', wornNg);
   before.traitAtkPct = (before.traitAtkPct || 0) + wornAdjust.traitAtk * 100;
   before.stylePct = (before.stylePct || 0) + wornAdjust.bossOverPct;
+  before.allSkillPct = (before.allSkillPct || 0) + wornAdjust.allSkillPct;
+  before.indepAtkLn = wornAdjust.indepAtkLn;
   const buff = getCombatBuffDeltaForToggles(tpl.buffs);
   // 更換後的周天照最佳化：內功、最終用推薦組合的五行，下半、上半、聯合用模板身上保留的內功（含它們的核心微調）
   const beforeZhoutian = computeTemplateStatus('pve', tpl).zhoutianBonus;
@@ -9259,6 +9275,7 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
     elemAtk: panel.elemAtk + buff.elemAtk, breakDef: panel.breakDef + buff.breakDef,
     traitAtkPct: panel.traitAtkPct + zhoutian.traitAtk * 100, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100,
     critDmg: panel.critDmg + zhoutian.critDmg, breachBonus: panel.breachBonus || 0, stylePct: (panel.stylePct || 0) + (zhoutian.bossOverPct || 0),
+    allSkillPct: (panel.allSkillPct || 0) + (zhoutian.allSkillPct || 0), indepAtkPct: ngIndepAtkPct((panel.indepAtkLn || 0) + (zhoutian.indepAtkLn || 0)),
   });
   const buffPage = combatBuffState.pages.neigong;
   const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
@@ -9268,28 +9285,28 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   const afterValues = withBuffAndZhoutian(after, afterZhoutian);
   const round6 = value => Number((Number(value) || 0).toFixed(6));
   PVE_CARRY_SET_KEYS.forEach(key => setInputValue(document.getElementById(map[key]), round6(beforeValues[key])));
+  setInputValue(document.getElementById('ng_indepAtkPct'), round6(beforeValues.indepAtkPct));
   ngCopyMyToPanel(set, false);
   PVE_CARRY_SET_KEYS.forEach(key => { ng_panels[set][map[key]] = round6(afterValues[key]); });
+  ng_panels[set].ng_indepAtkPct = round6(afterValues.indepAtkPct);
   if (!ng_active.includes(set)) ng_active.push(set);
   ng_kinds[set] = 'set';
   ng_db_stacks[set] = [];
-  DB_NG_KEYS.forEach(key => { ng_vals[set][key] = 0; });
+  ngClearColumnVals(set);
   ng_names[set] = `${OPTIMIZE_SECTION_LABELS[section] || ''}第${rank}名`;
   ngRefreshColumns();
   const kept = getOptimizeKeptTemplateEntries(tpl, section);
   const keptCount = kept.gear.length + kept.ng.length;
   const label = set.toUpperCase();
-  const notCarried = [['allSkillPct', '全技能提升%'], ['indepAtkLn', '獨立乘區']]
-    .filter(([key]) => [adjust, source.adjust, wornAdjust].some(item => item?.[key])).map(([, name]) => name);
+  const multipliers = [before, after].some(p => p.lei || p.xinsui);
   const notes = [
     `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：基底（上方我方）是 PVE 模板身上那套（數值面板${hasNgCoreAdjust(wornAdjust) ? '＋身上內功的核心微調' : ''}），${label} 欄是整套面板：裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${hasNgCoreAdjust(adjust) || hasNgCoreAdjust(source.adjust) ? '＋核心微調' : ''}`,
     '兩邊都加了模板勾的增益與各自的周天（併進會心率、會心傷害、攻擊特性），首領用模板的',
-    notCarried.length
-      ? `核心微調的${notCarried.join('、')}本頁還沒有欄位、沒有帶過來，下方「計算結果」的輸出期望會和最佳化、模板比較不同`
+    multipliers
+      ? '本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，下方「計算結果」的輸出期望會和最佳化、模板比較不同'
       : `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
   ];
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
-  if ([before, after].some(p => p.lei || p.xinsui)) notes.push('本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，期望傷害會和最佳化不同');
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
   switchTab('neigong');
@@ -9326,20 +9343,22 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
   const resultAdjust = optimizeResultCoreAdjust(section, result);
   const keptAdjust = source.useTemplate ? source.adjust : emptyNgCoreAdjust();
   const adjust = addNgCoreAdjust(resultAdjust, keptAdjust);
-  if (adjust.traitAtk || adjust.traitDef) {
-    ng_vals[set].trait_atk = (parseFloat(ng_vals[set].trait_atk) || 0) + adjust.traitAtk;
-    ng_vals[set].trait_def = (parseFloat(ng_vals[set].trait_def) || 0) + adjust.traitDef;
+  if (hasNgCoreAdjust(adjust)) {
+    ngAddCoreAdjustToColumn(set, adjust);
     persistNeigongUiState();
     renderNeigongInputTable();
     calcNeigong();
-    const whose = [(resultAdjust.traitAtk || resultAdjust.traitDef) && '推薦內功', (keptAdjust.traitAtk || keptAdjust.traitDef) && '身上保留內功'].filter(Boolean).join('與');
-    notes.push(`${whose}的核心微調已加進這一欄的本身特性`);
+    const whose = [hasNgCoreAdjust(resultAdjust) && '推薦內功', hasNgCoreAdjust(keptAdjust) && '身上保留內功'].filter(Boolean).join('與');
+    const zones = ngCoreAdjustParts(adjust, mode, NG_CORE_ZONE_KEYS);
+    const where = [(adjust.traitAtk || adjust.traitDef) && '本身特性', zones.length && `其他乘區（${zones.join('、')}）`].filter(Boolean).join('與');
+    notes.push(`${whose}的核心微調已加進這一欄的${where}`);
   }
   const keptCount = kept.gear.length + kept.ng.length;
   notes.unshift(`已把「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」放進 ${set.toUpperCase()} 欄：推薦的 ${resultNames.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}`);
-  const notCarried = ngCoreAdjustParts(adjust, mode, NG_CORE_ZONE_KEYS);
-  notes.push(notCarried.length
-    ? `核心微調的其他區（${notCarried.join('、')}）本頁的內功欄沒有欄位、沒有帶過來，下方「計算結果」的 ${set.toUpperCase()} 欄會和最佳化結果不同`
+  const tplNow = getTemplateState()[mode];
+  const multipliers = source.useTemplate && [tplNow.self, mode === 'pvp' ? tplNow.enemy : null].some(p => p && (p.lei || p.xinsui));
+  notes.push(multipliers
+    ? `本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，下方「計算結果」的 ${set.toUpperCase()} 欄會和最佳化結果不同`
     : `看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
   if (mode === 'pve') notes.push('設定好 PVE 模板再帶，會改成更換前後對照：基底是模板身上那套，這組推薦放成一欄整套面板');
   const noteEl = document.getElementById('ng_tpl_note');
@@ -9926,15 +9945,52 @@ const NG_PANEL_EXTRA_ROWS = {
   critrate: [
     { key: 'p_elemBonus', panelId: 'ng_elemBonus', label: '元素傷害加成 (小數)', step: '0.001' },
     { key: 'p_breachBonus', panelId: 'ng_breachBonus', label: '內功傷害加成 (小數)', step: '0.001' },
-    { key: 'p_stylePct', panelId: 'ng_stylePct', label: '流派克制 (小數)', step: '0.001' },
-    { key: 'p_bossOverPct', panelId: 'ng_bossOverPct', label: '首領克制 (小數)', step: '0.001' },
   ],
   bossres: [
-    { key: 'p_styleResPct', panelId: 'ng_myStyleResPct', label: '流派抵禦 (小數)', step: '0.001' },
     { key: 'p_skillRed', panelId: 'ng_myskillred', label: '技能減免', step: '1' },
   ],
 };
-const NG_MY_PANEL_IDS = [...Object.values(NG_PANEL_ROW_IDS), ...Object.values(NG_PANEL_EXTRA_ROWS).flat().map(row => row.panelId)];
+// 各區列（12/9）：核心效果的克制％、全技能、獨立乘區，排在本身特性後面。內功/裝備欄填這一欄加上的量（存百分點、框裡是小數；
+// 獨立乘區 0.05 = ×1.05，防守的是對手打你 ×0.95，兩個以上相乘），整套面板欄對到 panelId 的我方欄位。
+// 資料庫的內功、裝備沒有這些欄位，不放進 NG_ATTR_ROWS／DB_NG_KEYS；最佳化帶入時寫入，換疊加、載入、清空時歸零
+const NG_ZONE_ROWS = [
+  { key: 'stylePct',       label: '流派克制%',          type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_stylePct',         amod: k => ({ stylePct: k }) },
+  { key: 'bossOverPct',    label: '首領克制%',          type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_bossOverPct',      amod: k => ({ bossOverPct: k }) },
+  { key: 'allSkillPct',    label: '全技能提升%',        type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_allSkillPct',      amod: k => ({ allSkillPct: k }) },
+  { key: 'indepAtkPct',    label: '獨立乘區（進攻）',   type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_indepAtkPct',      amod: k => ({ indepAtkLn: ngIndepAtkLn(k) }) },
+  { key: 'styleResPct',    label: '流派抵禦%',          type: 'def', zone: true, pct: true, step: '0.001', panelId: 'ng_myStyleResPct',    dmod: k => ({ bStyleResPct: k }) },
+  { key: 'allSkillRedPct', label: '全技能減免%',        type: 'def', zone: true, pct: true, step: '0.001', panelId: 'ng_myAllSkillRedPct', dmod: k => ({ bAllSkillRedPct: k }) },
+  { key: 'indepDefPct',    label: '獨立乘區（防守）',   type: 'def', zone: true, pct: true, step: '0.001', panelId: 'ng_myIndepDefPct',    dmod: k => ({ bIndepDefLn: ngIndepDefLn(k) }) },
+];
+const NG_ZONE_KEYS = NG_ZONE_ROWS.map(row => row.key);
+const NG_COLUMN_ROWS = [...NG_ATTR_ROWS, ...NG_ZONE_ROWS];
+const NG_COLUMN_KEYS = NG_COLUMN_ROWS.map(row => row.key);
+const NG_MY_PANEL_IDS = [...Object.values(NG_PANEL_ROW_IDS), ...Object.values(NG_PANEL_EXTRA_ROWS).flat().map(row => row.panelId), ...NG_ZONE_ROWS.map(row => row.panelId)];
+// 獨立乘區的欄位填小數（百分點存），公式用 ln 的和：進攻 ×(1 + x)，防守是對手打你 ×(1 − y)
+function ngIndepAtkLn(pct) { return Math.log(Math.max(0.01, 1 + (Number(pct) || 0) / 100)); }
+function ngIndepDefLn(pct) { return Math.log(Math.max(0.01, 1 - (Number(pct) || 0) / 100)); }
+function ngIndepAtkPct(ln) { return (Math.exp(ln || 0) - 1) * 100; }
+function ngIndepDefPct(ln) { return (1 - Math.exp(ln || 0)) * 100; }
+// 內功/裝備欄的各區列，形狀和核心微調相同（特性在本身特性列，這裡是 0）
+function ngColumnZone(set) {
+  const v = key => parseFloat(ng_vals[set]?.[key]) || 0;
+  return { ...emptyNgCoreAdjust(), stylePct: v('stylePct'), bossOverPct: v('bossOverPct'), allSkillPct: v('allSkillPct'), indepAtkLn: ngIndepAtkLn(v('indepAtkPct')),
+    styleResPct: v('styleResPct'), allSkillRedPct: v('allSkillRedPct'), indepDefLn: ngIndepDefLn(v('indepDefPct')) };
+}
+// 核心微調加進內功/裝備欄：特性加到本身特性列，其他區加到各區列，獨立乘區相乘
+function ngAddCoreAdjustToColumn(set, adjust) {
+  const vals = ng_vals[set];
+  const round = value => Math.round(value * 1e8) / 1e8;
+  const add = (key, value) => { vals[key] = round((parseFloat(vals[key]) || 0) + (value || 0)); };
+  add('trait_atk', adjust.traitAtk);
+  add('trait_def', adjust.traitDef);
+  ['stylePct', 'bossOverPct', 'allSkillPct', 'styleResPct', 'allSkillRedPct'].forEach(key => add(key, adjust[key]));
+  vals.indepAtkPct = round(ngIndepAtkPct(ngIndepAtkLn(vals.indepAtkPct) + (adjust.indepAtkLn || 0)));
+  vals.indepDefPct = round(ngIndepDefPct(ngIndepDefLn(vals.indepDefPct) + (adjust.indepDefLn || 0)));
+}
+function ngClearColumnVals(set) {
+  NG_COLUMN_KEYS.forEach(key => { ng_vals[set][key] = 0; });
+}
 const NG_CLS_IDS = ['ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng','ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'];
 const NG_SET_IDS = ['a', 'b', 'c', 'd'];
 
@@ -10003,7 +10059,7 @@ function normalizeNgStacks(raw) {
 
 function hasNgSetData(set) {
   return (ng_db_stacks[set] || []).length > 0 ||
-    DB_NG_KEYS.some(key => (parseFloat(ng_vals[set]?.[key]) || 0) !== 0) ||
+    NG_COLUMN_KEYS.some(key => (parseFloat(ng_vals[set]?.[key]) || 0) !== 0) ||
     (typeof ng_names[set] === 'string' && ng_names[set] !== `內功${set.toUpperCase()}`);
 }
 
@@ -10064,6 +10120,7 @@ function restoreNeigongUiState() {
             DB_NG_KEYS.forEach(key => {
               ng_vals[set][key] = parseFloat(normalizedVals[key]) || 0;
             });
+            NG_ZONE_KEYS.forEach(key => { ng_vals[set][key] = parseFloat(savedVals[key]) || 0; });
           }
           ng_kinds[set] = data.kinds?.[set] === 'set' ? 'set' : 'ng';
           const savedPanel = data.panels?.[set];
@@ -10157,7 +10214,7 @@ function applyNgStackSelection(set, kind, names) {
   const slotOrder = name => GEAR_SLOT_SORT_ORDER[templateGearMeta(name)?.slot] || 99;
   byKind.gear.sort((a, b) => slotOrder(a) - slotOrder(b));
   const stack = [...byKind.ng, ...byKind.gear];
-  DB_NG_KEYS.forEach(key => { ng_vals[set][key] = 0; });
+  ngClearColumnVals(set);
   stack.forEach(name => {
     const data = getNgDBData(findNgDBEntry(name));
     DB_NG_KEYS.forEach(key => { ng_vals[set][key] += parseFloat(data[key]) || 0; });
@@ -10183,7 +10240,7 @@ function enforceNgCls() {
 
 function ngSaveCurrentVals() {
   ng_active.forEach(s => {
-    if (ng_kinds[s] !== 'set') NG_ATTR_ROWS.forEach(row => {
+    if (ng_kinds[s] !== 'set') NG_COLUMN_ROWS.forEach(row => {
       const el = document.getElementById(`ng_d_${s}_${row.key}`);
       if (el) ng_vals[s][row.key] = n(el.id);
     });
@@ -10237,7 +10294,7 @@ function renderNeigongInputTable() {
   const tdS  = 'padding:7px 8px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:center;background:rgba(255,252,247,0.9);';
   const ltdS = 'padding:8px 12px;border-bottom:1px solid rgba(168,122,47,0.12);color:#4f4538;font-size:12px;font-weight:600;background:rgba(255,250,242,0.94);';
   let rows = '';
-  let sepBase = false, sepTrait = false;
+  let sepBase = false, sepTrait = false, sepZone = false;
   ngRenderRows().forEach(row => {
     if (row.type === 'base' && !sepBase) {
       sepBase = true;
@@ -10247,12 +10304,16 @@ function renderNeigongInputTable() {
       sepTrait = true;
       rows += `<tr><td colspan="${1+ng_active.length}" style="padding:8px 12px;color:#6d4f25;font-size:12px;letter-spacing:1.4px;background:linear-gradient(90deg, rgba(232,219,194,0.92), rgba(247,239,226,0.96));border-bottom:1px solid rgba(168,122,47,0.18);font-weight:700;">— 本身特性（直接加入合計，輸入 0.1 = 10%）—</td></tr>`;
     }
-    const bgS = (row.type === 'base' || row.type === 'trait_atk' || row.type === 'trait_def')
+    if (row.zone && !sepZone) {
+      sepZone = true;
+      rows += `<tr><td colspan="${1+ng_active.length}" style="padding:8px 12px;color:#6d4f25;font-size:12px;letter-spacing:1.4px;background:linear-gradient(90deg, rgba(232,219,194,0.92), rgba(247,239,226,0.96));border-bottom:1px solid rgba(168,122,47,0.18);font-weight:700;">— 其他乘區（輸入 0.05 = 5%，獨立乘區直接相乘）—</td></tr>`;
+    }
+    const bgS = (row.type === 'base' || row.type === 'trait_atk' || row.type === 'trait_def' || row.zone)
       ? 'background:rgba(247,241,231,0.92);'
       : 'background:rgba(255,252,247,0.82);';
     rows += `<tr style="${bgS}"><td style="${ltdS}">${row.label}</td>`;
     ng_active.forEach(s => {
-      if (ng_kinds[s] === 'set' || row.panelId) {
+      if (ng_kinds[s] === 'set' || (row.panelId && !row.zone)) {
         const id = row.panelId || NG_PANEL_ROW_IDS[row.key];
         if (ng_kinds[s] !== 'set' || !id) {
           rows += `<td style="${tdS}color:#8a7a63;">—</td>`;
@@ -10263,7 +10324,7 @@ function renderNeigongInputTable() {
         return;
       }
       const rawVal = ng_vals[s][row.key] || 0;
-      const showHint = row.type !== 'base' && row.type !== 'trait_atk' && row.type !== 'trait_def';
+      const showHint = row.type !== 'base' && row.type !== 'trait_atk' && row.type !== 'trait_def' && !row.zone;
       const hintHtml = showHint
         ? `<div id="ng_hint_${s}_${row.key}" style="margin-top:5px;font-size:12px;color:#86643a;line-height:1.35;min-height:13px;"></div>`
         : '';
@@ -10330,9 +10391,7 @@ function refreshNeigongDerivedHints() {
 
 function ngClearSet(set) {
   ngSaveCurrentVals();
-  NG_ATTR_ROWS.forEach(row => {
-    ng_vals[set][row.key] = 0;
-  });
+  ngClearColumnVals(set);
   clearNgStackSelection(set, false);
   persistNeigongUiState();
   renderNeigongInputTable();
@@ -10442,6 +10501,13 @@ function ngApplySetToMyStats(set, sign = 1) {
   adjust('ng_traitAtkPct',   Math.round(applied.traitAtk * 1e8) / 1e6);
   adjust('ng_critRatePct',   Math.round((applied.critRateAdd || 0) * 1e8) / 1e6);
   adjust('ng_myTraitDefPct', Math.round(applied.traitDef * 1e8) / 1e6);
+  const vals = ng_vals[set] || {};
+  [['ng_stylePct', 'stylePct'], ['ng_bossOverPct', 'bossOverPct'], ['ng_allSkillPct', 'allSkillPct'], ['ng_myStyleResPct', 'styleResPct'], ['ng_myAllSkillRedPct', 'allSkillRedPct']]
+    .forEach(([id, key]) => adjust(id, parseFloat(vals[key]) || 0));
+  // 獨立乘區相乘：加是乘上這一欄的倍率，減是除掉
+  const indep = (id, toLn, fromLn, pct) => setInputValue(document.getElementById(id), Math.round(fromLn(toLn(n(id)) + sign * toLn(pct)) * 1e6) / 1e6);
+  indep('ng_indepAtkPct', ngIndepAtkLn, ngIndepAtkPct, parseFloat(vals.indepAtkPct) || 0);
+  indep('ng_myIndepDefPct', ngIndepDefLn, ngIndepDefPct, parseFloat(vals.indepDefPct) || 0);
 
   calcNeigong();
 }
@@ -10482,6 +10548,10 @@ function getNgFullAppliedStats(baseAtk, baseDef, baseHp, applied) {
     antiCrit: baseDef.antiCrit + applied.antiCrit,
     bStyleResPct: baseDef.bStyleResPct || 0,
     skillRed: baseDef.skillRed || 0,
+    allSkillPct: baseAtk.allSkillPct || 0,
+    indepAtkLn: baseAtk.indepAtkLn || 0,
+    bAllSkillRedPct: baseDef.bAllSkillRedPct || 0,
+    bIndepDefLn: baseDef.bIndepDefLn || 0,
     hp: baseHp + applied.hp,
     traitAtk: (baseAtk.traitAtk || 0) + applied.traitAtk,
     critRateAdd: (baseAtk.critRateAdd || 0) + (applied.critRateAdd || 0),
@@ -10532,16 +10602,18 @@ function ngEvaluateColumns(panel = readNeigongPanel()) {
     const withItems = !!set && !isPanel;
     const fullMy = getNgFullAppliedStats(side.myAtk, side.myDef, side.myHp, withItems ? getNgSetAppliedValues(set) : getEmptyNgAppliedTotal());
     const zhoutian = withItems ? ngColumnZhoutianBonus(set) : NG_ZHOUTIAN_NONE;
+    const zone = withItems ? ngColumnZone(set) : emptyNgCoreAdjust();
     const att = {
       atk: fullMy.atk, hit: fullMy.hit, crit: fullMy.crit, critDmg: fullMy.critDmg + zhoutian.critDmg,
       breakShield: fullMy.breakShield, elemAtk: fullMy.elemAtk, elemBonus: fullMy.elemBonus || 0, breachBonus: fullMy.breachBonus || 0,
       styleOver: fullMy.styleOver, bossOver: fullMy.bossOver, ignoreElem: fullMy.ignoreElem, breakDef: fullMy.breakDef,
       techOver: fullMy.techOver || 0, lei: fullMy.lei || 0, xinsui: fullMy.xinsui || 0,
-      stylePct: (fullMy.stylePct || 0) + zhoutian.stylePct, traitAtk: fullMy.traitAtk + zhoutian.traitAtk,
+      stylePct: (fullMy.stylePct || 0) + zhoutian.stylePct + zone.stylePct, traitAtk: fullMy.traitAtk + zhoutian.traitAtk,
       critRateAdd: (fullMy.critRateAdd || 0) + zhoutian.critRateAdd,
+      allSkillPct: fullMy.allSkillPct + zone.allSkillPct, indepAtkLn: fullMy.indepAtkLn + zone.indepAtkLn,
     };
     if (!isPVP) {
-      const my = calcPVEExpected({ ...att, bossOverPct: side.myAtk.bossOverPct || 0, bDef: oppDef.bDef, bBlock: oppDef.bBlock, bCritRes: oppDef.bCritRes,
+      const my = calcPVEExpected({ ...att, bossOverPct: (side.myAtk.bossOverPct || 0) + zone.bossOverPct, bDef: oppDef.bDef, bBlock: oppDef.bBlock, bCritRes: oppDef.bCritRes,
         bQiShield: oppDef.bQiShield, bElemRes: oppDef.bElemRes, bBossRes: oppDef.bBossRes, antiCrit: oppDef.antiCrit || 0 });
       return { my, opp: null, hp: fullMy.hp };
     }
@@ -10549,7 +10621,8 @@ function ngEvaluateColumns(panel = readNeigongPanel()) {
     const opp = calcPVPSideExpected({ ...oppAtk, stylePct: oppAtk.stylePct || 0 }, {
       bDef: fullMy.bDef, bBlock: fullMy.bBlock, bCritRes: fullMy.bCritRes, bQiShield: fullMy.bQiShield, bElemRes: fullMy.bElemRes,
       bStyleRes: fullMy.bStyleRes, antiCrit: fullMy.antiCrit || 0, oppTechOver: fullMy.techOver || 0,
-      bStyleResPct: (fullMy.bStyleResPct || 0) + zhoutian.styleResPct, traitDef: fullMy.traitDef + zhoutian.traitDef, skillRed: fullMy.skillRed || 0,
+      bStyleResPct: (fullMy.bStyleResPct || 0) + zhoutian.styleResPct + zone.styleResPct, traitDef: fullMy.traitDef + zhoutian.traitDef, skillRed: fullMy.skillRed || 0,
+      bAllSkillRedPct: fullMy.bAllSkillRedPct + zone.allSkillRedPct, bIndepDefLn: fullMy.bIndepDefLn + zone.indepDefLn,
     });
     return { my, opp, hp: fullMy.hp };
   };
@@ -10573,11 +10646,12 @@ function readNgMySide(get = n) {
     breakShield:get('ng_breakshield'), elemAtk:get('ng_elementatk'), elemBonus:get('ng_elemBonus'), breachBonus:get('ng_breachBonus'), bossOver:get('ng_bossover'), bossOverPct:get('ng_bossOverPct'),
     styleOver:get('ng_styleover'),
     ignoreElem:get('ng_ignoreelem'), breakDef:get('ng_breakdef'), techOver:get('ng_techover'), lei:0, xinsui:0, stylePct:get('ng_stylePct'),
-    traitAtk:get('ng_traitAtkPct')/100 };
+    traitAtk:get('ng_traitAtkPct')/100, allSkillPct:get('ng_allSkillPct'), indepAtkLn:ngIndepAtkLn(get('ng_indepAtkPct')) };
   const myDef = { bDef:get('ng_mydef'), bBlock:get('ng_myblock'), bCritRes:get('ng_mycritres'),
     bQiShield:get('ng_myqishield'), bElemRes:get('ng_myelemres'),
     bStyleRes:get('ng_mystyleres'), antiCrit:get('ng_myanticrit'), oppTechOver:get('ng_techover'), bBossRes:get('ng_mybossres'),
-    bStyleResPct:get('ng_myStyleResPct'), traitDef:get('ng_myTraitDefPct')/100, skillRed:get('ng_myskillred') };
+    bStyleResPct:get('ng_myStyleResPct'), traitDef:get('ng_myTraitDefPct')/100, skillRed:get('ng_myskillred'),
+    bAllSkillRedPct:get('ng_myAllSkillRedPct'), bIndepDefLn:ngIndepDefLn(get('ng_myIndepDefPct')) };
   const myHp = get('ng_myhp');
   return { myAtk, myDef, myHp };
 }
@@ -10597,8 +10671,8 @@ function ngSetFieldMap(isPVP = document.getElementById('ng_mode')?.value === 'pv
   return map;
 }
 function ngRenderRows() {
-  if (!ng_active.some(set => ng_kinds[set] === 'set')) return NG_ATTR_ROWS;
-  return NG_ATTR_ROWS.flatMap(row => [row, ...(NG_PANEL_EXTRA_ROWS[row.key] || [])]);
+  if (!ng_active.some(set => ng_kinds[set] === 'set')) return NG_COLUMN_ROWS;
+  return [...NG_ATTR_ROWS.flatMap(row => [row, ...(NG_PANEL_EXTRA_ROWS[row.key] || [])]), ...NG_ZONE_ROWS];
 }
 function ngRefreshColumns() {
   persistNeigongUiState();
@@ -10645,12 +10719,12 @@ function readNeigongPanel() {
   const oppDef = { bDef:n('ng_bdef'), bBlock:n('ng_bblock'), bCritRes:n('ng_bcritres'),
     bQiShield:n('ng_bqishield'), bElemRes:n('ng_belemres'),
     bStyleRes:n('ng_bstyleres'), antiCrit:n('ng_banticrit'), oppTechOver:n('ng_etechover'), bBossRes:n('ng_bbossres'),
-    bStyleResPct:n('ng_bStyleResPct'), traitDef:n('ng_bTraitDefPct')/100, skillRed:n('ng_bskillred') };
+    bStyleResPct:n('ng_bStyleResPct'), traitDef:n('ng_bTraitDefPct')/100, skillRed:n('ng_bskillred'), bAllSkillRedPct:n('ng_bAllSkillRedPct') };
   const oppAtk = { atk:n('ng_eatk') + n('ng_eskillenh'), hit:n('ng_ehit'), crit:n('ng_ecrit'), critRateAdd:n('ng_ecritRatePct')/100, critDmg:n('ng_ecritdmg'),
     breakShield:n('ng_ebreakshield'), elemAtk:n('ng_eelemAtk'), elemBonus:n('ng_eelemBonus'), breachBonus:n('ng_ebreachBonus'), bossOver:n('ng_ebossover'),
     styleOver:n('ng_estyleover'),
     ignoreElem:n('ng_eignoreelem'), breakDef:n('ng_ebreakdef'), techOver:n('ng_etechover'), lei:0, xinsui:0, stylePct:n('ng_eStylePct'),
-    traitAtk:n('ng_eTraitAtkPct')/100 };
+    traitAtk:n('ng_eTraitAtkPct')/100, allSkillPct:n('ng_eAllSkillPct') };
   const { myAtk, myDef, myHp } = readNgMySide();
   const getOut = (a, d) => isPVP ? calcPVPSideExpected(a, d).expected
     : calcPVEExpected({ ...a, bossOverPct:a.bossOverPct || 0, bDef:d.bDef, bBlock:d.bBlock,
@@ -10681,7 +10755,7 @@ function calcNeigong() {
     const rowResults = [];
     let sumOut = 0, sumAtk = 0, sumDef = 0, sumHp = 0;
     const rawVals = {};
-    NG_ATTR_ROWS.forEach(row => {
+    NG_COLUMN_ROWS.forEach(row => {
       rawVals[row.key] = n(`ng_d_${s}_${row.key}`);
     });
     const converted = {
@@ -10695,7 +10769,7 @@ function calcNeigong() {
     });
     const columnCrit = myAtk.crit + rawVals.crit + converted.crit;
     const coreCritBonus = critWithJiChuan(columnCrit, ngColumnHasJiChuan(s)) - columnCrit;
-    NG_ATTR_ROWS.forEach(row => {
+    NG_COLUMN_ROWS.forEach(row => {
       const raw = rawVals[row.key] || 0;
       const conv =
         row.key === 'atk' ? converted.atk :
@@ -10787,7 +10861,7 @@ function calcNeigong() {
   });
 
   // 更新數字時保留輸入框與游標。
-  ng_active.forEach(s => NG_ATTR_ROWS.forEach((row, i) => {
+  ng_active.forEach(s => NG_COLUMN_ROWS.forEach((row, i) => {
     const output = document.getElementById(`ng_gain_${s}_${row.key}`);
     if (!output || !results[s]) return;
     const { outPct, defPct } = results[s].rowResults[i];
@@ -10930,11 +11004,12 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     write({
       atk: 'ng_atk', skillEnh: 'ng_skillenh', traitAtkPct: 'ng_traitAtkPct', hit: 'ng_hit', crit: 'ng_crit', critRatePct: 'ng_critRatePct', critDmg: 'ng_critdmg',
       breakShield: 'ng_breakshield', elemAtk: 'ng_elementatk', elemBonus: 'ng_elemBonus', breachBonus: 'ng_breachBonus', styleOver: 'ng_bossover',
-      ignoreElem: 'ng_ignoreelem', breakDef: 'ng_breakdef', techOver: 'ng_techover', stylePct: 'ng_bossOverPct',
+      ignoreElem: 'ng_ignoreelem', breakDef: 'ng_breakdef', techOver: 'ng_techover', stylePct: 'ng_bossOverPct', allSkillPct: 'ng_allSkillPct',
     }, panel, true);
     write({ bDef: 'ng_bdef', bBlock: 'ng_bblock', bCritRes: 'ng_bcritres', bQiShield: 'ng_bqishield', bElemRes: 'ng_belemres', bBossRes: 'ng_bbossres' }, tpl.enemy, false);
-    zero(['ng_styleover', 'ng_estyleover', 'ng_mystyleres', 'ng_bstyleres', 'ng_banticrit']);
+    zero(['ng_styleover', 'ng_estyleover', 'ng_mystyleres', 'ng_bstyleres', 'ng_banticrit', 'ng_myAllSkillRedPct', 'ng_eAllSkillPct', 'ng_bAllSkillRedPct']);
   }
+  zero(['ng_indepAtkPct', 'ng_myIndepDefPct']);
   document.getElementById('ng_mode').value = mode;
   TEMPLATE_CLS_KEYS.forEach(key => {
     const el = document.getElementById(`ng_cls_${key}`);
@@ -11472,9 +11547,9 @@ const TEMPLATE_PANEL_FIELDS = [
   ['atk', '攻擊'], ['hit', '命中'], ['crit', '會心'], ['critDmg', '會心傷害(倍率)', '0.001'], ['breakShield', '破盾'], ['elemAtk', '元素攻擊'],
   ['styleOver', '流派克制'], ['stylePct', '流派克制(小數)', '0.001'], ['techOver', '技巧克制'], ['ignoreElem', '忽視元素抗性'], ['breakDef', '破防'], ['skillEnh', '全技能增強'],
   ['breachBonus', '內功傷害加成(小數)', '0.001'], ['elemBonus', '元素傷害加成(小數)', '0.001'], ['critRatePct', '會心率(小數)', '0.001'],
-  ['traitAtkPct', '攻擊特性(小數)', '0.001'], ['lei', '乘區1(小數)', '0.001'], ['xinsui', '乘區2(小數)', '0.001'],
+  ['traitAtkPct', '攻擊特性(小數)', '0.001'], ['allSkillPct', '全技能提升(小數)', '0.001'], ['lei', '乘區1(小數)', '0.001'], ['xinsui', '乘區2(小數)', '0.001'],
   ['bDef', '防禦力'], ['bBlock', '格檔'], ['bCritRes', '會心抗性'], ['antiCrit', '抗會傷(倍率)', '0.01'], ['bQiShield', '氣盾'], ['bElemRes', '元素抗性'], ['bStyleRes', '流派抵禦'], ['styleResPct', '流派抵禦(小數)', '0.001'],
-  ['skillRed', '技能減免'], ['hp', '氣血上限'], ['traitDefPct', '防禦特性(小數)', '0.001'],
+  ['skillRed', '技能減免'], ['hp', '氣血上限'], ['traitDefPct', '防禦特性(小數)', '0.001'], ['allSkillRedPct', '全技能減免(小數)', '0.001'],
 ];
 
 let templateState = null;
@@ -12186,7 +12261,7 @@ function templateAttackParams(p, delta) {
     jiChuan: p.jiChuan || 0,
     breakShield: p.breakShield, elemAtk: p.elemAtk + delta.elemAtk, elemBonus: p.elemBonus, breachBonus: p.breachBonus || 0,
     ignoreElem: p.ignoreElem, breakDef: p.breakDef + delta.breakDef, techOver: p.techOver,
-    lei: p.lei, xinsui: p.xinsui, traitAtk: p.traitAtkPct / 100, critRateAdd: (p.critRatePct || 0) / 100,
+    lei: p.lei, xinsui: p.xinsui, traitAtk: p.traitAtkPct / 100, critRateAdd: (p.critRatePct || 0) / 100, allSkillPct: p.allSkillPct || 0,
   };
 }
 
@@ -12195,7 +12270,7 @@ function templateDefenseParams(p, delta) {
   return {
     bDef: p.bDef + delta.bDef, bBlock: p.bBlock + delta.bBlock, bCritRes: p.bCritRes + delta.bCritRes,
     bQiShield: p.bQiShield, bElemRes: p.bElemRes + delta.bElemRes, bStyleRes: p.bStyleRes, antiCrit: p.antiCrit,
-    oppTechOver: p.techOver, bStyleResPct: p.styleResPct, traitDef: p.traitDefPct / 100, skillRed: p.skillRed || 0,
+    oppTechOver: p.techOver, bStyleResPct: p.styleResPct, traitDef: p.traitDefPct / 100, skillRed: p.skillRed || 0, bAllSkillRedPct: p.allSkillRedPct || 0,
   };
 }
 
@@ -12988,7 +13063,7 @@ function ngColumnsSnapshot(fromDom) {
     const isPanel = ng_kinds[set] === 'set';
     out.kinds[set] = ng_kinds[set];
     out.panels[set] = isPanel ? NG_MY_PANEL_IDS.map(id => ng_panels[set][id] || 0) : [];
-    out.vals[set] = NG_ATTR_ROWS.map(row => {
+    out.vals[set] = NG_COLUMN_ROWS.map(row => {
       const el = fromDom && !isPanel ? document.getElementById(`ng_d_${set}_${row.key}`) : null;
       return el ? n(el.id) : (parseFloat(ng_vals[set]?.[row.key]) || 0);
     });
