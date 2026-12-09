@@ -1543,7 +1543,7 @@
             <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_critRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_traitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>全技能提升 (小數)</label><input type="number" id="ng_allSkillPct" value="0" step="0.001" oninput="calcNeigong()"></div>
-            <div class="field"><label>獨立乘區 (小數)</label><input type="number" id="ng_indepAtkPct" value="0" step="0.001" oninput="calcNeigong()" title="傷害 ×(1 + 這格)；兩個以上相乘後填，例如 ×1.05、×1.03 填 0.0815"></div>
+            <div class="field"><label>獨立乘區 (小數)</label><input type="number" id="ng_indepAtkPct" value="0" step="0.001" oninput="calcNeigong()" title="傷害 ×(1 + 這格)；兩個以上相乘後填，例如 ×1.05、×1.03 填 0.0815。套裝、模板的乘區1、乘區2 帶到這裡會相乘放進這一格"></div>
           </div>
           <div class="divider"></div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 防禦（供對手進攻計算用）—</div>
@@ -1594,6 +1594,7 @@
             <div class="field"><label>會心率 (小數)</label><input type="number" id="ng_ecritRatePct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>攻擊特性 (小數)</label><input type="number" id="ng_eTraitAtkPct" value="0" step="0.001" oninput="calcNeigong()"></div>
             <div class="field"><label>全技能提升 (小數)</label><input type="number" id="ng_eAllSkillPct" value="0" step="0.001" oninput="calcNeigong()"></div>
+            <div class="field"><label>獨立乘區 (小數)</label><input type="number" id="ng_eIndepAtkPct" value="0" step="0.001" oninput="calcNeigong()" title="對手的傷害 ×(1 + 這格)；套裝、模板的乘區1、乘區2 帶到這裡會相乘放進這一格"></div>
           </div>
           <div class="divider"></div>
           <div id="ng_boss_preset_row" style="display:none;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#666666;">
@@ -1640,7 +1641,8 @@
   <div class="section">
     <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
       <span>內功配置</span>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;font-weight:400;letter-spacing:0;" title="打開：每一欄照疊加清單裡的內功，算進最佳化的核心微調（PVP 公式用 PVP 的設定、PVE 用 PVE 的），和模板比較、最佳化相同。關掉：只算詞條與周天。整套面板欄不受影響"><input type="checkbox" id="ng_core_on" onchange="ngSetCoreOn(this.checked)">含內功核心</label>
         <button id="ng_btn_add_c" onclick="ngAddSet('c')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">新增內功 C</button>
         <button id="ng_btn_add_d" onclick="ngAddSet('d')" style="background:#ffffff;border:1px solid #0066cc;color:#0066cc;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;display:none;">新增內功 D</button>
       </div>
@@ -3537,7 +3539,7 @@ const PCT_INPUT_IDS = new Set([
   'ng_stylePct', 'ng_eStylePct',
   'ng_bossOverPct',
   'ng_myStyleResPct', 'ng_bStyleResPct',
-  'ng_allSkillPct', 'ng_eAllSkillPct', 'ng_myAllSkillRedPct', 'ng_bAllSkillRedPct',
+  'ng_allSkillPct', 'ng_eAllSkillPct', 'ng_eIndepAtkPct', 'ng_myAllSkillRedPct', 'ng_bAllSkillRedPct',
   'ng_indepAtkPct', 'ng_myIndepDefPct',
 ]);
 // 沒有固定 id 的百分比欄位（模板欄位）用欄位鍵判斷；內功屬性列的會心率與各區列（NG_ZONE_ROWS）是 ng_d_<欄>_<鍵>，整套面板欄是 ng_p_<欄>_<我方欄位 id>
@@ -4243,6 +4245,7 @@ function switchTab(tab, evt) {
   if (activeBtn) activeBtn.classList.add('active');
   revealActiveTab(activeBtn);
   if (tab === 'template') renderTemplatePage();
+  if (tab === 'neigong') calcNeigong();
   if (tab === 'ng-season-reference') renderSeasonReference();
   if (typeof checkAllFieldRanges === 'function') checkAllFieldRanges(document.getElementById('tab-' + tab));
   if (tab === 'template-compare') renderTemplateComparePage();
@@ -4499,7 +4502,7 @@ const TAB_INPUT_IDS = {
             'ng_mydef','ng_myblock','ng_mycritres','ng_myqishield','ng_myskillred',
             'ng_myelemres','ng_mybossres','ng_mystyleres','ng_myanticrit','ng_myTraitDefPct','ng_myhp','ng_myStyleResPct','ng_myAllSkillRedPct','ng_myIndepDefPct',
             'ng_eatk','ng_eskillenh','ng_eTraitAtkPct','ng_ehit','ng_ecrit','ng_ecritRatePct','ng_ecritdmg','ng_eelemAtk','ng_eelemBonus','ng_ebreachBonus',
-            'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct','ng_eAllSkillPct',
+            'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct','ng_eAllSkillPct','ng_eIndepAtkPct',
             'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield','ng_bskillred',
             'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct','ng_bAllSkillRedPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
@@ -4898,6 +4901,7 @@ function resetTabInputs(tab, recalcFn) {
   localStorage.removeItem(`${STORAGE_KEY}_tab_${tab}`);
   if (tab === 'neigong') {
     ng_active = ['a', 'b'];
+    ng_core_on = false;
     NG_SET_IDS.forEach(set => {
       ng_names[set] = `內功${set.toUpperCase()}`;
       ngClearColumnVals(set);
@@ -4989,9 +4993,16 @@ function limitDBStorageArray(type, arr) {
 const DB_SET_KEYS = ['atk','skillEnh','hit','crit','critDmg','breakShield','elemAtk','elemBonus','breachBonus','styleOver','ignoreElem','breakDef','techOver','traitAtkPct','lei','xinsui','stylePct','bDef','bBlock','bCritRes','bQiShield','skillRed','bElemRes','bStyleRes','antiCrit','traitDefPct','techOver2','styleResPct','hp','critRatePct','allSkillPct','allSkillRedPct'];
 
 const DB_SET_FULL_ID_MAPS = {
-  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', skillRed:'ng_myskillred', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp', allSkillPct:'ng_allSkillPct', allSkillRedPct:'ng_myAllSkillRedPct' },
-  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp', allSkillPct:'ng_eAllSkillPct', allSkillRedPct:'ng_bAllSkillRedPct' },
+  ng_my:  { atk:'ng_atk', skillEnh:'ng_skillenh', traitAtkPct:'ng_traitAtkPct', hit:'ng_hit', crit:'ng_crit', critRatePct:'ng_critRatePct', critDmg:'ng_critdmg', breakShield:'ng_breakshield', elemAtk:'ng_elementatk', elemBonus:'ng_elemBonus', breachBonus:'ng_breachBonus', styleOver:'ng_styleover', ignoreElem:'ng_ignoreelem', breakDef:'ng_breakdef', techOver:'ng_techover', stylePct:'ng_stylePct', bDef:'ng_mydef', bBlock:'ng_myblock', bCritRes:'ng_mycritres', bQiShield:'ng_myqishield', skillRed:'ng_myskillred', bElemRes:'ng_myelemres', bStyleRes:'ng_mystyleres', antiCrit:'ng_myanticrit', traitDefPct:'ng_myTraitDefPct', styleResPct:'ng_myStyleResPct', hp:'ng_myhp', allSkillPct:'ng_allSkillPct', allSkillRedPct:'ng_myAllSkillRedPct', lei:'ng_indepAtkPct' },
+  ng_opp: { atk:'ng_eatk', skillEnh:'ng_eskillenh', traitAtkPct:'ng_eTraitAtkPct', hit:'ng_ehit', crit:'ng_ecrit', critRatePct:'ng_ecritRatePct', critDmg:'ng_ecritdmg', breakShield:'ng_ebreakshield', elemAtk:'ng_eelemAtk', elemBonus:'ng_eelemBonus', breachBonus:'ng_ebreachBonus', styleOver:'ng_estyleover', ignoreElem:'ng_eignoreelem', breakDef:'ng_ebreakdef', techOver:'ng_etechover', stylePct:'ng_eStylePct', bDef:'ng_bdef', bBlock:'ng_bblock', bCritRes:'ng_bcritres', bQiShield:'ng_bqishield', skillRed:'ng_bskillred', bElemRes:'ng_belemres', bStyleRes:'ng_bstyleres', antiCrit:'ng_banticrit', traitDefPct:'ng_bTraitDefPct', styleResPct:'ng_bStyleResPct', hp:'ng_bhp', allSkillPct:'ng_eAllSkillPct', allSkillRedPct:'ng_bAllSkillRedPct', lei:'ng_eIndepAtkPct' },
 };
+// 套裝、模板的乘區1、乘區2 和進攻的獨立乘區在公式裡是同一種乘法（12/9）：內功/裝備比較只有「獨立乘區」一格，對到套裝的乘區1（lei）。
+// 把套裝、模板寫進本頁欄位前先用這個把兩格相乘併進乘區1；從本頁存回套裝、模板時整格寫在乘區1，乘區2 是 0
+function foldSetMultipliers(data) {
+  const lei = parseFloat(data?.lei) || 0;
+  const xinsui = parseFloat(data?.xinsui) || 0;
+  return { ...data, lei: Math.round(((1 + lei / 100) * (1 + xinsui / 100) - 1) * 1e8) / 1e6, xinsui: 0 };
+}
 
 
 function isInnerSkillName(name) {
@@ -5417,7 +5428,7 @@ function dbLoadSet(ctx, selId) {
   const name = document.getElementById(selId)?.value; if (!name) return;
   const entry = DB.set.find(e => e.name === name); if (!entry) return;
   const map = ctx === 'ng_my' ? ngSetFieldMap() : DB_SET_FULL_ID_MAPS[ctx];
-  _dbWriteDOM(map, normalizeSetData(entry.data), calcNeigong);
+  _dbWriteDOM(map, foldSetMultipliers(normalizeSetData(entry.data)), calcNeigong);
 }
 
 // 內功/裝備
@@ -7310,7 +7321,7 @@ const NG_CORE_ADJUST_CAT_LABELS = {
 };
 // getNgCoreAdjustment 的合計可以逐區相加：特性是小數，克制、抵禦、全技能是百分點，獨立乘區是 ln(1 + x)、ln(1 − y) 的和（卸下時直接減）
 const NG_CORE_ADJUST_KEYS = ['traitAtk', 'traitDef', 'stylePct', 'bossOverPct', 'allSkillPct', 'indepAtkLn', 'styleResPct', 'allSkillRedPct', 'indepDefLn'];
-// 攻擊／防禦特性以外的區；內功/裝備比較的內功欄沒有這幾列，帶過去時要說明
+// 攻擊／防禦特性以外的區（結果卡與快照另外列出）
 const NG_CORE_ZONE_KEYS = NG_CORE_ADJUST_KEYS.filter(key => key !== 'traitAtk' && key !== 'traitDef');
 
 function emptyNgCoreAdjust() {
@@ -7867,7 +7878,9 @@ function getOptimizePVEBase(source = getOptimizeBaseSource('pve')) {
   };
   const defParams = {
     bDef: n('ng_bdef'), bBlock: n('ng_bblock'), bCritRes: n('ng_bcritres'),
-    bQiShield: n('ng_bqishield'), bElemRes: n('ng_belemres'), bBossRes: n('ng_bbossres')
+    bQiShield: n('ng_bqishield'), bElemRes: n('ng_belemres'), bBossRes: n('ng_bbossres'),
+    // 內功/裝備比較的 PVE 會算首領的抗會傷（選首領預設、帶入 PVE 模板時歸 0），這裡以前漏讀，那格不是 0 時兩頁數字不同（12/9）
+    antiCrit: n('ng_banticrit')
   };
   return { ...atkParams, ...defParams };
 }
@@ -7896,7 +7909,7 @@ function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
       elemAtk: n('ng_eelemAtk'), elemBonus: n('ng_eelemBonus'), breachBonus: n('ng_ebreachBonus'), styleOver: n('ng_estyleover'),
       ignoreElem: n('ng_eignoreelem'), breakDef: n('ng_ebreakdef'),
       techOver: n('ng_etechover'), lei: 0, xinsui: 0, stylePct: n('ng_eStylePct'),
-      traitAtk: n('ng_eTraitAtkPct')/100, allSkillPct: n('ng_eAllSkillPct')
+      traitAtk: n('ng_eTraitAtkPct')/100, allSkillPct: n('ng_eAllSkillPct'), indepAtkLn: ngIndepAtkLn(n('ng_eIndepAtkPct'))
     },
     myDef: {
       bDef: n('ng_mydef'), bBlock: n('ng_myblock'), bCritRes: n('ng_mycritres'),
@@ -9275,7 +9288,7 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
     elemAtk: panel.elemAtk + buff.elemAtk, breakDef: panel.breakDef + buff.breakDef,
     traitAtkPct: panel.traitAtkPct + zhoutian.traitAtk * 100, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100,
     critDmg: panel.critDmg + zhoutian.critDmg, breachBonus: panel.breachBonus || 0, stylePct: (panel.stylePct || 0) + (zhoutian.bossOverPct || 0),
-    allSkillPct: (panel.allSkillPct || 0) + (zhoutian.allSkillPct || 0), indepAtkPct: ngIndepAtkPct((panel.indepAtkLn || 0) + (zhoutian.indepAtkLn || 0)),
+    allSkillPct: (panel.allSkillPct || 0) + (zhoutian.allSkillPct || 0), indepAtkPct: ngIndepAtkPct((panel.indepAtkLn || 0) + (zhoutian.indepAtkLn || 0) + ngIndepAtkLn(panel.lei) + ngIndepAtkLn(panel.xinsui)),
   });
   const buffPage = combatBuffState.pages.neigong;
   const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
@@ -9298,13 +9311,10 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   const kept = getOptimizeKeptTemplateEntries(tpl, section);
   const keptCount = kept.gear.length + kept.ng.length;
   const label = set.toUpperCase();
-  const multipliers = [before, after].some(p => p.lei || p.xinsui);
   const notes = [
     `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：基底（上方我方）是 PVE 模板身上那套（數值面板${hasNgCoreAdjust(wornAdjust) ? '＋身上內功的核心微調' : ''}），${label} 欄是整套面板：裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${hasNgCoreAdjust(adjust) || hasNgCoreAdjust(source.adjust) ? '＋核心微調' : ''}`,
     '兩邊都加了模板勾的增益與各自的周天（併進會心率、會心傷害、攻擊特性），首領用模板的',
-    multipliers
-      ? '本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，下方「計算結果」的輸出期望會和最佳化、模板比較不同'
-      : `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
+    `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
   ];
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
   const noteEl = document.getElementById('ng_tpl_note');
@@ -9343,26 +9353,20 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
   const resultAdjust = optimizeResultCoreAdjust(section, result);
   const keptAdjust = source.useTemplate ? source.adjust : emptyNgCoreAdjust();
   const adjust = addNgCoreAdjust(resultAdjust, keptAdjust);
+  // 核心微調不抄進欄：打開「含內功核心」，本頁照這一欄疊加的內功自己算（之後換疊加清單也跟著重算）
   if (hasNgCoreAdjust(adjust)) {
-    ngAddCoreAdjustToColumn(set, adjust);
-    persistNeigongUiState();
-    renderNeigongInputTable();
-    calcNeigong();
+    const wasOn = ng_core_on;
+    if (!wasOn) ngSetCoreOn(true);
     const whose = [hasNgCoreAdjust(resultAdjust) && '推薦內功', hasNgCoreAdjust(keptAdjust) && '身上保留內功'].filter(Boolean).join('與');
-    const zones = ngCoreAdjustParts(adjust, mode, NG_CORE_ZONE_KEYS);
-    const where = [(adjust.traitAtk || adjust.traitDef) && '本身特性', zones.length && `其他乘區（${zones.join('、')}）`].filter(Boolean).join('與');
-    notes.push(`${whose}的核心微調已加進這一欄的${where}`);
+    notes.push(`${whose}的核心微調（${ngCoreAdjustParts(adjust, mode).join('、')}）由「含內功核心」照這一欄疊加的內功算進去${wasOn ? '' : '，已自動打開'}`);
   }
   const keptCount = kept.gear.length + kept.ng.length;
   notes.unshift(`已把「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」放進 ${set.toUpperCase()} 欄：推薦的 ${resultNames.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}`);
-  const tplNow = getTemplateState()[mode];
-  const multipliers = source.useTemplate && [tplNow.self, mode === 'pvp' ? tplNow.enemy : null].some(p => p && (p.lei || p.xinsui));
-  notes.push(multipliers
-    ? `本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，下方「計算結果」的 ${set.toUpperCase()} 欄會和最佳化結果不同`
-    : `看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
+  notes.push(`看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
   if (mode === 'pve') notes.push('設定好 PVE 模板再帶，會改成更換前後對照：基底是模板身上那套，這組推薦放成一欄整套面板');
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
+  ngCarryNoteSet = set;
   switchTab('neigong');
 }
 
@@ -9932,6 +9936,10 @@ const ng_db_stacks = { a: [], b: [], c: [], d: [] };
 // 欄位種類（2026-12-09 PVP 裝備比較併進本頁）：ng 是加在上方我方屬性上的內功／裝備；set 是整套面板，自己一份完整的我方面板，和基底用同一套算法。
 // 整套面板的鍵是我方欄位的 id，數值和資料庫一樣不含戰鬥增益，計算時才加上上方勾的增益
 const ng_kinds = { a: 'ng', b: 'ng', c: 'ng', d: 'ng' };
+// 「含內功核心」（12/9 使用者要求可開關，預設關）：打開時內功/裝備欄照疊加清單裡的內功算進核心微調，見 ngColumnCoreAdjust
+let ng_core_on = false;
+// 帶入說明是在講哪一欄（那一欄換了疊加清單或開關變了，說明就不成立，要清掉）
+let ngCarryNoteSet = null;
 const ng_panels = { a: {}, b: {}, c: {}, d: {} };
 const NG_PANEL_ROW_IDS = {
   atk: 'ng_atk', hit: 'ng_hit', crit: 'ng_crit', critdmg: 'ng_critdmg', breakshield: 'ng_breakshield', elemAtk: 'ng_elementatk',
@@ -9952,7 +9960,8 @@ const NG_PANEL_EXTRA_ROWS = {
 };
 // 各區列（12/9）：核心效果的克制％、全技能、獨立乘區，排在本身特性後面。內功/裝備欄填這一欄加上的量（存百分點、框裡是小數；
 // 獨立乘區 0.05 = ×1.05，防守的是對手打你 ×0.95，兩個以上相乘），整套面板欄對到 panelId 的我方欄位。
-// 資料庫的內功、裝備沒有這些欄位，不放進 NG_ATTR_ROWS／DB_NG_KEYS；最佳化帶入時寫入，換疊加、載入、清空時歸零
+// 資料庫的內功、裝備沒有這些欄位，不放進 NG_ATTR_ROWS／DB_NG_KEYS；手動試算用，換疊加、載入、清空時歸零
+// （核心微調由「含內功核心」照疊加清單算，不寫進這幾列）
 const NG_ZONE_ROWS = [
   { key: 'stylePct',       label: '流派克制%',          type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_stylePct',         amod: k => ({ stylePct: k }) },
   { key: 'bossOverPct',    label: '首領克制%',          type: 'atk', zone: true, pct: true, step: '0.001', panelId: 'ng_bossOverPct',      amod: k => ({ bossOverPct: k }) },
@@ -9977,16 +9986,34 @@ function ngColumnZone(set) {
   return { ...emptyNgCoreAdjust(), stylePct: v('stylePct'), bossOverPct: v('bossOverPct'), allSkillPct: v('allSkillPct'), indepAtkLn: ngIndepAtkLn(v('indepAtkPct')),
     styleResPct: v('styleResPct'), allSkillRedPct: v('allSkillRedPct'), indepDefLn: ngIndepDefLn(v('indepDefPct')) };
 }
-// 核心微調加進內功/裝備欄：特性加到本身特性列，其他區加到各區列，獨立乘區相乘
-function ngAddCoreAdjustToColumn(set, adjust) {
-  const vals = ng_vals[set];
-  const round = value => Math.round(value * 1e8) / 1e8;
-  const add = (key, value) => { vals[key] = round((parseFloat(vals[key]) || 0) + (value || 0)); };
-  add('trait_atk', adjust.traitAtk);
-  add('trait_def', adjust.traitDef);
-  ['stylePct', 'bossOverPct', 'allSkillPct', 'styleResPct', 'allSkillRedPct'].forEach(key => add(key, adjust[key]));
-  vals.indepAtkPct = round(ngIndepAtkPct(ngIndepAtkLn(vals.indepAtkPct) + (adjust.indepAtkLn || 0)));
-  vals.indepDefPct = round(ngIndepDefPct(ngIndepDefLn(vals.indepDefPct) + (adjust.indepDefLn || 0)));
+// 「含內功核心」打開時，內功/裝備欄照疊加清單裡的內功算進最佳化的核心微調（和模板比較、最佳化相同；PVP 公式用 PVP 的設定、PVE 用 PVE 的），
+// 關掉只算詞條與周天（看配裝時對手的內功不知道，兩邊都不算）。和周天一樣每次重算，不把數字寫進欄：以前帶入時抄進本身特性與各區列，
+// 之後換疊加清單就被洗掉（使用者 12/8 備份實測少 18%）。整套面板欄沒有疊加清單，不受影響；「加／減到我方」只搬欄裡的數字，不含這份
+function ngColumnCoreAdjust(set, isPVP = document.getElementById('ng_mode')?.value === 'pvp') {
+  if (!ng_core_on || ng_kinds[set] === 'set') return emptyNgCoreAdjust();
+  return templateCoreAdjust(isPVP ? 'pvp' : 'pve', (ng_db_stacks[set] || []).filter(name => ngStackItemKind(name) === 'ng'));
+}
+function ngClearTplNote() {
+  ngCarryNoteSet = null;
+  const noteEl = document.getElementById('ng_tpl_note');
+  if (noteEl) noteEl.textContent = '';
+}
+function ngSetCoreOn(on) {
+  ng_core_on = !!on;
+  const el = document.getElementById('ng_core_on');
+  if (el) el.checked = ng_core_on;
+  if (ngCarryNoteSet) ngClearTplNote();
+  calcNeigong();
+  persistNeigongUiState();
+}
+// 計算結果上方列出各欄算進去的核心微調（每次重算都更新；核心微調在最佳化頁改了，切回本頁會重算）
+function ngCoreOnNote(isPVP) {
+  if (!ng_core_on) return '';
+  const parts = ng_active.filter(set => ng_kinds[set] !== 'set').map(set => {
+    const list = ngCoreAdjustParts(ngColumnCoreAdjust(set, isPVP), isPVP ? 'pvp' : 'pve');
+    return list.length ? `${ng_names[set]}：${list.join('、')}` : '';
+  }).filter(Boolean);
+  return `「含內功核心」打開：內功/裝備欄照疊加的內功算進核心微調${parts.length ? `（${parts.join('；')}）` : '（目前各欄疊加的內功都沒有設定）'}。`;
 }
 function ngClearColumnVals(set) {
   NG_COLUMN_KEYS.forEach(key => { ng_vals[set][key] = 0; });
@@ -10086,6 +10113,7 @@ function persistNeigongUiState() {
       names: ng_names,
       kinds: ng_kinds,
       panels: ng_panels,
+      coreOn: ng_core_on,
     }));
     ngPersistedColumns = ngColumnsSnapshot(false);
   } catch(e) {}
@@ -10109,6 +10137,7 @@ function restoreNeigongUiState() {
       const data = JSON.parse(saved);
       if (data && typeof data === 'object') {
         savedActive = Array.isArray(data.active) ? data.active : null;
+        ng_core_on = data.coreOn === true;
         NG_SET_IDS.forEach(set => {
           if (data.names && typeof data.names[set] === 'string' && data.names[set].trim() !== '') {
             ng_names[set] = data.names[set];
@@ -10214,6 +10243,7 @@ function applyNgStackSelection(set, kind, names) {
   const slotOrder = name => GEAR_SLOT_SORT_ORDER[templateGearMeta(name)?.slot] || 99;
   byKind.gear.sort((a, b) => slotOrder(a) - slotOrder(b));
   const stack = [...byKind.ng, ...byKind.gear];
+  if (ngCarryNoteSet === set) ngClearTplNote();
   ngClearColumnVals(set);
   stack.forEach(name => {
     const data = getNgDBData(findNgDBEntry(name));
@@ -10333,6 +10363,8 @@ function renderNeigongInputTable() {
     rows += `</tr>`;
   });
   tbody.innerHTML = rows;
+  const coreEl = document.getElementById('ng_core_on');
+  if (coreEl) coreEl.checked = ng_core_on;
   refreshDBDropdowns();
   refreshNeigongDerivedHints();
   refreshNgAddButtons();
@@ -10602,13 +10634,14 @@ function ngEvaluateColumns(panel = readNeigongPanel()) {
     const withItems = !!set && !isPanel;
     const fullMy = getNgFullAppliedStats(side.myAtk, side.myDef, side.myHp, withItems ? getNgSetAppliedValues(set) : getEmptyNgAppliedTotal());
     const zhoutian = withItems ? ngColumnZhoutianBonus(set) : NG_ZHOUTIAN_NONE;
-    const zone = withItems ? ngColumnZone(set) : emptyNgCoreAdjust();
+    // 各區列是手動填的；「含內功核心」打開時再加上疊加清單裡內功的核心微調（特性也加在這裡）
+    const zone = withItems ? addNgCoreAdjust(ngColumnZone(set), ngColumnCoreAdjust(set, isPVP)) : emptyNgCoreAdjust();
     const att = {
       atk: fullMy.atk, hit: fullMy.hit, crit: fullMy.crit, critDmg: fullMy.critDmg + zhoutian.critDmg,
       breakShield: fullMy.breakShield, elemAtk: fullMy.elemAtk, elemBonus: fullMy.elemBonus || 0, breachBonus: fullMy.breachBonus || 0,
       styleOver: fullMy.styleOver, bossOver: fullMy.bossOver, ignoreElem: fullMy.ignoreElem, breakDef: fullMy.breakDef,
       techOver: fullMy.techOver || 0, lei: fullMy.lei || 0, xinsui: fullMy.xinsui || 0,
-      stylePct: (fullMy.stylePct || 0) + zhoutian.stylePct + zone.stylePct, traitAtk: fullMy.traitAtk + zhoutian.traitAtk,
+      stylePct: (fullMy.stylePct || 0) + zhoutian.stylePct + zone.stylePct, traitAtk: fullMy.traitAtk + zhoutian.traitAtk + zone.traitAtk,
       critRateAdd: (fullMy.critRateAdd || 0) + zhoutian.critRateAdd,
       allSkillPct: fullMy.allSkillPct + zone.allSkillPct, indepAtkLn: fullMy.indepAtkLn + zone.indepAtkLn,
     };
@@ -10621,7 +10654,7 @@ function ngEvaluateColumns(panel = readNeigongPanel()) {
     const opp = calcPVPSideExpected({ ...oppAtk, stylePct: oppAtk.stylePct || 0 }, {
       bDef: fullMy.bDef, bBlock: fullMy.bBlock, bCritRes: fullMy.bCritRes, bQiShield: fullMy.bQiShield, bElemRes: fullMy.bElemRes,
       bStyleRes: fullMy.bStyleRes, antiCrit: fullMy.antiCrit || 0, oppTechOver: fullMy.techOver || 0,
-      bStyleResPct: (fullMy.bStyleResPct || 0) + zhoutian.styleResPct + zone.styleResPct, traitDef: fullMy.traitDef + zhoutian.traitDef, skillRed: fullMy.skillRed || 0,
+      bStyleResPct: (fullMy.bStyleResPct || 0) + zhoutian.styleResPct + zone.styleResPct, traitDef: fullMy.traitDef + zhoutian.traitDef + zone.traitDef, skillRed: fullMy.skillRed || 0,
       bAllSkillRedPct: fullMy.bAllSkillRedPct + zone.allSkillRedPct, bIndepDefLn: fullMy.bIndepDefLn + zone.indepDefLn,
     });
     return { my, opp, hp: fullMy.hp };
@@ -10694,7 +10727,7 @@ function ngLoadPanel(set) {
   const name = document.getElementById(`db_sel_ngp_${set}`)?.value; if (!name) return;
   const entry = DB.set.find(e => e.name === name); if (!entry) return;
   ngSaveCurrentVals();
-  const data = normalizeSetData(entry.data);
+  const data = foldSetMultipliers(normalizeSetData(entry.data));
   ng_panels[set] = {};
   Object.entries(ngSetFieldMap()).forEach(([key, id]) => { ng_panels[set][id] = parseFloat(data[key]) || 0; });
   ng_names[set] = entry.name;
@@ -10724,7 +10757,7 @@ function readNeigongPanel() {
     breakShield:n('ng_ebreakshield'), elemAtk:n('ng_eelemAtk'), elemBonus:n('ng_eelemBonus'), breachBonus:n('ng_ebreachBonus'), bossOver:n('ng_ebossover'),
     styleOver:n('ng_estyleover'),
     ignoreElem:n('ng_eignoreelem'), breakDef:n('ng_ebreakdef'), techOver:n('ng_etechover'), lei:0, xinsui:0, stylePct:n('ng_eStylePct'),
-    traitAtk:n('ng_eTraitAtkPct')/100, allSkillPct:n('ng_eAllSkillPct') };
+    traitAtk:n('ng_eTraitAtkPct')/100, allSkillPct:n('ng_eAllSkillPct'), indepAtkLn:ngIndepAtkLn(n('ng_eIndepAtkPct')) };
   const { myAtk, myDef, myHp } = readNgMySide();
   const getOut = (a, d) => isPVP ? calcPVPSideExpected(a, d).expected
     : calcPVEExpected({ ...a, bossOverPct:a.bossOverPct || 0, bDef:d.bDef, bBlock:d.bBlock,
@@ -10903,7 +10936,8 @@ function calcNeigong() {
     ? '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，依疊加內功的五行計入周天效果；整套面板欄直接用該欄的面板。每一欄都和對手做完整的雙向重算。'
     : '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，依疊加內功的五行計入周天效果（PVE 不算流派克制、流派抵禦）；整套面板欄直接用該欄的面板。每一欄都對首領重算。')
     + (ng_active.some(set => ng_kinds[set] === 'set') && !isZeroCombatBuffDelta(combatBuffAppliedDeltas.neigong)
-      ? '整套面板欄填的是不含戰鬥增益的面板，計算時加上上方勾的增益。' : '');
+      ? '整套面板欄填的是不含戰鬥增益的面板，計算時加上上方勾的增益。' : '')
+    + ngCoreOnNote(isPVP);
   fullHead.innerHTML = `<tr><th style="${lthS}">項目</th>${columns.map(col => `<th style="${thS}">${escHtml(col.name)}</th>`).join('')}</tr>`;
   const mainRows = [
     { label:'我方期望傷害', key:'myExpected', dec:0, sfx:'' },
@@ -10991,13 +11025,13 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   });
   const zero = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
   if (mode === 'pvp') {
-    write(DB_SET_FULL_ID_MAPS.ng_my, panel, true);
+    write(DB_SET_FULL_ID_MAPS.ng_my, foldSetMultipliers(panel), true);
     const ez = templateEnemyZhoutianBonus(tpl);
-    write(DB_SET_FULL_ID_MAPS.ng_opp, {
+    write(DB_SET_FULL_ID_MAPS.ng_opp, foldSetMultipliers({
       ...tpl.enemy, critRatePct: tpl.enemy.critRatePct + ez.critRateAdd * 100, critDmg: tpl.enemy.critDmg + ez.critDmg,
       traitAtkPct: tpl.enemy.traitAtkPct + ez.traitAtk * 100, stylePct: tpl.enemy.stylePct + ez.stylePct,
       traitDefPct: tpl.enemy.traitDefPct + ez.traitDef * 100, styleResPct: tpl.enemy.styleResPct + ez.styleResPct,
-    }, true);
+    }), true);
     zero(['ng_bossover', 'ng_ebossover', 'ng_mybossres', 'ng_bbossres']);
   } else {
     // PVE 模板的「首領克制」存在套裝的 styleOver（和 PVE 頁載入套裝相同）
@@ -11005,11 +11039,13 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
       atk: 'ng_atk', skillEnh: 'ng_skillenh', traitAtkPct: 'ng_traitAtkPct', hit: 'ng_hit', crit: 'ng_crit', critRatePct: 'ng_critRatePct', critDmg: 'ng_critdmg',
       breakShield: 'ng_breakshield', elemAtk: 'ng_elementatk', elemBonus: 'ng_elemBonus', breachBonus: 'ng_breachBonus', styleOver: 'ng_bossover',
       ignoreElem: 'ng_ignoreelem', breakDef: 'ng_breakdef', techOver: 'ng_techover', stylePct: 'ng_bossOverPct', allSkillPct: 'ng_allSkillPct',
-    }, panel, true);
+      lei: 'ng_indepAtkPct',
+    }, foldSetMultipliers(panel), true);
     write({ bDef: 'ng_bdef', bBlock: 'ng_bblock', bCritRes: 'ng_bcritres', bQiShield: 'ng_bqishield', bElemRes: 'ng_belemres', bBossRes: 'ng_bbossres' }, tpl.enemy, false);
-    zero(['ng_styleover', 'ng_estyleover', 'ng_mystyleres', 'ng_bstyleres', 'ng_banticrit', 'ng_myAllSkillRedPct', 'ng_eAllSkillPct', 'ng_bAllSkillRedPct']);
+    zero(['ng_styleover', 'ng_estyleover', 'ng_mystyleres', 'ng_bstyleres', 'ng_banticrit', 'ng_myAllSkillRedPct', 'ng_eAllSkillPct', 'ng_bAllSkillRedPct', 'ng_eIndepAtkPct']);
   }
-  zero(['ng_indepAtkPct', 'ng_myIndepDefPct']);
+  // 模板沒有防守的獨立乘區；進攻的獨立乘區是模板乘區1、乘區2 相乘（上面已寫入）
+  zero(['ng_myIndepDefPct']);
   document.getElementById('ng_mode').value = mode;
   TEMPLATE_CLS_KEYS.forEach(key => {
     const el = document.getElementById(`ng_cls_${key}`);
@@ -11022,9 +11058,10 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   if (tpl.buffs.buff || tpl.buffs.tongxin) notes.push(`模板勾的藥、同心一力已直接加進數值${mode === 'pve' ? '（只加我方）' : ''}`);
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
   const multipliers = [panel, mode === 'pvp' ? tpl.enemy : null].some(p => p && (p.lei || p.xinsui));
-  if (multipliers) notes.push('本頁沒有乘區1、乘區2 欄位，模板填的乘區沒有帶過來，期望傷害會和最佳化不同');
+  if (multipliers) notes.push('模板的乘區1、乘區2 已相乘放進獨立乘區 (小數)');
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
+  ngCarryNoteSet = null;
   return notes;
 }
 
