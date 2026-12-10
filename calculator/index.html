@@ -212,6 +212,48 @@
   }
   .tab-pane.active { display: block; }
 
+  .quick-rate-bar, .quick-rate-heading, .quick-rate-caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .quick-rate-bar { margin-bottom: 14px; flex-wrap: wrap; }
+  .quick-rate-bar .field { flex-direction: row; align-items: center; gap: 8px; }
+  .quick-rate-bar label { white-space: nowrap; }
+  .quick-rate-bar select { width: auto; }
+  .quick-rate-bar p, .quick-rate-caption span { color: var(--ink-800); font-size: 13px; }
+  .quick-rate-key { color: var(--red-seal); }
+  .quick-rate-inputs, .quick-rate-charts { display: grid; gap: 16px; }
+  .quick-rate-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quick-rate-inputs .section, .quick-rate-charts .section { margin: 0; }
+  .quick-rate-inputs .section-body { display: grid; gap: 12px; }
+  .quick-rate-heading h3, .quick-rate-caption strong { font-size: 15px; }
+  .quick-rate-inputs output { font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink-900); }
+  .quick-rate-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .quick-rate-pair input { width: 100%; min-width: 0; }
+  .quick-rate-charts { margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-rate-caption { padding: 14px 16px 0; flex-wrap: wrap; }
+  .quick-rate-adjust { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .quick-rate-adjust input {
+    width: 7em; padding: 5px 8px; border: 1px solid var(--mist-300); border-radius: 8px;
+    background: var(--paper); color: var(--ink-900); font: inherit; font-variant-numeric: tabular-nums;
+  }
+  .quick-rate-comparison { padding: 5px 16px 0; min-height: 1.8em; font-size: 13px; color: var(--ink-800); }
+  .quick-rate-charts svg { display: block; width: 100%; height: auto; color: var(--ink-800); }
+  .quick-rate-charts svg text { font: 12px sans-serif; fill: currentColor; }
+  .quick-rate-gridline { stroke: var(--mist-300); stroke-width: 0.8; }
+  .quick-rate-zero { stroke: var(--gold-500); stroke-dasharray: 3 4; }
+  .quick-rate-line { fill: none; stroke: var(--ink-800); stroke-width: 2.5; }
+  .quick-rate-dot { fill: var(--red-seal); stroke: white; stroke-width: 2; }
+  @media (max-width: 960px) { .quick-rate-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    .quick-rate-charts { grid-template-columns: 1fr; }
+    .quick-rate-inputs, .quick-rate-charts { gap: 10px; }
+    .quick-rate-inputs .section-body { padding: 12px; }
+  }
+  @media (max-width: 520px) {
+    .quick-rate-inputs { grid-template-columns: 1fr; }
+    .quick-rate-charts svg text { font-size: 15px; }
+  }
+
   /* Sections */
   .section {
     background:
@@ -1570,6 +1612,7 @@
 
 <div class="tab-bar">
   <button class="tab-btn active" onclick="switchTab('neigong')">內功/裝備比較</button>
+  <button class="tab-btn" onclick="switchTab('quick-rates')">簡易計算</button>
   <button class="tab-btn" onclick="switchTab('ng-season-reference')">內功賽年對照</button>
   <button class="tab-btn" onclick="switchTab('database')">📦 資料庫</button>
   <button class="tab-btn" onclick="switchTab('template')">模板</button>
@@ -1578,6 +1621,19 @@
   <button class="tab-btn" data-optimize-mode="pvp" onclick="switchOptimizeTab('pvp')">PVP 最佳化</button>
   <button class="tab-btn" data-optimize-mode="pve" onclick="switchOptimizeTab('pve')">PVE 最佳化</button>
   <button class="tab-btn" onclick="switchTab('settings')">⚙ 公式設定</button>
+</div>
+
+<!-- ==================== TAB: 簡易計算 ==================== -->
+<div id="tab-quick-rates" class="tab-pane" aria-label="簡易計算">
+  <div class="quick-rate-bar">
+    <div class="field"><label for="quick-rate-mode">公式</label>
+      <select id="quick-rate-mode" onchange="updateQuickRates()"><option value="pvp">PVP</option><option value="pve">PVE</option></select>
+    </div>
+    <p><span class="quick-rate-key" aria-hidden="true">●</span> 紅點為輸入值，橫軸差值為我方減敵方。</p>
+  </div>
+  <div id="quick-rate-inputs" class="quick-rate-inputs" oninput="updateQuickRates()"></div>
+  <p id="quick-rate-save-error" role="status" hidden>瀏覽器無法儲存這次輸入。</p>
+  <div id="quick-rate-charts" class="quick-rate-charts" oninput="updateQuickRates()"></div>
 </div>
 
 <!-- ==================== TAB: 內功比較 ==================== -->
@@ -3400,179 +3456,7 @@
   {"name":"斷金戈16232","data":{"values":{"atk":0,"skillenh":0,"hit":0,"crit":302,"critdmg":0,"elemAtk":367.5,"bossover":0,"styleover":41.5,"ignoreelem":0,"breakdef":768,"techover":0,"breakshield":332,"def":0,"block":0,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":55.142857142857146,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","metal","metal","metal","fire"]}}
 ]
 </script>
-<script type="application/json" id="season-ng-original-versions">
-{
-  "靈韻火昆吾25620":{"name":"靈韻火昆吾18300","tags":["metal","water","fire","fire","fire"],"values":{"hp":18951,"atk":274.0,"qishield":440,"base_qihai":78,"block":316.0,"styleres":34.0}},
-  "靈韻金昆吾24672":{"name":"靈韻金昆吾17623","tags":["metal","metal","metal","metal","earth"],"values":{"hp":24062,"bossover":316,"base_shenfa":68,"atk":197.0,"crit":186,"qishield":295.5}},
-  "靈韻貫山月24234":{"name":"靈韻驚山月17310","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"breakshield":332,"atk":483,"def":707,"block":158.0,"base_shenfa":68,"styleover":39.5}},
-  "靈韻金昆吾24078":{"name":"靈韻金昆吾17199","tags":["metal","metal","metal","fire","earth"],"values":{"hp":18951,"base_shenfa":78,"critres":104.0,"styleover":44.875,"hit":157,"atk":375,"styleres":45.14285714}},
-  "火玄黃22859":{"name":"火玄黃16328","tags":["metal","fire","fire","fire","earth"],"values":{"hp":18951,"base_shenfa":78,"atk":375,"block":230,"qishield":302,"elemAtk":254,"def":414.5,"breakdef":707}},
-  "金昆吾21639":{"name":"金昆吾15457","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"breakshield":375,"qishield":394,"atk":691.0,"crit":157,"block":100.0,"base_naili":78}},
-  "靈韻破戟21357":{"name":"靈韻破釜15255","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"atk":427,"elemAtk":216,"crit":216,"styleover":39.5,"styleres":51.28571429,"bossres":200}},
-  "靈韻掠時紋21287":{"name":"靈韻通微15205","tags":["wood","wood","wood","wood","earth"],"values":{"hp":18951,"qishield":440,"styleres":51.28571429,"bossover":316,"breakdef":470,"styleover":39.5,"elemres":138}},
-  "金昆吾21235":{"name":"金昆吾15168","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"def":470,"breakdef":548,"critres":173.0,"base_qihai":78,"block":100.0,"base_shenfa":68,"qishield":295.5}},
-  "火昆吾21172":{"name":"火昆吾15123","tags":["metal","fire","fire","fire","fire"],"values":{"hp":18951,"def":470,"atk":718.0,"elemres":186,"base_qihai":62,"base_gengu":62,"elemAtk":158.25}},
-  "靈韻汲川20995":{"name":"靈韻撼金闕14997","tags":["metal","metal","metal","metal","wood"],"values":{"hp":25634,"styleover":29.75,"crit":246,"atk":235.0,"styleres":34.0,"critres":104.0}},
-  "絕電飛光20958":{"name":"絕電飛光14970","tags":["metal","metal","metal","metal","water"],"values":{"hp":18951,"base_naili":78,"crit":246,"styleover":34.375,"breakdef":632,"base_qihai":78,"def":414.5,"styleres":45.14285714}},
-  "木明王20932":{"name":"木明王14952","tags":["metal","wood","wood","wood","earth"],"values":{"hp":24062,"def":632,"base_shenfa":68,"block":181,"atk":375,"styleres":39.28571429,"base_qihai":62}},
-  "火灼鋒20932":{"name":"火灼鋒14952","tags":["fire","fire","fire","earth","earth"],"values":{"hp":18951,"block":339.0,"def":471.0,"atk":319,"elemAtk":123.75,"elemres":211,"crit":246}},
-  "破戟20853":{"name":"破釜14895","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"base_qihai":73,"hit":208,"crit":246,"atk":235.0,"breakdef":707,"def":707,"critres":151.0}},
-  "土日月20826":{"name":"土日月14876","tags":["metal","earth","earth","earth","earth"],"values":{"hp":18951,"critres":127.0,"elemAtk":123.75,"block":157,"breakshield":286,"base_qihai":73,"atk":427,"base_naili":62}},
-  "金凜風20682":{"name":"凜風14773","tags":["metal","metal","metal","fire","earth"],"values":{"hp":18951,"qishield":602.5,"base_gengu":78,"styleover":29.75,"critres":151.0,"atk":483,"block":158.0,"crit":400}},
-  "靈韻納百觀20601":{"name":"靈韻裂重崖14715","tags":["earth","earth","earth","earth","earth"],"values":{"hp":18951,"atk":235.0,"block":100.0,"def":295.5,"styleover":44.875,"elemAtk":139.5,"breakdef":470}},
-  "移星20581":{"name":"移星14701","tags":["metal","wood","wood","earth","earth"],"values":{"hp":18951,"elemAtk":286,"base_shenfa":73,"critres":104.0,"crit":246,"breakshield":375,"atk":316.0,"def":632}},
-  "斷金戈20574":{"name":"斷金戈14696","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"crit":216,"breakdef":632,"base_shenfa":78,"atk":662.0,"def":471.0,"qishield":346}},
-  "熔甲20550":{"name":"淬鋒鏑14679","tags":["metal","metal","wood","fire","fire"],"values":{"hp":18951,"qishield":689.5,"breakshield":286,"block":208,"critres":151.0,"breakdef":707,"base_shenfa":73,"ignoreelem":210}},
-  "靈韻移星20487":{"name":"靈韻移星14634","tags":["wood","wood","water","earth","earth"],"values":{"hp":18951,"breakdef":470,"qishield":302,"styleres":90.57142857,"elemAtk":216,"styleover":34.375}},
-  "金凜風20473":{"name":"凜風14624","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"hit":208,"def":829.0,"styleover":29.75,"base_gengu":62,"breakdef":707,"qishield":346,"crit":400}},
-  "火昆吾20449":{"name":"火昆吾14607","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"base_naili":62,"base_qihai":73,"styleres":45.14285714,"breakshield":286,"qishield":179.5,"breakdef":707,"block":158.0}},
-  "木凜風20413":{"name":"木凜風14581","tags":["wood","wood","wood","earth","earth"],"values":{"hp":18951,"elemres":211,"block":230,"elemAtk":464.5,"bossover":359,"styleres":39.28571429,"atk":316.0,"crit":400}},
-  "火昆吾20361":{"name":"火昆吾14544","tags":["fire","fire","fire","fire","earth"],"values":{"hp":18951,"crit":246,"base_qihai":68,"breakshield":286,"bossres":275,"atk":274.0,"block":100.0,"def":632}},
-  "金昆吾20322":{"name":"金昆吾14516","tags":["metal","metal","metal","fire","earth"],"values":{"hp":18951,"crit":157,"breakdef":470,"styleres":39.28571429,"hit":135,"atk":743.0,"base_shenfa":78}},
-  "火灼鋒20262":{"name":"火灼鋒14473","tags":["metal","metal","fire","fire","fire"],"values":{"hp":18951,"def":1002.5,"breakdef":632,"base_gengu":73,"styleover":29.75,"critres":173.0,"breakshield":238}},
-  "貫山月20262":{"name":"驚山月14473","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"breakdef":707,"base_gengu":62,"def":414.5,"qishield":179.5,"atk":235.0,"base_shenfa":78,"base_qihai":78}},
-  "移星20221":{"name":"移星14444","tags":["wood","wood","earth","earth","earth"],"values":{"hp":18951,"crit":216,"qishield":440,"critres":173.0,"def":548,"base_qihai":73,"base_shenfa":73,"bossres":238}},
-  "金凜風20113":{"name":"金凜風14367","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"breakdef":632,"block":119.0,"hit":208,"breakshield":375,"def":470,"styleover":39.5,"critres":151.0,"crit":400}},
-  "滅陣20045":{"name":"滅陣14318","tags":["metal","metal","fire","fire","fire"],"values":{"hp":24848,"breakdef":470,"breakshield":375,"elemAtk":286,"elemres":211,"base_qihai":73,"styleover":39.5}},
-  "嘯凌雲20034":{"name":"破重雲14310","tags":["wood","wood","wood","wood","water"],"values":{"hp":18951,"base_qihai":78,"base_gengu":62,"base_naili":62,"styleover":29.75,"elemAtk":572,"crit":186}},
-  "金昆吾19959":{"name":"金昆吾14257","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"atk":375,"elemAtk":122.76,"def":829.0,"base_naili":73,"breakshield":332,"styleres":45.14285714}},
-  "破戟19849":{"name":"貫天14178","tags":["metal","metal","metal","metal","water"],"values":{"hp":26419,"base_qihai":68,"qishield":218.5,"def":470,"atk":375,"elemres":186,"hit":157,"crit":320}},
-  "貫山月19786":{"name":"縛魂14133","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"base_naili":78,"qishield":440,"base_gengu":62,"styleres":45.14285714,"atk":316.0,"elemAtk":158.25,"breakdef":632}},
-  "斷金戈19748":{"name":"斷金戈14106","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"block":230,"breakdef":707,"base_qihai":73,"def":295.5,"qishield":302,"atk":235.0,"crit":186}},
-  "金昆吾19706":{"name":"金昆吾14076","tags":["metal","metal","metal","fire","fire"],"values":{"hp":18951,"hit":157,"base_qihai":73,"bossover":359,"styleres":45.14285714,"breakdef":470,"crit":216,"elemAtk":158.25}},
-  "破戟19504":{"name":"破釜13932","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"base_naili":73,"qishield":440,"def":353.5,"breakdef":707,"atk":649.0,"styleover":39.5}},
-  "金凜風19504":{"name":"金凜風13932","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"base_shenfa":73,"styleres":78.57142857,"breakshield":375,"atk":197.0,"base_naili":62,"base_gengu":62,"crit":400}},
-  "木俯仰19492":{"name":"木俯仰13923","tags":["metal","wood","wood","wood","wood"],"values":{"hp":18951,"crit":186,"base_gengu":62,"hit":135,"atk":375,"def":548,"elemAtk":123.75,"styleover":39.5}},
-  "點明爐19455":{"name":"點明爐13897","tags":["wood","fire","fire","fire","fire"],"values":{"hp":18951,"base_shenfa":68,"styleres":51.28571429,"crit":246,"breakdef":707,"qishield":302,"critres":173.0,"hit":181}},
-  "梵鈴訣19364":{"name":"楚狂13832","tags":["fire","fire","fire","fire","earth"],"values":{"hp":18951,"atk":701.0,"base_qihai":78,"styleres":45.14285714,"def":471.0,"base_naili":73,"critres":151.0}},
-  "貫山月19341":{"name":"縛魂13815","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"base_qihai":68,"elemAtk":263.25,"qishield":440,"crit":157,"atk":235.0,"base_shenfa":78}},
-  "熔甲19304":{"name":"淬鋒鏑13789","tags":["metal","metal","wood","fire","fire"],"values":{"hp":18951,"base_shenfa":78,"elemAtk":409.75,"atk":235.0,"qishield":597.5,"block":158.0,"ignoreelem":210}},
-  "金凜風19303":{"name":"凜風13788","tags":["metal","metal","metal","wood","earth"],"values":{"hp":18951,"elemAtk":216,"qishield":295.5,"styleres":51.28571429,"atk":483,"hit":157,"bossover":316,"def":295.5,"crit":400}},
-  "梵鈴訣19257(水火火火火)":{"name":"擒丹火13755","tags":["water","fire","fire","fire","fire"],"values":{"hp":18951,"breakdef":707,"base_shenfa":78,"elemAtk":425.5,"atk":274.0,"styleres":51.28571429,"qishield":256.5}},
-  "火玄黃19257":{"name":"火玄黃13755","tags":["wood","water","fire","fire","fire"],"values":{"hp":18951,"base_qihai":62,"block":119.0,"elemAtk":216,"atk":375,"def":824.5,"styleres":34.0}},
-  "梵鈴訣19257(火火火火火)":{"name":"楚狂13755","tags":["fire","fire","fire","fire","fire"],"values":{"hp":25634,"def":414.5,"base_shenfa":62,"critres":151.0,"elemAtk":139.5,"breakshield":375,"base_qihai":62}},
-  "御千嶂19202":{"name":"辟芒13716","tags":["wood","earth","earth","earth","earth"],"values":{"hp":18951,"base_naili":68,"atk":635.0,"base_shenfa":73,"styleres":51.28571429,"base_qihai":68,"breakshield":238}},
-  "滅陣19170":{"name":"滅陣13693","tags":["metal","metal","fire","fire","earth"],"values":{"hp":18951,"def":884.5,"qishield":475.0,"breakdef":707,"elemAtk":158.25,"atk":483}},
-  "御千嶂19143":{"name":"御千山13674","tags":["fire","earth","earth","earth","earth"],"values":{"hp":18951,"base_qihai":68,"def":353.5,"elemAtk":186,"qishield":218.5,"breakdef":548,"critres":151.0,"base_shenfa":78,"anticrit":0.15}},
-  "斬精19051":{"name":"斬精13608","tags":["fire","fire","earth","earth","earth"],"values":{"hp":18951,"breakshield":332,"atk":375,"styleres":45.14285714,"block":181,"breakdef":548,"base_naili":78,"qishield":179.5}},
-  "破戟19002":{"name":"貫天13573","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"base_gengu":73,"breakdef":548,"atk":375,"def":414.5,"critres":173.0,"breakshield":375,"styleover":29.75,"crit":320}},
-  "納百觀18986":{"name":"裂重崖13562","tags":["wood","earth","earth","earth","earth"],"values":{"hp":18951,"hit":208,"breakshield":238,"elemAtk":286,"breakdef":470,"base_qihai":73,"styleres":45.14285714,"block":137.5}},
-  "沖虛18942":{"name":"沖虛13530","tags":["metal","metal","wood","wood","wood"],"values":{"hp":26419,"hit":208,"breakdef":707,"block":100.0,"styleres":34.0,"critres":127.0,"elemAtk":286}},
-  "斷金戈18928":{"name":"斷金戈13520","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"atk":375,"elemres":138,"breakdef":707,"styleres":51.28571429,"critres":173.0,"breakshield":375,"qishield":295.5}},
-  "梵鈴訣18904":{"name":"楚狂13503","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"breakdef":707,"qishield":302,"styleover":34.375,"base_qihai":62,"atk":593.0,"base_shenfa":68}},
-  "貫山月18904":{"name":"驚山月13503","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"base_gengu":78,"breakdef":548,"styleover":44.875,"def":548,"block":158.0,"atk":572.0}},
-  "金凜風18877":{"name":"凜風13484","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"critres":127.0,"block":158.0,"crit":557,"elemAtk":123.75,"atk":235.0,"def":471.0,"qishield":295.5}},
-  "破戟18877":{"name":"破釜13484","tags":["metal","metal","metal","metal","wood"],"values":{"hp":18951,"breakdef":632,"base_naili":73,"elemAtk":409.75,"bossover":316,"styleover":39.5,"base_qihai":68}},
-  "靈韻汲川18841":{"name":"靈韻銷干戈13458","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"styleres":192.85714286,"block":100.0,"elemAtk":139.5}},
-  "火玄黃18841":{"name":"火玄黃13458","tags":["metal","fire","fire","fire","fire"],"values":{"hp":18951,"styleres":51.28571429,"qishield":514.0,"atk":235.0,"def":471.0,"base_qihai":78,"bossres":200}},
-  "汲川18835":{"name":"銷干戈13454","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"crit":216,"styleover":44.875,"elemAtk":216,"base_shenfa":68,"hit":208,"def":414.5,"breakdef":470}},
-  "木凜風18824":{"name":"木凜風13446","tags":["wood","wood","wood","wood","fire"],"values":{"hp":18951,"qishield":346,"bossres":275,"breakdef":470,"bossover":275,"styleover":34.375,"atk":743.0,"crit":400}},
-  "點明爐18824":{"name":"點明爐13446","tags":["wood","fire","fire","fire","fire"],"values":{"hp":18951,"elemres":186,"breakdef":470,"critres":173.0,"elemAtk":123.75,"atk":375,"hit":135,"def":632}},
-  "熔甲18716":{"name":"淬鋒鏑13369","tags":["metal","metal","fire","fire","earth"],"values":{"hp":18951,"elemres":138,"crit":246,"atk":572.0,"base_shenfa":62,"qishield":256.5,"breakdef":470,"ignoreelem":210}},
-  "納百觀18709":{"name":"裂重崖13364","tags":["metal","earth","earth","earth","earth"],"values":{"hp":18951,"breakdef":548,"base_naili":68,"critres":173.0,"styleres":51.28571429,"atk":701.0,"qishield":295.5}},
-  "沉淵18709":{"name":"沉淵13364","tags":["metal","earth","earth","earth","earth"],"values":{"hp":18951,"atk":624.0,"base_qihai":73,"critres":173.0,"qishield":689.5,"styleres":39.28571429}},
-  "破戟18635":{"name":"貫天13311","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"elemres":211,"breakdef":707,"base_gengu":62,"critres":151.0,"atk":197.0,"styleres":34.0,"breakshield":375,"crit":320}},
-  "破戟18608":{"name":"貫天13292","tags":["metal","metal","metal","metal","water"],"values":{"hp":18951,"base_naili":78,"atk":926.0,"styleover":44.875,"breakshield":375,"def":295.5,"crit":320}},
-  "御千嶂18608":{"name":"御千山13292","tags":["fire","earth","earth","earth","earth"],"values":{"hp":18951,"styleres":85.28571429,"breakdef":707,"elemAtk":178.5,"qishield":394,"base_naili":62,"atk":427,"anticrit":0.15}},
-  "御千嶂18597":{"name":"定鋒13284","tags":["wood","earth","earth","earth","earth"],"values":{"hp":18951,"base_qihai":73,"atk":554.0,"crit":157,"hit":135,"qishield":179.5,"elemAtk":286}},
-  "梵鈴訣18576":{"name":"楚狂13269","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"atk":516.0,"base_gengu":78,"elemAtk":309.75,"breakshield":375,"critres":127.0}},
-  "火玄黃18564":{"name":"火玄黃13260","tags":["wood","fire","fire","fire","earth"],"values":{"hp":18951,"breakdef":632,"qishield":295.5,"critres":127.0,"base_naili":73,"styleover":69.25,"bossover":316}},
-  "止水訣18484":{"name":"止水訣13203","tags":["water","earth","earth","earth","earth"],"values":{"hp":18951,"block":158.0,"base_naili":62,"styleres":39.28571429,"base_qihai":62,"breakdef":632,"base_shenfa":62,"def":353.5}},
-  "御千嶂18457":{"name":"定鋒13184","tags":["wood","earth","earth","earth","earth"],"values":{"hp":18951,"elemAtk":186,"styleover":39.5,"block":137.5,"breakshield":375,"def":471.0,"base_qihai":68,"atk":319}},
-  "火灼鋒18450":{"name":"火灼鋒13179","tags":["fire","fire","fire","fire","earth"],"values":{"hp":18951,"elemAtk":286,"styleres":51.28571429,"breakdef":470,"block":158.0,"qishield":256.5,"atk":197.0,"styleover":39.5}},
-  "火灼鋒18433":{"name":"火灼鋒13167","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"atk":235.0,"breakdef":470,"base_qihai":68,"qishield":525.5,"styleover":34.375,"bossres":238}},
-  "木凜風18433":{"name":"木凜風13167","tags":["wood","wood","wood","wood","wood"],"values":{"hp":24062,"def":470,"atk":197.0,"styleres":51.28571429,"crit":586,"base_shenfa":68,"styleover":29.75}},
-  "掠時紋18424":{"name":"通微13160","tags":["wood","wood","wood","wood","wood"],"values":{"hp":18951,"base_naili":68,"elemAtk":139.5,"breakdef":707,"atk":427,"bossover":316,"def":471.0,"styleover":29.75}},
-  "熔甲18397":{"name":"斬焰訣13141","tags":["water","fire","fire","fire","fire"],"values":{"hp":18951,"elemAtk":286,"base_qihai":68,"critres":104.0,"breakshield":238,"base_shenfa":62,"block":181,"styleover":44.875}},
-  "火日月18397":{"name":"火日月13141","tags":["metal","fire","fire","fire","fire"],"values":{"hp":18951,"styleover":39.5,"elemAtk":362.9,"hit":135,"bossover":238,"breakshield":286,"breakdef":470}},
-  "破戟18397":{"name":"貫天13141","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"hit":135,"atk":427,"elemAtk":590.75,"styleover":39.5,"base_gengu":62,"crit":320}},
-  "梵鈴訣18382":{"name":"楚狂13130","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"elemAtk":408.76,"breakdef":632,"critres":127.0,"qishield":179.5,"atk":635.0}},
-  "破戟18356":{"name":"貫天13112","tags":["metal","metal","metal","metal","water"],"values":{"hp":18951,"base_qihai":68,"bossres":157,"atk":375,"critres":127.0,"def":632,"bossover":238,"breakdef":707,"crit":320}},
-  "熔甲18306":{"name":"淬鋒鏑13076","tags":["metal","metal","fire","fire","earth"],"values":{"hp":18951,"elemAtk":254,"base_qihai":73,"styleres":45.14285714,"def":471.0,"qishield":218.5,"breakshield":332,"atk":235.0,"ignoreelem":210}},
-  "熔甲18295":{"name":"淬鋒鏑13068","tags":["metal","metal","wood","fire","fire"],"values":{"hp":18951,"breakdef":707,"breakshield":332,"qishield":218.5,"def":766.5,"elemAtk":139.5,"critres":173.0,"ignoreelem":210}},
-  "移星18282":{"name":"移星13059","tags":["wood","wood","fire","earth","earth"],"values":{"hp":18951,"breakshield":332,"base_naili":62,"atk":274.0,"hit":181,"breakdef":707,"qishield":179.5,"styleres":34.0}},
-  "汲川18263":{"name":"銷干戈13045","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"styleres":45.14285714,"crit":216,"elemAtk":464.5,"breakdef":632,"block":100.0,"def":414.5}},
-  "汲川18246":{"name":"撼金闕13033","tags":["metal","metal","metal","metal","water"],"values":{"hp":18951,"styleover":73.875,"atk":624.0,"elemAtk":286,"qishield":440,"breakshield":332}},
-  "金凜風18244":{"name":"凜風13032","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"qishield":525.5,"breakdef":632,"elemAtk":123.75,"styleres":90.57142857,"crit":586}},
-  "木俯仰18170":{"name":"木俯仰12979","tags":["wood","wood","wood","wood","water"],"values":{"hp":18951,"atk":375,"styleover":44.875,"block":157,"bossres":275,"breakshield":332,"elemAtk":139.5,"styleres":45.14285714}},
-  "擊衰18162":{"name":"擊衰12973","tags":["metal","metal","metal","earth","earth"],"values":{"hp":18951,"base_gengu":62,"crit":246,"block":158.0,"atk":319,"styleres":45.14285714,"breakdef":470,"elemAtk":139.5}},
-  "金昆吾18155":{"name":"金昆吾12968","tags":["metal","metal","metal","fire","fire"],"values":{"hp":18951,"breakdef":470,"def":884.5,"atk":516.0,"qishield":179.5,"styleres":34.0}},
-  "斷金戈18085":{"name":"斷金戈12918","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"def":707.0,"atk":554.0,"block":137.5,"breakdef":632,"elemAtk":216}},
-  "土玄黃18085":{"name":"土玄黃12918","tags":["fire","earth","earth","earth","earth"],"values":{"hp":18951,"def":710.0,"styleres":51.28571429,"atk":319,"elemAtk":139.5,"qishield":218.5,"critres":173.0}},
-  "火昆吾18060":{"name":"火昆吾12900","tags":["metal","wood","fire","fire","fire"],"values":{"hp":18951,"elemAtk":247.5,"styleover":69.25,"atk":743.0,"crit":186}},
-  "破戟18043":{"name":"貫天12888","tags":["metal","metal","metal","metal","earth"],"values":{"hp":18951,"elemres":138,"crit":506,"def":414.5,"breakdef":707,"atk":513.0,"bossover":359}},
-  "熔甲18019":{"name":"淬鋒鏑12871","tags":["metal","metal","fire","fire","fire"],"values":{"hp":18951,"base_qihai":78,"breakshield":332,"critres":173.0,"styleres":51.28571429,"atk":274.0,"qishield":218.5,"elemAtk":139.5,"ignoreelem":210}},
-  "熔甲17869":{"name":"淬鋒鏑12764","tags":["metal","metal","fire","fire","earth"],"values":{"hp":18951,"crit":157,"def":707,"atk":235.0,"elemAtk":286,"styleover":34.375,"critres":151.0,"breakshield":238,"ignoreelem":210}},
-  "貫山月17829":{"name":"縛魂12735","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"breakshield":375,"crit":186,"block":100.0,"styleover":44.875,"def":295.5,"breakdef":470,"elemAtk":286}},
-  "御千嶂17808":{"name":"御千山12720","tags":["earth","earth","earth","earth","earth"],"values":{"hp":18951,"styleover":64.125,"base_qihai":78,"breakdef":632,"crit":246,"atk":197.0,"qishield":256.5,"anticrit":0.15}},
-  "銳鋒17802(火火火火火)":{"name":"燎野12716","tags":["fire","fire","fire","fire","fire"],"values":{"hp":18951,"atk":590.0,"breakshield":375,"crit":186,"styleres":84.42857143,"base_qihai":73}},
-  "銳鋒17802(金火火火火)":{"name":"焚穢12716","tags":["metal","fire","fire","fire","fire"],"values":{"hp":18951,"bossover":316,"breakdef":707,"elemAtk":123.75,"def":295.5,"atk":427,"base_shenfa":68,"styleover":29.75}},
-  "木灼鋒17718":{"name":"木灼鋒12656","tags":["wood","wood","wood","wood","wood"],"values":{"hp":18951,"styleres":68.0,"def":548,"bossover":359,"atk":316.0,"bossres":275,"breakshield":332}},
-  "熔甲17691":{"name":"淬鋒鏑12637","tags":["metal","metal","wood","fire","fire"],"values":{"hp":18951,"base_qihai":62,"breakshield":332,"styleres":39.28571429,"crit":186,"elemAtk":216,"critres":127.0,"block":137.5,"ignoreelem":210}},
-  "移星17691":{"name":"移星12637","tags":["metal","wood","wood","earth","earth"],"values":{"hp":18951,"breakshield":286,"critres":104.0,"styleres":51.28571429,"def":470,"breakdef":707,"bossover":359,"base_naili":62}},
-  "掠時紋17631":{"name":"通微12594","tags":["wood","wood","wood","wood","fire"],"values":{"hp":18951,"breakshield":286,"elemAtk":186,"base_qihai":62,"styleres":39.28571429,"atk":375,"qishield":295.5,"block":100.0}},
-  "御千嶂17577":{"name":"御千山12555","tags":["fire","earth","earth","earth","earth"],"values":{"hp":18951,"def":707,"base_qihai":68,"styleover":29.75,"qishield":218.5,"atk":470.0,"block":137.5,"anticrit":0.15}},
-  "熔甲17567":{"name":"淬鋒鏑12548","tags":["metal","metal","metal","fire","fire"],"values":{"hp":18951,"breakdef":632,"bossover":359,"styleres":34.0,"elemAtk":216,"crit":157,"critres":127.0,"base_naili":68,"ignoreelem":210}},
-  "沖虛17543":{"name":"沖虛12531","tags":["metal","metal","metal","wood","wood"],"values":{"hp":24848,"breakdef":632,"styleover":74.625,"base_qihai":78,"styleres":51.28571429,"hit":157}},
-  "點明爐17505":{"name":"點明爐12504","tags":["wood","fire","fire","fire","fire"],"values":{"hp":24062,"atk":649.0,"breakdef":707,"styleres":39.28571429,"styleover":29.75,"elemres":165}},
-  "熔甲17463":{"name":"淬鋒鏑12474","tags":["metal","metal","wood","fire","fire"],"values":{"hp":18951,"elemAtk":297.75,"styleres":39.28571429,"block":100.0,"elemres":138,"base_shenfa":78,"atk":316.0,"ignoreelem":210}},
-  "梵鈴訣17425":{"name":"擒丹火12447","tags":["fire","fire","fire","fire","earth"],"values":{"hp":18951,"base_qihai":73,"styleover":29.75,"atk":235.0,"elemAtk":254,"def":295.5,"styleres":51.28571429,"breakdef":632}},
-  "納百觀17406":{"name":"裂重崖12433","tags":["wood","earth","earth","earth","earth"],"values":{"hp":18951,"atk":319,"def":1060.5,"styleres":39.28571429,"base_qihai":78,"critres":104.0,"styleover":34.375}},
-  "熔甲17278":{"name":"斬焰訣12342","tags":["metal","fire","fire","fire","fire"],"values":{"hp":18951,"atk":319,"qishield":302,"def":843.5,"elemAtk":158.25,"breakshield":286,"styleover":29.75}},
-  "斷金戈17127":{"name":"斷金戈12234","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"elemAtk":316.5,"crit":157,"styleover":34.375,"breakdef":632,"block":100.0,"breakshield":286}},
-  "移星17127":{"name":"移星12234","tags":["wood","wood","fire","earth","earth"],"values":{"hp":18951,"breakshield":238,"crit":246,"styleres":51.28571429,"breakdef":632,"critres":173.0,"block":119.0,"styleover":34.375}},
-  "御千嶂17053":{"name":"御千山12181","tags":["earth","earth","earth","earth","earth"],"values":{"hp":18951,"atk":316.0,"elemres":138,"def":1060.5,"critres":127.0,"styleres":45.14285714,"elemAtk":123.75,"anticrit":0.15}},
-  "汲川17021":{"name":"銷干戈12158","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"crit":157,"atk":432.0,"elemAtk":178.5,"breakdef":632,"block":158.0,"styleover":29.75}},
-  "破戟17053":{"name":"貫天12181","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"base_naili":62,"hit":292,"elemAtk":139.5,"styleover":29.75,"qishield":218.5,"breakshield":286,"crit":320}},
-  "御千嶂17021":{"name":"御千山12158","tags":["earth","earth","earth","earth","earth"],"values":{"hp":18951,"breakshield":286,"styleover":44.875,"atk":432.0,"qishield":295.5,"crit":186,"def":470,"anticrit":0.15}},
-  "止水訣17001":{"name":"止水訣12144","tags":["water","earth","earth","earth","earth"],"values":{"hp":18951,"critres":300.0,"breakdef":470,"atk":513.0,"def":414.5,"elemAtk":123.75}},
-  "沉淵16972":{"name":"沉淵12123","tags":["water","earth","earth","earth","earth"],"values":{"hp":18951,"breakdef":632,"qishield":256.5,"critres":104.0,"crit":157,"styleres":45.14285714,"atk":572.0}},
-  "貫山月16961":{"name":"驚山月12115","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"breakshield":238,"base_naili":78,"styleres":73.28571429,"breakdef":548,"crit":216,"styleover":39.5}},
-  "破戟16548":{"name":"破釜11820","tags":["metal","metal","metal","metal","metal"],"values":{"hp":18951,"elemAtk":186,"elemres":165,"styleover":44.875,"breakdef":1018,"bossover":359,"styleres":34.0}},
-  "貫山月16508":{"name":"驚山月11792","tags":["metal","metal","metal","metal","wood"],"values":{"hp":18951,"elemAtk":123.75,"atk":432.0,"def":353.5,"critres":300.0,"breakdef":470}},
-  "斷金戈16232":{"name":"斷金戈11595","tags":["metal","metal","metal","metal","fire"],"values":{"hp":18951,"crit":216,"breakshield":238,"styleover":29.75,"elemAtk":263.25,"breakdef":548,"styleres":39.28571429}},
-  "掠時紋16196":{"name":"攬狂風11569","tags":["wood","wood","wood","wood","wood"],"values":{"hp":18951,"styleres":51.28571429,"crit":157,"atk":394.0,"styleover":44.875,"hit":181,"base_qihai":62}}
-}
-</script>
-<script type="application/json" id="season-ng-supplement-20261129">
-{
-  "convertedNames": [
-    "靈韻破戟21357", "靈韻掠時紋21287", "靈韻汲川20995", "絕電飛光20958", "木明王20932", "破戟20853",
-    "靈韻納百觀20601", "移星20581", "靈韻移星20487", "移星20221", "滅陣20045", "嘯凌雲20034",
-    "破戟19849", "破戟19504", "木俯仰19492", "點明爐19455", "御千嶂19202", "滅陣19170",
-    "御千嶂19143", "斬精19051", "破戟19002", "納百觀18986", "沖虛18942", "破戟18877",
-    "靈韻汲川18841", "點明爐18824", "納百觀18709", "沉淵18709", "破戟18635", "破戟18608",
-    "御千嶂18608", "御千嶂18597", "止水訣18484", "御千嶂18457", "掠時紋18424", "破戟18397",
-    "破戟18356", "移星18282", "汲川18263", "汲川18246", "木俯仰18170", "擊衰18162",
-    "破戟18043", "御千嶂17808", "銳鋒17802(火火火火火)", "銳鋒17802(金火火火火)", "移星17691", "掠時紋17631",
-    "御千嶂17577", "沖虛17543", "點明爐17505", "納百觀17406", "移星17127", "御千嶂17053",
-    "汲川17021", "破戟17053", "御千嶂17021", "止水訣17001", "沉淵16972", "破戟16548",
-    "掠時紋16196"
-  ],
-  "newItems": [
-    {"name":"沉淵17359","data":{"values":{"atk":446,"skillenh":0,"hit":0,"crit":344,"critdmg":0,"elemAtk":0,"bossover":503,"styleover":193.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":332,"def":0,"block":166.0,"critres":0,"qishield":359.5,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["earth","earth","earth","earth","earth"]}},
-    {"name":"止水訣18042","data":{"values":{"atk":768.0,"skillenh":0,"hit":253,"crit":302,"critdmg":0,"elemAtk":260,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":0,"block":166.0,"critres":212.0,"qishield":0,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["water","earth","earth","earth","earth"]}},
-    {"name":"移星16675","data":{"values":{"atk":384.0,"skillenh":0,"hit":0,"crit":0,"critdmg":0,"elemAtk":0,"bossover":0,"styleover":221.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":495.5,"block":0,"critres":178.0,"qishield":414.0,"elemres":0,"bossres":0,"styleres":166.0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":88,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","wood","wood","earth","earth"]}},
-    {"name":"御千嶂18798","data":{"values":{"atk":443.0,"skillenh":0,"hit":0,"crit":0,"critdmg":0,"elemAtk":302,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":466,"def":0,"block":253,"critres":0,"qishield":414.0,"elemres":0,"bossres":386,"styleres":0,"anticrit":0.15,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":88,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","earth","earth","earth","earth"]}},
-    {"name":"汲川17166","data":{"values":{"atk":446,"skillenh":0,"hit":0,"crit":0,"critdmg":0,"elemAtk":416.25,"bossover":0,"styleover":251.5,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":659.5,"block":221.0,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":193.0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[],"coreEffect":"jichuan"},"meta":{"category":"inner_skill","slot":null,"tags":["metal","metal","metal","metal","wood"]}}
-  ]
-}
-</script>
-<script type="application/json" id="season-ng-20261130">
-[
-  {"name": "木灼鋒20262", "data": {"values": {"atk": 276.5, "skillenh": 0, "hit": 0, "crit": 0, "critrate": 0, "critdmg": 0, "elemAtk": 0, "bossover": 0, "styleover": 251.5, "ignoreelem": 0, "breakdef": 0, "techover": 0, "breakshield": 0, "def": 768, "block": 193.0, "critres": 0, "qishield": 0, "elemres": 0, "bossres": 220, "styleres": 0, "anticrit": 0, "hp": 24491, "base_qihai": 0, "base_shenfa": 109, "base_naili": 109, "base_gengu": 0, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "inner_skill", "slot": null, "tags": ["metal", "wood", "wood", "wood", "fire"]}},
-  {"name": "逢虛18708", "data": {"values": {"atk": 1000, "skillenh": 0, "hit": 0, "crit": 302, "critrate": 0, "critdmg": 0, "elemAtk": 640, "bossover": 386, "styleover": 221.0, "ignoreelem": 0, "breakdef": 0, "techover": 0, "breakshield": 0, "def": 659, "block": 166.0, "critres": 0, "qishield": 0, "elemres": 0, "bossres": 0, "styleres": 0, "anticrit": 0, "hp": 24491, "base_qihai": 102, "base_shenfa": 0, "base_naili": 102, "base_gengu": 0, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "inner_skill", "slot": null, "tags": ["wild", "wild", "wild", "wild", "wild", "wild"]}},
-  {"name": "木破霄摧星19161", "data": {"values": {"atk": 719.5, "skillenh": 0, "hit": 253, "crit": 0, "critrate": 0, "critdmg": 0, "elemAtk": 498.0, "bossover": 0, "styleover": 0, "ignoreelem": 0, "breakdef": 0, "techover": 0, "breakshield": 0, "def": 0, "block": 193.0, "critres": 145.0, "qishield": 0, "elemres": 0, "bossres": 0, "styleres": 0, "anticrit": 0, "hp": 24491, "base_qihai": 0, "base_shenfa": 0, "base_naili": 0, "base_gengu": 0, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "inner_skill", "slot": null, "tags": ["wood", "wood", "wood", "fire", "earth"]}},
-  {"name": "木破霄摧星18930", "data": {"values": {"atk": 329.5, "skillenh": 0, "hit": 0, "crit": 0, "critrate": 0, "critdmg": 0, "elemAtk": 0, "bossover": 0, "styleover": 472.5, "ignoreelem": 0, "breakdef": 0, "techover": 0, "breakshield": 0, "def": 495.5, "block": 0, "critres": 0, "qishield": 617, "elemres": 0, "bossres": 0, "styleres": 193.0, "anticrit": 0, "hp": 24491, "base_qihai": 0, "base_shenfa": 0, "base_naili": 0, "base_gengu": 88, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "inner_skill", "slot": null, "tags": ["metal", "metal", "wood", "wood", "wood"]}},
-  {"name": "木破霄摧星18964", "data": {"values": {"atk": 0, "skillenh": 0, "hit": 0, "crit": 0, "critrate": 0, "critdmg": 0, "elemAtk": 221.25, "bossover": 0, "styleover": 221.0, "ignoreelem": 0, "breakdef": 0, "techover": 0, "breakshield": 332, "def": 0, "block": 193.0, "critres": 387.0, "qishield": 0, "elemres": 0, "bossres": 0, "styleres": 0, "anticrit": 0, "hp": 24491, "base_qihai": 0, "base_shenfa": 0, "base_naili": 0, "base_gengu": 94, "trait_atk": 0, "trait_def": 0}, "stackItems": []}, "meta": {"category": "inner_skill", "slot": null, "tags": ["metal", "wood", "wood", "wood", "water"]}}
-]
-</script>
-<script type="application/json" id="season-ng-20261201">
-[{"name":"金破霄摧星19686","data":{"values":{"atk":443.0,"skillenh":0,"hit":0,"crit":1460,"critrate":0,"critdmg":0,"elemAtk":0,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":886,"techover":0,"breakshield":0,"def":0,"block":0,"critres":0,"qishield":251.5,"elemres":0,"bossres":0,"styleres":472.5,"anticrit":0,"hp":33847,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","metal","metal","earth","earth"]}},{"name":"金破霄摧星18670","data":{"values":{"atk":276.5,"skillenh":0,"hit":0,"crit":1200,"critrate":0,"critdmg":0,"elemAtk":302,"bossover":0,"styleover":166.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":332,"def":0,"block":460.5,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":251.5,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","metal","metal","water","fire"]}},{"name":"金昆吾18465","data":{"values":{"atk":0,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":470.25,"bossover":0,"styleover":193.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":768,"block":193.0,"critres":0,"qishield":0,"elemres":0,"bossres":386,"styleres":251.5,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","metal","metal","water","fire"]}},{"name":"逢虛19638","data":{"values":{"atk":1000,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":889.0,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":991,"techover":0,"breakshield":0,"def":0,"block":0,"critres":0,"qishield":666.0,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":31647,"base_qihai":0,"base_shenfa":0,"base_naili":88,"base_gengu":102,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}},{"name":"逢虛19094","data":{"values":{"atk":1677,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":640,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":886,"techover":0,"breakshield":0,"def":0,"block":193.0,"critres":242.0,"qishield":306.5,"elemres":0,"bossres":0,"styleres":221.0,"anticrit":0,"hp":24491,"base_qihai":94,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}},{"name":"逢虛18356","data":{"values":{"atk":1329.5,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":900,"bossover":503,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":1182.0,"block":253,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":34948,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}},{"name":"銳鋒19201","data":{"values":{"atk":443.0,"skillenh":0,"hit":0,"crit":260,"critrate":0,"critdmg":0,"elemAtk":249.0,"bossover":0,"styleover":221.0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":0,"block":0,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":251.5,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":109,"base_naili":102,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["water","fire","fire","fire","fire"]}},{"name":"逢虛20048","data":{"values":{"atk":1000,"skillenh":0,"hit":220,"crit":0,"critrate":0,"critdmg":0,"elemAtk":640,"bossover":0,"styleover":193.0,"ignoreelem":0,"breakdef":886,"techover":0,"breakshield":0,"def":991,"block":486.0,"critres":0,"qishield":0,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":102,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}},{"name":"逢虛17739","data":{"values":{"atk":1000,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":1290.0,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":0,"block":140.5,"critres":145.0,"qishield":0,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":102,"base_shenfa":0,"base_naili":88,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wild","wild","wild","wild","wild","wild"]}}]
-</script>
-<script type="application/json" id="season-ng-20261202">
-[{"name":"銳鋒18507","data":{"values":{"atk":0,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":0,"bossover":332,"styleover":0,"ignoreelem":0,"breakdef":991,"techover":0,"breakshield":0,"def":495.5,"block":0,"critres":178,"qishield":912.5,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":94,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","fire","fire","fire","fire"]}},{"name":"銳鋒17491","data":{"values":{"atk":719.5,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":0,"bossover":332,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":0,"block":0,"critres":212,"qishield":251.5,"elemres":260,"bossres":0,"styleres":0,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":102,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["fire","fire","fire","fire","earth"]}},{"name":"嘯凌雲17208","data":{"values":{"atk":772.5,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":0,"bossover":0,"styleover":251.5,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":0,"block":221,"critres":0,"qishield":359.5,"elemres":0,"bossres":0,"styleres":166,"anticrit":0,"hp":24491,"base_qihai":88,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["metal","wood","wood","wood","wood"]}},{"name":"嘯凌雲18859","data":{"values":{"atk":886,"skillenh":0,"hit":0,"crit":0,"critrate":0,"critdmg":0,"elemAtk":221.25,"bossover":0,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":886,"block":0,"critres":242,"qishield":359.5,"elemres":0,"bossres":0,"styleres":0,"anticrit":0,"hp":32747,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wood","wood","wood","wood","fire"]}},{"name":"嘯凌雲18465","data":{"values":{"atk":0,"skillenh":0,"hit":290,"crit":0,"critrate":0,"critdmg":0,"elemAtk":402,"bossover":386,"styleover":0,"ignoreelem":0,"breakdef":0,"techover":0,"breakshield":0,"def":580,"block":0,"critres":0,"qishield":414,"elemres":0,"bossres":0,"styleres":221,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":88,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wood","wood","wood","wood","earth"]}},{"name":"嘯凌雲17422","data":{"values":{"atk":443,"skillenh":0,"hit":0,"crit":260,"critrate":0,"critdmg":0,"elemAtk":195,"bossover":0,"styleover":251.5,"ignoreelem":0,"breakdef":991,"techover":0,"breakshield":0,"def":0,"block":0,"critres":0,"qishield":251.5,"elemres":0,"bossres":0,"styleres":193,"anticrit":0,"hp":24491,"base_qihai":0,"base_shenfa":0,"base_naili":0,"base_gengu":0,"trait_atk":0,"trait_def":0},"stackItems":[]},"meta":{"category":"inner_skill","slot":null,"tags":["wood","wood","wood","wood","wood"]}}]
-</script>
+<script type="application/json" id="public-retired-defaults">{"ng":["+QL/3Bhx+4FLVXYLk/0zimjikWDsQMHiS5Vrsrp3m80=","+TL7X+NITsrFB3CKa5A8oKOZlbBfJnqKaldutyglfdI=","+Y8e12E0xZnvGUBqtb7ZSfu6qNtvX0yyIDej8iOzjh0=","+YQCoHTJg1CQ8jsztaeDrGFhuKRdd4YCRSjpjG33GUo=","/KOEBMKufJwHlAfTrSYMliiSm0R/W8EWUVUWssMIjYM=","0AZko7qdPMQvaIGaWaxHU4s2ZCTxOR7HykocVUjEXrQ=","0W4xN89wgYYXKnfd1MH8jE3m9m9GHvzYmJBk2JRHxYM=","18aty7Hy9naoQGT03zsfiMWMnh+Y7vPlXLTXZ2roPGM=","1c6QwElWrPYPAj2ku6w6z9Pza//5Hl3uCwIIbYdolT4=","1qM7CEmxhxKKG5ddBXOe9A6qDcXJkJduc0niMRk+z+4=","2AbmZ+l+JGLbFsP564SSn5zJkx5BQtd8tLJb6+osl48=","2BZvQThxdwjS92eSpW1vDoxdW+YZRkBHHmGN6wXNLGc=","2QYGuHy27jmEFQ78nTUIeo7XsWyJ03CCl+fY7o63Btc=","2m6FwM4Q0OqMwNE8iXQ+QH5InrPPtUz7SBXWiYKqoZ8=","2xjybajoBrc0G3Jq4GMhu0nvneKQJVDc+pjC6iBo39Q=","4DzcSzCtLJzzX6nn/xrDMwTr7AvXlbaPzKA+5ahbHk8=","4GpAgpIvgELNdL4WTxxOG1hDJDObvN8BstIujl4xC6E=","4bGXrEdnZQPA+NIjtJS7LC4rpEvwiRfLgWg3HwjZWyQ=","4qa00x/iBofmNhrhRViU57rpUr1VB3H8aGBoDl+Bl18=","50CZ+5/uM82Tam4ixl0OAQoiDEvqeOgj7PHDsktZyOo=","6HZzLsfjKWTsZTcxke8b7Qy9JaOSWJ8rvgvhFI4MtDo=","79QiPAwufIJWEnKjSDp814DW6XC7+5McaEeYZlEuJeE=","79RuZFDRTTp5Rj33O+9Tj4xe4wTk8oYmK/lYKxMH1Oo=","7E0QCSER+9UyoGTqgFv4YOx9kZmrko07kG0oU5DoT7Y=","7Zb/k2nrb81KCQNYxRPcC6zs+QNrPwrZZJ/TY+Ho0d0=","7qMDT/5kgCL2wP56gFxBj6WbkoRGVa91z4z05TdsGRM=","7x1laxDDrTb5r77qXzcVNV9/wugjzH+XaTyIBtQ8Y6Q=","8EhYt5fGorLkbaIOqhWCunXE4NuuUQv8mqYlM++4RBo=","8XdJIsyla//yf/pdjfOzm13ft2gyHVOh4bBZ6Zmup64=","8eB4Mf5jyKotvd0GtwHIDviYJ5/J3UFjCaRScul2W3E=","8orHhZuws8WS610fyFd4exg9BUZ7/cG9eB4YT4BCfcM=","8xw0wsAoZ0cseKUlrC16K99eov62pnTn7QzclYNE8A0=","9BmMRF2wR56YXaN4UZQd2APeJVqa+z3asGPVsH2pMB0=","9rusIS6nvaRdyF885gtN8nNRekImttJ7v/U9l7WfU88=","ALarKI04YA/jwKcVmQjUe0A8qpR8D9YxoMAaCVksmLo=","BHPXkoykbhpzNy2Mnghq1eET4WRz10WRAxLUPl9/cO8=","BsM37+6S/dc5teqFQN8dfZLlOUgzTNpCTTi4qc5mL1g=","CKwEXrxgJcWhGtOEKmLY8/5L1UUXRr4EM4Rfrt7u0tA=","CXyTfPa3P7KQ8c6pSqDBzVtXbiIS71id4xUyUYGZelw=","CsteBW4TdKxDyvLY/74cqHl++E4AW9HpYVdBzurRfg8=","G+B2nwFBobOAEytAQZXGYCc4MhHuNjO4sIgIStFdNCc=","GCqvrhLPzUkXXOj1loqGdiDRzuWIEv3fhBV1GIb8eWg=","HI8h5ugZN7ni+poMDiJGi8kyDL7S0eQRcoc7+x3CehI=","HcyYQ1bKEXpbcqFCz1gMEF7LTmasSXE8QdWEMefeqh4=","IHPN0q2OZyT6Jr7jQrVyecErqNkdfSL1wiRkoAi1d38=","J3xmpoReKERXXfD2Nmr2KZcklBo42tR2JO1tDNmF6Z0=","JAlGxnKF2RS+wDAcOQaQLTgbVvpaaV/8tdfiPZUMhWg=","JVkUm9w2pIhhu0+HCEFcLES947AJXd3Y5J34uoj+NIo=","JbA8PBBJt3lJ/s8h7NfH+24HiUpH3+II2RbFfSnBGOI=","KD4oMRM4XIcFrNjcrOqvee+6ltikPPgyIVzBwQoZ3gU=","KZjhktEecVqSc6hQvOMvhZvFaJ8YsT2WCvs1HA3ZKB0=","Kldij0PiqkRUsdNLKlMOmos6OE7WvGJ1AD3zsroQaAY=","Ko4xAnk5P0cDkJRdEpxeGNYKtvnE4xb7RdGjxQPFoU0=","Ksf6jNfXkPeK3/X/NLyGqDqEI8lkkozpiQN1mBl6/nQ=","LRQK0g60jIoN2HLfvijL7z+cKLGH1rnDjDD+cpGlBpE=","LwoZ7PX/rrP/rD9KZFbdLJwLu8RAiAVYa6EmyW1qb3Q=","M7KhiDxyZmeUr3+HhEB8lNQClpbKr0I2t9CEw33Qz3E=","MAwB9DwJEubpKnmwxM24vPDhx/dj0lO44cUE2A3821g=","MPzeSdzgov3/TlnOTBzy1wNDzph+KG1qHDZrp+MVaFE=","N9MCmvJzzAQKffp2mVimU7AvyzBGHN/PZHFVJwtwKEg=","NAgAS6VSOxBwq5l1pHCTWRVyJQZUaHvxlNn1ky/avzg=","NQHcVrC9L+HxmQhXyHhjwYpGEq5hsPRkgmz99t1JRvE=","NRtX5Z80kS+QU1/4DVhlzxTfVHE9dBLq04+EheuHwZM=","NgPaZcsj+2kSMHTTsBu83pJyAKFRJcfVSK3NnqkEn3Q=","O8T13cS6Yhynj1nQQUgvP++EnE745BSJ9lEhgb6ZhPg=","OU53allMwMJ9AejWz30KQ5BOqxr97XKtvpFFR+Qziow=","P3A25XFLzWY3XID0zD77skNUOWsB7y1RVLHfdwvCZw8=","P9MVZbdIxLuF0xAx6YU1fCanF+XGK6k7MSBV4UyEqyo=","PEu8YNdOaJMFRHycIcxy9U9v+l3B/fXh0PmdoPaS0gQ=","PWJ3EmFatRd9uXrDDqywPB4E51VnFq979rPkURqxs8g=","Ps/hmkjhegLTgvU4qYPtVT0j6DPSiti/rtDSRMBD8E8=","QLntvIMxs4iGGf5CYNzDUUY0c8lqlVELH+Ii2AS6qAM=","QVawo+019dR9DRuavgsZLY2zFRrAEsVnxzUhOVkkl3o=","QcKwNl736WddMUX+H0oboK/ZZtHf7ea1RVMkm9x7RLo=","R1P2UEomaLtLQgwgs7jdIo2Fe9O7JvbdWKb2GkeRfI8=","SIGwdedy99ONJCBgdyWp7kVnpsO6WmIi+iOPNyiMUtU=","SviPibTO2l1QR5GD+6R79L9o/Ec+0QocBrPUd4TPMTo=","TXmu1W2TsuimL/jFJYQ9y8v1kdfIh5zDE3LpqDhX3VU=","TnClA2QBnGoFobuXNnoMraNRu2zh0Gb8tSRVGdGz5iE=","Ty5isavGDKy+HG2mq6gqa3ZWD6on8NF3zhIQk16qGjM=","U4gGvehgPXKqZVR8QEiOUSYC1HMqcrrnmCA5lckLOcg=","UA2Oa61p4TnZWD/cl3vVihsKKordURR1neZl/Ea8jyY=","UBmr4mWt7ww6/vZItJ8Rg3OaBr9a74jqvA9Z98g3tT0=","UnPxEXMl/gfVbshoDqCwjcPOvw/LLCmTz/1WZlRg9qI=","Uw1McqOFfNK+B28LMDRldU39TB3chfuDBvZYqNJ2Kvw=","VI+5kf0b1mvdkIukww42H8FeWqKjJHOy1IFDlngGkuM=","VOUdc/RhOL3/rR9ZgWUDmvMIa1qAJXnTysg6oJz6uUU=","VPhX11dVGg+25RU5vhV0lmdwQVzRNQwHa6asdH9R5kM=","VgKq6wWbfxBhooDZjLnT0dEMhbZrxZHrhkKPnOWMbVU=","W8OVnxEYy+h74b5josEChd7IwewdfvEsqHdFyOFlQ6w=","XO+BtQv0ELyDFXW9ZHa/I5USt5G0033VvJ9vP6tGRu0=","Xd1wFpcZbcmbPXm8USv3yBbo5jWQVGZyDoHvLkIyE1M=","Xo+fN2nhcIWR3ZiHM6Gj55V08JJ2RjJPgfA+Odw6eHg=","Y0Jc6k56exoJ6ejwrV12pX/TPdAxoTDVkOmpF78kTYY=","YiD3azNpQ48qW/B20lAhCUIHky0r5VpsgIwVGh2ywZY=","Yo9EtQWKKRq9th4AJBwBr3o3P0WXuYZfKaADI3/L15U=","Yp4dIgnn65dLW3/vBdVseSGsyv1vPaUcCM0plbOeGsw=","Z6aOLjB6riRRjP2FQzUHA1qedld/DEP5aFVBJ0qJVgM=","ZAKXJHMUZ6yr0zhCmqgSNxmJ1D4EaLXc/5GyV93h70s=","Zph8x+d8ZF3/gL8Me/ybP107PGno8EntkkFOCruNGmI=","a3X27xLM88Uk9VYqM99u1HQej7BCnEclJy0ZHT15fAM=","aFaSMLGnZWVPYrLJich+I4tWz6P87H/HlvNtDr6jr0U=","aXBhdwneoF1CodSOljqaJbU9UzmNnYIYGyZ+tblSxk8=","aguLauTbQmiA1+0A3SgLpT68A+B1MwYLTK6yOrqfIm0=","axanHnkDEtdb3O77rPLQ3kYEuWdRgtjmtH8fbQAlrCM=","baX2WOMjbHitP0yxfYMEYHvzKZfFuMIBK6OhoYUgt/w=","blDi1UJwYCHt6oqXCuIWFZUWkgH70mTu67pVQikW5rg=","cInoMhBaveFFlWQr971GIEYZs1qi1f1qqSv7v1IruLs=","cOflovNKZ0QaQf9PfQ0wSqr0VZX3jF60XU17xPBeMi4=","cPzsG6PFSY5PBaTNQzwgKyqImTyYcZEEQ/8xxD+fLgU=","cu4vYJ+fBH9qqoeMEHSR3YONoIBhYbjfSoXpc57n5cs=","dEOIZyguTr9OU9AGYDkzmC+B7XSxMtvafLl9pB8Apos=","dQ7fuHkkF0vdx/snGAkzANV5WoStSHMMJckYytTehW8=","dZu13QgKcSyhAiXs9RY/4E/pg/9HTKIkO0++iKYZAls=","da3rwUZsAYMd+7Y0kdo8nmMZ+RXyBzSbOQNr3IFBZ5c=","dt+9+lu3B9oAH1sEavukwTQFau4RaN0NUNLusfSJ4As=","dwtHClijtV8MXkFtTLo7KGOYDvonOjgFIm0iK6c4lg8=","e8NbqeZ/L2nyRLM13u+pg9qIo6auHTSSG3jk4w+szT8=","f9KWyxiu/dSFgiu6sUgedlLd82JSkKelPpZCzU2W4fU=","fhTOfyQN6bdSa94uhfYcC4+U8UYx1IUVg5l4dsN0T84=","fsqdXU5rDenYV/r++eXYn6dScB3lD1OMTTvBhtgnQxg=","g8HIJJUS/SfBUj2fYzW6I/lmNCCJDA0z7HCmyJujPdk=","g9k8UQiZNEE7n9VPIRe7BIjf/3hGBScg0SX/yi6qYkw=","gSme8QsePxWUkenD7NvVNLea7RLKiCDHENPl9kk568c=","h7vALfRba1dAH1/8chzWrRwXWP3gSc3n2mD4SY7QdGk=","hOIwxha5QdDCZm7ZqPJvZl8HgZXoIb+39dBG4QJqGYI=","iorQf3SQYNotywKTs2w81AXViYvfeWqJfhQuJ3Zfuqw=","j9ebrD8m6f96d7RjjHhsxTjfk8fTmiPqIWbHftlrGLc=","jAa6AiMyyneL1tZNkYY1gkuz4gNK/PeOaKJxHyOmp2M=","jbLAGwM4t1OrZ9VwsKiSOOBUQcFTF7MRnWFZQyt1NyM=","kWOc77C3y/3uDuML+7izTijA6MinWY3618aov1ix/3I=","l6TDpNRecUf/BT6JsHFxAlLGqRGmDaAh/+ueIB2Oc2M=","lUKHRDFEeKRh7whm6XSsgVXmkzX6thNH5bfeg94Kk8I=","m5tqmNmoHRo6wx7ioC8z2NzuiG3I7OJzmet8n3UKIO4=","m92HwAL2qsTrefk2XUs+QotHYHToPq9ChvUlaZMHHh4=","mM84FF2/9R91IfsZE/kVTsWHWgF7na4MUS4Xgy+QEC8=","mdyboJjrhn6jcJBAEttAvLA9cagO6V5iFUXA+weMuUM=","mmr1mdg8jSzDFMWMAg6AqW3gsn2/yQR8u50Bu8EIfJ8=","nMbJK9jk/0bRIz6QsVVFpk9SVrUVRSP3Hf1dKrefD9Q=","o2HyiaiMxfnPsRSxv4K8IW4RyeqKi7WlUWeUzHlEXnI=","oZeJPvCc19pUepsqygi+ccIlB+tm3mgVLY9Yy0yfMnw=","ofiD+jPnqkS9HRXhoNpHJNsNYYhaDtW/jH7j08xILNQ=","p55lRhdcbC/ibjXkRnn9AtGiIBhraB1zqORVqIaeP3M=","p8Tn3gm8qAPf3Zh9dW/yUaQHARsu1Q85DPiqe20862U=","pFndCM4DrHhpy5HS+sWNA+TxAuogfburjJ1MknySt/o=","qJ2iqKONdsxyPyKPk5gEm+j5IAyP/5kQaOTk9un2v4Y=","qOGve13Hv/jFcAma78bgCB7t1pWl4kppsS82nTSQ/48=","qo1tIRQANQnx1lOd+DJqAQ0DLBeoNnFTmAyRlk9CEi0=","te21oggrHc7owQvk8zE7DyqwDUHt/BhspjaF6956OHY=","ttqr1Kd39XFkhPaYCrtxJS9TYAYRr7PY4TS7kWCDtDw=","u9Cid6nW/ENpgz8NhiW5bIxbSERhbS2YLtajJf05UZI=","uLtlaBVSRTSXKUpwpqB4iIXVyOo7FJrKytfJ7G4RIWQ=","uYuK9hVQ50xudVsSTRr3LYohur4Ip6/wGvAeuqFxxEo=","ukAAWo/EOOtUg4t3uvWJb4xIMmZr4rxR/vwKnf4rA7c=","vT1voKLgvSsa2Xq3mNhKOj4rpPPKE92EiDasTB6qlIw=","vUmfWW2gwjpP6c5LY6/srKGY/UBwEJIXJdFO7f7CZY4=","vVGl2/w0K5ZbrS1EvDChir2wyzQhlDx4TICGygn/Eqg=","vh6ORCVqXld9GRsD8rXVY3LufS6CbcEZCP1nILKdWDM=","w0w1uAUmLFsOhX61WwneJFSV/eGljBEvasXYH/7A/gU=","w2vrIMJsomB9GEPFLc3Nz/9I0vNn5akntAB+d0JZTME=","w5VY/SreZ8yOavxJQaacKXuNdK3aXh/93J9/m6+55rw=","wHthWJKT5OPgLkyYG/bUiMD1SeXPD+nsQcckGq302pE=","xmQ9XfKClsW9HxPdMoT9a0Q93FanFvPh7NV+PRvPUhc=","yG4o9q4urixNF0+yYinFHhM/5+gUaAB8/ha0Towu4Gs=","zcaTDojqHQd1V8Y83Cgc5TzgCX/z5FvtY5ig8tZ3y+I=","zurqOiFctaMG/n7dWS1m5rWa7NMPy73DVoxjxihZK3s="],"set":["GXW1HKJUQ/zIlw3/pk1G3ELyIE9PseI6C0dglPc6nBw=","ZjFYuTqwi8TbkQaCyd6XJ05VDVDNnnXrP2k5wcTYuEc=","v396fqK51SaTGoqRygWTNsz4cgASLIFdvHN9vStynq0="]}</script>
 <script>
 // ===================== STORAGE KEY（複製新版本時改這一行）=====================
 const STORAGE_KEY = 'jolS20261128';
@@ -3978,9 +3862,13 @@ function calcHitRate(myHit, bBlock, C) {
   return Math.min(1, Math.max(0, C.aHit + C.bHit * delta / denom));
 }
 
-function calcElemDmg(elemAtk, bElemRes, ignoreElem, C) {
+function calcElemPenetration(bElemRes, ignoreElem, C) {
   const delta = Math.max(0, bElemRes - ignoreElem);      // Δ抗性，下限 0
-  return C.k3 * elemAtk * C.aElem / (delta + C.aElem);
+  return C.aElem / (delta + C.aElem);
+}
+
+function calcElemDmg(elemAtk, bElemRes, ignoreElem, C) {
+  return C.k3 * elemAtk * calcElemPenetration(bElemRes, ignoreElem, C);
 }
 
 // PVE 攻克傷害
@@ -4032,7 +3920,7 @@ function calcPVEExpected(params) {
                   + base * 0.5 * (1 - hitRate)) * bonus;
 
   const elemPct = base > 0 ? elemDmg / base : 0;
-  const elemPen = C.aElem / (Math.max(0, bElemRes - ignoreElem) + C.aElem);
+  const elemPen = calcElemPenetration(bElemRes, ignoreElem, C);
   return { qiRem, pen, critRate, hitRate, elemDmg, breachDmg, base, elemPct, elemPen, expected };
 }
 
@@ -4060,7 +3948,7 @@ function calcPVPSideExpected(attParams, defParams, C = PVP_CONST) {
                   + base * 0.5 * (1 - hitRate)) * bonus;
 
   const elemPct = base > 0 ? elemDmg / base : 0;
-  const elemPen = C.aElem / (Math.max(0, bElemRes - ignoreElem) + C.aElem);
+  const elemPen = calcElemPenetration(bElemRes, ignoreElem, C);
   return { qiRem, pen, critRate, hitRate, elemDmg, breachDmg, base, elemPct, elemPen, expected };
 }
 
@@ -4341,6 +4229,130 @@ function toggleSeasonStats(button) {
   button.setAttribute('aria-expanded', String(!row.hidden));
 }
 
+// 曲線與面板共用公式。橫軸統一取攻方減守方，負差值等同仍有防禦或抗性。
+const QUICK_RATE_METRICS = [
+  { id: 'crit', name: '會心率', own: '會心', enemy: '會抗', axis: [-5000, 10000, 5000], rate: (d, c) => calcCritRate(d, 0, c) },
+  { id: 'hit', name: '命中率', own: '命中', enemy: '格擋', axis: [-3000, 2000, 1000], rate: (d, c) => calcHitRate(d, 0, c) },
+  { id: 'elem', name: '元素穿透率', own: '忽視', enemy: '元抗', axis: [-5000, 0, 1000], rate: (d, c) => calcElemPenetration(0, d, c) },
+  { id: 'def', name: '防禦穿透率', own: '破防', enemy: '防禦', axis: [-30000, 0, 10000], rate: (d, c) => calcPenetration(0, d, c) },
+];
+const QUICK_RATE_STORAGE = STORAGE_KEY + '_quick_rates';
+
+function renderQuickRates() {
+  const inputs = document.getElementById('quick-rate-inputs');
+  if (!inputs.children.length) {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(QUICK_RATE_STORAGE)); } catch {}
+    document.getElementById('quick-rate-mode').value = saved?.mode === 'pve' ? 'pve' : 'pvp';
+    inputs.innerHTML = QUICK_RATE_METRICS.map(({id, name, own, enemy}) => {
+      const field = (side, label) => `<div class="field"><label for="qr-${id}-${side}">${label}</label>
+        <input type="number" id="qr-${id}-${side}" min="0" max="${Number.MAX_SAFE_INTEGER}" step="any" placeholder="未填"></div>`;
+      return `<section class="section"><div class="section-body">
+        <div class="quick-rate-heading"><h3>${name}</h3><button class="db-btn" type="button" aria-label="清空${name}" onclick="clearQuickRate('${id}')">清空</button></div>
+        <output id="qr-${id}-value" for="qr-${id}-own qr-${id}-enemy" aria-label="${name}">—</output>
+        <div class="quick-rate-pair">${field('own', '我方' + own)}${field('enemy', '敵方' + enemy)}</div>
+      </div></section>`;
+    }).join('');
+    document.getElementById('quick-rate-charts').innerHTML = QUICK_RATE_METRICS.map(({id, name}) => `
+      <figure class="section">
+        <figcaption class="quick-rate-caption"><strong>${name}</strong>
+          <label class="quick-rate-adjust" for="qr-${id}-adjust">增減點數
+            <input type="number" id="qr-${id}-adjust" aria-label="${name}增減點數" step="any" placeholder="例如 −500">
+          </label>
+        </figcaption>
+        <div class="quick-rate-comparison" id="qr-${id}-comparison" aria-live="polite"></div>
+        <div id="qr-${id}-plot"></div>
+      </figure>`).join('');
+    for (const {id} of QUICK_RATE_METRICS) {
+      for (const side of ['own', 'enemy', 'adjust']) {
+        document.getElementById(`qr-${id}-${side}`).value = saved?.[id]?.[side] ?? '';
+      }
+    }
+  }
+  updateQuickRates(false);
+}
+
+function clearQuickRate(id) {
+  const own = document.getElementById(`qr-${id}-own`);
+  own.value = '';
+  document.getElementById(`qr-${id}-enemy`).value = '';
+  document.getElementById(`qr-${id}-adjust`).value = '';
+  updateQuickRates();
+  own.focus();
+}
+
+function updateQuickRates(save = true) {
+  const mode = document.getElementById('quick-rate-mode').value;
+  const coefficients = mode === 'pve' ? PVE_CONST : PVP_CONST;
+  const snapshot = { mode };
+  for (const metric of QUICK_RATE_METRICS) {
+    const own = document.getElementById(`qr-${metric.id}-own`);
+    const enemy = document.getElementById(`qr-${metric.id}-enemy`);
+    const adjust = document.getElementById(`qr-${metric.id}-adjust`);
+    snapshot[metric.id] = { own: own.value, enemy: enemy.value, adjust: adjust.value };
+    const complete = own.value !== '' && enemy.value !== '' && own.validity.valid && enemy.validity.valid;
+    const delta = complete ? own.valueAsNumber - enemy.valueAsNumber : null;
+    const rate = complete ? metric.rate(delta, coefficients) : NaN;
+    document.getElementById(`qr-${metric.id}-value`).value = Number.isFinite(rate) ? pct(rate * 100) : '—';
+    const next = complete && adjust.value !== '' && adjust.validity.valid
+      ? metric.rate(delta + adjust.valueAsNumber, coefficients) : NaN;
+    const comparison = document.getElementById(`qr-${metric.id}-comparison`);
+    const description = delta === null ? '' : `差值 ${delta.toLocaleString('zh-TW', {signDisplay: 'exceptZero'})}${!quickRateInRange(metric, delta) ? '（圖外）' : ''}`;
+    let change = '';
+    if (Number.isFinite(rate) && Number.isFinite(next)) {
+      const pp = (next - rate) * 100;
+      const relative = rate > 0 ? `，相對 ${signedGainPercent((next - rate) / rate * 100)}` : '';
+      change = `調整後 ${pct(next * 100)}（${pp > 0 ? '+' : ''}${pp.toFixed(2)} 個百分點${relative}）`;
+    }
+    comparison.textContent = [description, change].filter(Boolean).join(' · ');
+    document.getElementById(`qr-${metric.id}-plot`).innerHTML = quickRateChart(metric, coefficients, delta);
+  }
+  if (save) document.getElementById('quick-rate-save-error').hidden = trySetItem(QUICK_RATE_STORAGE, JSON.stringify(snapshot));
+}
+
+function quickRateInRange(metric, delta) {
+  return delta !== null && delta >= metric.axis[0] && delta <= metric.axis[1];
+}
+
+function quickRateChart(metric, coefficients, delta) {
+  const [left, right, step] = metric.axis;
+  const visible = quickRateInRange(metric, delta);
+  const x = d => 49 + (d - left) / (right - left) * 415;
+  const samples = Array.from({length: 201}, (_, i) => left + (right - left) * i / 200);
+  samples.push(0);
+  if (visible) samples.push(delta);
+  const points = samples.sort((a, b) => a - b).map(d => ({ d, rate: metric.rate(d, coefficients) }));
+  const values = points.map(p => p.rate).filter(Number.isFinite);
+  const bottom = Math.floor(Math.min(0, ...values) * 4) / 4;
+  const top = Math.ceil(Math.max(1, ...values) * 4) / 4;
+  const y = rate => 248 - (rate - bottom) / (top - bottom) * 230;
+  const grid = [];
+  for (let i = 0; i <= 4; i++) {
+    const v = bottom + (top - bottom) * i / 4;
+    grid.push(`<line class="quick-rate-gridline" x1="49" x2="464" y1="${y(v)}" y2="${y(v)}"/>
+      <text x="43" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`);
+  }
+  for (let d = left; d <= right; d += step) {
+    const label = d.toLocaleString('zh-TW', { signDisplay: 'exceptZero' });
+    grid.push(`<line class="${d === 0 ? 'quick-rate-zero' : 'quick-rate-gridline'}" x1="${x(d)}" x2="${x(d)}" y1="18" y2="248"/>
+      <text x="${x(d)}" y="267" text-anchor="middle">${label}</text>`);
+  }
+  let path = '', move = true;
+  for (const p of points) {
+    if (!Number.isFinite(p.rate)) { move = true; continue; }
+    path += `${move ? 'M' : 'L'}${x(p.d).toFixed(2)},${y(p.rate).toFixed(2)} `;
+    move = false;
+  }
+  const rate = delta === null ? NaN : metric.rate(delta, coefficients);
+  const mark = visible && Number.isFinite(rate) ? `<circle class="quick-rate-dot" cx="${x(delta)}" cy="${y(rate)}" r="5"/>` : '';
+  const difference = delta === null ? '' : `差值 ${delta > 0 ? '+' : ''}${delta.toLocaleString('zh-TW')}`;
+  const axis = metric.own + ' − ' + metric.enemy;
+  return `<svg viewBox="0 0 496 296" role="img" aria-label="${metric.name}曲線，橫軸${axis}。 ${difference}">
+      ${grid.join('')}<path class="quick-rate-line" d="${path}"/>${mark}
+      <text x="256" y="288" text-anchor="middle">${axis}</text>
+    </svg>`;
+}
+
 function switchTab(tab, evt) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -4352,6 +4364,7 @@ function switchTab(tab, evt) {
   revealActiveTab(activeBtn);
   if (tab === 'template') renderTemplatePage();
   if (tab === 'neigong') calcNeigong();
+  if (tab === 'quick-rates') renderQuickRates();
   if (tab === 'ng-season-reference') renderSeasonReference();
   if (typeof checkAllFieldRanges === 'function') checkAllFieldRanges(document.getElementById('tab-' + tab));
   if (tab === 'template-compare') renderTemplateComparePage();
@@ -11250,6 +11263,43 @@ function importSeasonBatch(type, markerSuffix, entries) {
   if (!trySetItem(marker, '1')) alertStorageFull(label + '匯入紀錄');
 }
 
+// 公開版第一次更新時只移除和舊版預載內容完全相同、也沒有被引用的資料。
+async function retirePublicInventory(fingerprints) {
+  const marker = STORAGE_KEY + '_public_gear_only_v1';
+  if (localStorage.getItem(marker)) return;
+  const keys = Object.keys(localStorage).filter(k => k.startsWith(STORAGE_KEY + '_'));
+  const keepReferences = keys.filter(k => !k.includes('_db_') && !k.includes('backup'))
+    .map(k => localStorage.getItem(k));
+  const writes = [];
+  try {
+    for (const type of ['ng', 'set']) {
+      if (!keys.some(k => k.startsWith(STORAGE_KEY + '_' + type + '_import_'))) continue;
+      const key = STORAGE_KEY + '_db_' + type;
+      const before = localStorage.getItem(key);
+      const entries = JSON.parse(before) || [];
+      const originals = new Set(fingerprints[type]);
+      const stock = await Promise.all(entries.map(async entry => {
+        const bytes = new TextEncoder().encode(JSON.stringify(entry));
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        return originals.has(btoa(String.fromCharCode(...new Uint8Array(hash))));
+      }));
+      for (const [i, entry] of entries.entries()) {
+        if (!stock[i]) keepReferences.push(JSON.stringify(entry.data));
+      }
+      writes.push({ key, before, entries, stock });
+    }
+    keepReferences.push(localStorage.getItem(STORAGE_KEY + '_db_gear'));
+    if (writes.some(w => localStorage.getItem(w.key) !== w.before)) return;
+    for (const { key, entries, stock } of writes) {
+      const keep = entries.filter((e, i) => !stock[i] || keepReferences.some(ref => ref?.includes(JSON.stringify(e.name))));
+      if (keep.length !== entries.length && !trySetItem(key, JSON.stringify(keep))) return;
+    }
+    trySetItem(marker, '1');
+  } catch (error) {
+    console.warn('保留無法核對的舊版資料庫', error);
+  }
+}
+
 // 2026-11-30 使用者提供的新賽年核心固定值，直接加進詞條：熔甲 +2000 破防、灼鋒 +1200 攻擊（新舊版都加）、梵鈴訣 +1200 全技能增強。
 // 淬鋒鏑、斬焰訣、楚狂、擒丹火等舊核心名稱不加。11/30 以前內嵌的資料沒有這些值，開頁時只補一次；之後新增的資料要直接含在 values 裡。
 const SEASON_CORE_FIXED_VALUES = { 熔甲: { breakdef: 2000 }, 灼鋒: { atk: 1200 }, 梵鈴訣: { skillenh: 1200 } };
@@ -13969,6 +14019,12 @@ function checkAllFieldRanges(root) {
 
 // ===================== INIT =====================
 window.onload = function() {
+  const retired = document.getElementById('public-retired-defaults');
+  if (retired?.textContent) return retirePublicInventory(JSON.parse(retired.textContent)).then(initializeCalculator);
+  initializeCalculator();
+};
+
+function initializeCalculator() {
   document.addEventListener('click', event => {
     document.querySelectorAll('.tplcmp-multi[open]').forEach(menu => {
       if (!menu.contains(event.target)) menu.removeAttribute('open');
@@ -13983,42 +14039,6 @@ window.onload = function() {
   // 11/30 掃描 20261130_0144/004：135 吸星戒（獨珍，破盾依使用者指定登 1125）
   importSeasonBatch('gear', 'gear_import_20261130_xixing', () => JSON.parse(document.getElementById('season-gear-20261130').textContent));
   importSeasonBatch('gear', 'gear_import_20261207_qianfan', () => JSON.parse(document.getElementById('season-gear-20261207').textContent));
-  if (!initSeasonNgInventory()) return;
-  // 11/30 掃描 20261130_0051／0144：木灼鋒、逢虛各一、木破霄摧星三顆。
-  importSeasonBatch('ng', 'ng_import_20261130_5', () => JSON.parse(document.getElementById('season-ng-20261130').textContent));
-  // 內嵌的內功都補進來之後，才補核心固定值與改名，新開的瀏覽器也一樣
-  if (!applySeasonNgFixes20261130()) return;
-  if (!applySeasonNgFixes20261130b()) return;
-  importSeasonBatch('ng', 'ng_import_20261201', () => JSON.parse(document.getElementById('season-ng-20261201').textContent));
-  importSeasonBatch('ng', 'ng_import_20261202', () => JSON.parse(document.getElementById('season-ng-20261202').textContent));
-  importSeasonBatch('set', 'set_import_31_average', () => [seasonAverageSet()]);
-  // 11/29 面板 026、026-2：技能增強只取固定值，傷害減免 6% 不計入。
-  importSeasonBatch('set', 'set_import_1129_pvp', () => [{
-    name: '1129-PVP套',
-    data: normalizeSetData({
-      atk: (20835 + 23480) / 2, skillEnh: 750, hit: 6242, crit: 8666, critDmg: 1.63,
-      breakShield: 1954, elemAtk: 6016, elemBonus: 0, ignoreElem: 4039, breakDef: 18690,
-      styleOver: 15698, stylePct: 20.7, techOver: 2431, hp: 843822, bDef: 28409,
-      bBlock: 5117, bCritRes: 5759, bQiShield: 10207, bElemRes: 6417,
-      bStyleRes: 15780, styleResPct: 36.1
-    }),
-    meta: { category: 'set_build', slot: null, tags: null }
-  }]);
-  // 11/30 對手圖 005、006：各取一半，防禦、格擋、抗會心的內外功也各半。
-  importSeasonBatch('set', 'set_import_1130_pvp_opponent', () => [{
-    name: '1130 PVP對手套裝',
-    data: normalizeSetData({
-      atk: (27347 + 28350) / 2, skillEnh: 750, hit: (8031 + 6353) / 2,
-      crit: (11509 + 8148) / 2, critDmg: 1.58, breakShield: 2628,
-      elemAtk: (8772 + 5594) / 2, ignoreElem: (3853 + 4191) / 2, breakDef: (16396 + 17180) / 2,
-      styleOver: (20713 + 18886) / 2, stylePct: 16.9, techOver: 2431,
-      hp: (907063 + 828993) / 2, bDef: (31008 + 31882 + 31275 + 32079) / 4,
-      bBlock: (5319 + 5329 + 5420 + 5030) / 4, bCritRes: (7042 + 6826 + 6986 + 6413) / 4,
-      bQiShield: 9074, bElemRes: (6389 + 6597) / 2, bStyleRes: (12877 + 10173) / 2,
-      styleResPct: 34.8
-    }),
-    meta: { category: 'set_build', slot: null, tags: null }
-  }]);
   loadSavedSettings();
   calcXuanJi();
   renderBaseAttrFormula();
@@ -14030,7 +14050,6 @@ window.onload = function() {
     document.getElementById('affix-draft-status').textContent = '未暫存';
   });
   dbLoad();
-  migrateSeasonAverageSet();
   try {
     const savedRare = JSON.parse(localStorage.getItem(`${STORAGE_KEY}_rare_ng_cores`) || '[]');
     rareNgCores = new Set(Array.isArray(savedRare) ? savedRare.filter(v => typeof v === 'string' && v) : []);
@@ -14092,7 +14111,7 @@ window.onload = function() {
   if (window.ResizeObserver) new ResizeObserver(syncTabBarHeight).observe(document.querySelector('.tab-bar'));
   window.addEventListener('resize', syncTabBarHeight);
   ['input', 'change'].forEach(type => document.addEventListener(type, event => checkFieldRange(event.target)));
-};
+}
 </script>
 </body>
 </html>
