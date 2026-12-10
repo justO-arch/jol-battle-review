@@ -1863,7 +1863,7 @@
   #profession_dps_average_table td .empty, #profession_table td .empty { text-align: center; }
   .squad-detail-toggle-cell { text-align: center; white-space: nowrap; }
   #squad_performance_table > thead > tr > th:first-child,
-  #squad_performance_table > tbody > tr:not(.squad-detail-row) > td.squad-detail-toggle-cell,
+  #squad_performance_table > tbody > tr > td.squad-detail-toggle-cell,
   .squad-floating-header-table th:first-child {
     width: 64px;
     min-width: 64px;
@@ -1873,15 +1873,10 @@
   }
   .squad-detail-row > td {
     background: var(--tk-bg-fbf7f0);
-    padding: 10px 12px;
-  }
-  .squad-detail-table {
-    width: 100%;
-    font-size: 13px;
-  }
-  .squad-detail-table th,
-  .squad-detail-table td {
     white-space: nowrap;
+  }
+  #squad_performance_table .squad-detail-row > .squad-member-job {
+    text-align: left;
   }
   .squad-selection-hint {
     align-self: center;
@@ -11373,47 +11368,26 @@ async function exportFocusPdf(options = {}) {
   }
 }
 
-function renderSquadMemberDetails(row) {
+function renderSquadMemberDetails(row, colspan) {
   const members = Array.isArray(row?.members) ? row.members : [];
-  if (!members.length) return '<div class="empty">這個小隊目前沒有成員資料。</div>';
-  return `
-    <table class="squad-detail-table">
-      <thead>
-        <tr>
-          <th>玩家</th>
-          <th>職業</th>
-          <th>擊敗</th>
-          <th>重傷</th>
-          <th>人傷</th>
-          <th>治療量</th>
-          <th>塔傷</th>
-          <th>承傷</th>
-          <th>焚骨</th>
-          <th>清泉</th>
-          <th>吃泉</th>
-          <th>化羽</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${members.map(member => `
-          <tr>
-            <td><button type="button" class="profession-player-btn squad-player-btn" data-squad-player-name="${escHtml(member.name)}">${escHtml(member.name)}</button></td>
-            <td>${jobIconHtml(member.job)}${escHtml(member.job || '-')}</td>
-            <td>${fmtNumber(member.kill)}</td>
-            <td>${fmtNumber(member.death)}</td>
-            <td>${fmtLarge(member.pvpDamage)}</td>
-            <td>${fmtLarge(member.heal)}</td>
-            <td>${fmtLarge(member.buildDamage)}</td>
-            <td>${fmtLarge(member.takenDamage)}</td>
-            <td>${fmtNumber(member.burnCount)}</td>
-            <td>${fmtNumber(member.springCount)}</td>
-            <td>${formatReceivedSpring(member.receivedSpringCount)}</td>
-            <td>${fmtNumber(member.featherCount)}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-  `;
+  if (!members.length) return `<tr><td colspan="${colspan}"><div class="empty">這個小隊目前沒有成員資料。</div></td></tr>`;
+  return members.map(member => `
+    <tr class="squad-detail-row">
+      <td class="squad-detail-toggle-cell"></td>
+      <td><button type="button" class="profession-player-btn squad-player-btn" data-squad-player-name="${escHtml(member.name)}">${escHtml(member.name)}</button></td>
+      <td colspan="2" class="squad-member-job">${jobIconHtml(member.job)}${escHtml(member.job || '-')}</td>
+      <td>${fmtNumber(member.kill)}</td>
+      <td>${fmtNumber(member.death)}</td>
+      <td>${fmtLarge(member.pvpDamage)}</td>
+      <td>${fmtLarge(member.heal)}</td>
+      <td>${fmtLarge(member.buildDamage)}</td>
+      <td>${fmtLarge(member.takenDamage)}</td>
+      <td>${fmtNumber(member.burnCount)}</td>
+      <td>${fmtNumber(member.springCount)}</td>
+      <td>${formatReceivedSpring(member.receivedSpringCount)}</td>
+      <td>${fmtNumber(member.featherCount)}</td>
+    </tr>
+  `).join('');
 }
 
 const SQUAD_GROUP_ORDER = ['attack', 'bodyguard', 'defense', 'unknown'];
@@ -11495,7 +11469,7 @@ function renderSquadPerformanceTable() {
     const canExpandDetails = singleBattle || !!row.sameMembersAcrossBattles;
     const detailOpen = canExpandDetails && squadOpenDetailKeys.has(row.key);
     const detailCell = canExpandDetails
-      ? `<button type="button" class="btn-ghost squad-detail-toggle" data-squad-key="${escHtml(row.key)}">${detailOpen ? '收合' : '展開'}</button>`
+      ? `<button type="button" class="btn-ghost squad-detail-toggle" data-squad-key="${escHtml(row.key)}" aria-expanded="${detailOpen}">${detailOpen ? '收合' : '展開'}</button>`
       : '<span class="subtle">跨場</span>';
     const mainRow = `
       <tr>
@@ -11515,10 +11489,7 @@ function renderSquadPerformanceTable() {
         <td>${fmtNumber(row.featherCount)}</td>
       </tr>
     `;
-    const detailRow = detailOpen
-      ? `<tr class="squad-detail-row"><td colspan="${colspan}">${renderSquadMemberDetails(row)}</td></tr>`
-      : '';
-    return mainRow + detailRow;
+    return detailOpen ? mainRow + renderSquadMemberDetails(row, colspan) : mainRow;
   };
   body.innerHTML = SQUAD_GROUP_ORDER.map(groupType => {
     const groupRows = rows.filter(row => squadDominantGroup(row) === groupType);
