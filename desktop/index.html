@@ -5607,7 +5607,6 @@ const PROFESSION_TABLE_COLUMNS = [
   { label: '平均焚骨', key: 'avgBurn' },
   { label: '平均清泉', key: 'avgSpring' },
   { label: '平均化羽', key: 'avgSave' },
-  { label: '建議覆盤次數', key: 'reviewSuggestCount' },
 ];
 // 化羽與清泉在戰報是同一欄，淨奶是治療減承傷；不是該職業的數值沒有意義（DPS 的淨奶會是負的），和 PDF 一樣顯示「-」（2026-10-21）
 const PROFESSION_JOB_ONLY_COLUMNS = { avgHeal: '素問', avgNetHeal: '素問', avgSave: '素問', avgBurn: '九靈', avgSpring: '潮光' };
@@ -5617,7 +5616,8 @@ function professionColumnApplies(key, job) {
 function professionJobOnlyValue(row, key, format) {
   return professionColumnApplies(key, row.job) ? format(row[key]) : '-';
 }
-// 玩家象限圖：每個點是玩家統計表的一列（同一份 professionRows），X、Y 軸可選表格的數值欄位
+// 玩家象限除了表格的數值欄，也可選建議覆盤次數當座標軸。
+const PLAYER_QUADRANT_COLUMNS = [...PROFESSION_TABLE_COLUMNS, { label: '建議覆盤次數', key: 'reviewSuggestCount' }];
 const PLAYER_QUADRANT_NON_AXIS_KEYS = ['name', 'job', 'dominantGroupType', 'wins'];
 // 預設看重傷對擊殺：重傷軸反過來，右上角就是重傷少、擊殺多（使用者決定，2026-10-22）
 const PLAYER_QUADRANT_DEFAULT_AXES = { x: 'avgDeath', y: 'avgKill' };
@@ -5800,7 +5800,7 @@ function renderImportNote() {
 }
 
 let playerJobFilterName = '';
-let professionTableSort = { field: 'reviewSuggestCount', order: 'desc' };
+let professionTableSort = { field: 'battles', order: 'desc' };
 let dpsProfessionTableSort = { field: 'avgBuildDamage', order: 'desc' };
 let squadOpenDetailKeys = new Set();
 let currentPlayerLookupContext = null;
@@ -6421,7 +6421,7 @@ function collectUiState() {
     professionOpponentFilter: document.getElementById('profession_opponent_filter')?.value || 'all',
     professionAnalyzeOpponent: !!document.getElementById('profession_analyze_opponent')?.checked,
     professionGroup: document.getElementById('profession_group_filter')?.value || 'all',
-    professionSortField: professionTableSort.field || 'reviewSuggestCount',
+    professionSortField: professionTableSort.field,
     professionSortOrder: professionTableSort.order || 'desc',
     professionBattleIds: selectedBattleIds('profession_battle_select'),
     quadrantOwnTeamFilter: document.getElementById('quadrant_own_team_filter')?.value || 'all',
@@ -6475,11 +6475,11 @@ function restoreUiState(uiState = {}) {
     y: uiState.quadrantAxisY || PLAYER_QUADRANT_DEFAULT_AXES.y,
   };
   playerQuadrantCenter = uiState.quadrantCenter === 'median' ? 'median' : 'mean';
-  const restoredSortField = uiState.professionSortField || professionTableSort.field || 'reviewSuggestCount';
+  const restoredSortField = uiState.professionSortField || professionTableSort.field;
   const restoredSortColumn = PROFESSION_TABLE_COLUMNS.find(column => column.key === restoredSortField);
   professionTableSort = {
-    field: restoredSortColumn ? restoredSortField : 'reviewSuggestCount',
-    order: uiState.professionSortOrder === 'asc' ? 'asc' : 'desc',
+    field: restoredSortColumn ? restoredSortField : 'battles',
+    order: restoredSortColumn && uiState.professionSortOrder === 'asc' ? 'asc' : 'desc',
   };
   if (document.getElementById('matchup_weak_pct')) document.getElementById('matchup_weak_pct').value = uiState.matchupWeakPct || '10';
   if (document.getElementById('matchup_roster_bottom_pct')) document.getElementById('matchup_roster_bottom_pct').value = uiState.matchupRosterBottomPct || '20';
@@ -9203,7 +9203,7 @@ function professionRows(options = {}) {
   const job = document.getElementById('quadrant_job_filter').value;
   const groupType = document.getElementById('quadrant_group_filter').value;
   const minBattles = options.ignoreMinBattles ? 1 : Number(document.getElementById('quadrant_min_battles').value || 1);
-  const sortField = professionTableSort.field || 'reviewSuggestCount';
+  const sortField = professionTableSort.field;
   const sortOrder = professionTableSort.order || 'desc';
   const battleIds = options.battleIds || selectedProfessionBattleIds('quadrant');
   return aggregateProfessionPlayers(battleIds, 'quadrant')
@@ -9562,7 +9562,7 @@ function professionNameWithBreaks(name) {
 function renderProfessionTableHeader() {
   const row = document.getElementById('profession_header_row');
   if (!row) return;
-  const sortField = professionTableSort.field || 'reviewSuggestCount';
+  const sortField = professionTableSort.field;
   const sortOrder = professionTableSort.order || 'desc';
   row.innerHTML = PROFESSION_TABLE_COLUMNS.map(column => {
     if (!column.key) return `<th>${escHtml(column.label)}</th>`;
@@ -10802,7 +10802,7 @@ function currentProfessionExportContext() {
   const job = document.getElementById('quadrant_job_filter')?.value || 'all';
   const groupType = document.getElementById('quadrant_group_filter')?.value || 'all';
   const minBattles = Number(document.getElementById('quadrant_min_battles')?.value || 1);
-  const sortField = professionTableSort.field || 'reviewSuggestCount';
+  const sortField = professionTableSort.field;
   const sortOrder = professionTableSort.order || 'desc';
   const battleIds = selectedProfessionBattleIds('quadrant');
   return {
@@ -11080,7 +11080,6 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'avgNetHeal', label: '淨奶', render: row => row.job === '素問' ? fmtLarge(row.avgNetHeal) : '-' },
     { key: 'avgSpecial', label: '焚骨/清泉', render: row => dpsSpecialAverageLabel(row) },
     { key: 'avgSave', label: '化羽', render: row => row.job === '素問' ? fmtAvg(row.avgSave) : '-' },
-    { key: 'reviewSuggestCount', label: '宜覆盤', render: row => fmtNumber(row.reviewSuggestCount) },
   ];
   const nonSuwen = [
     { key: 'avgKill', label: '擊敗', render: row => fmtAvg(row.avgKill) },
@@ -11094,7 +11093,6 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'avgTakenDamage', label: '承傷', render: row => fmtLarge(row.avgTakenDamage) },
     { key: 'avgTakenPerDeath', label: '承傷/重傷', render: row => fmtLarge(row.avgTakenPerDeath) },
     { key: 'avgSpecial', label: '焚骨/清泉', render: row => dpsSpecialAverageLabel(row) },
-    { key: 'reviewSuggestCount', label: '宜覆盤', render: row => fmtNumber(row.reviewSuggestCount) },
   ];
   const suwen = [
     { key: 'avgAssist', label: '助攻', render: row => fmtAvg(row.avgAssist) },
@@ -11104,7 +11102,6 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'avgHeal', label: '治療', render: row => fmtLarge(row.avgHeal) },
     { key: 'avgNetHeal', label: '淨奶', render: row => fmtLarge(row.avgNetHeal) },
     { key: 'avgSave', label: '化羽', render: row => fmtAvg(row.avgSave) },
-    { key: 'reviewSuggestCount', label: '宜覆盤', render: row => fmtNumber(row.reviewSuggestCount) },
   ];
   if (jobFilter === '素問') return [...common, ...suwen];
   if (jobFilter === '潮光') {
@@ -11668,7 +11665,6 @@ function renderProfessionPlayerTable(baseRows = professionRows()) {
       <td><span class="nowrap">${professionJobOnlyValue(row, 'avgBurn', fmtAvg)}</span></td>
       <td><span class="nowrap">${professionJobOnlyValue(row, 'avgSpring', fmtAvg)}</span></td>
       <td><span class="nowrap">${professionJobOnlyValue(row, 'avgSave', fmtAvg)}</span></td>
-      <td><span class="nowrap">${fmtNumber(row.reviewSuggestCount)}</span></td>
     </tr>
   `).join('');
   body.querySelectorAll('.profession-player-btn[data-player-name]').forEach(button => {
@@ -11692,7 +11688,7 @@ function openPlayerQuadrantRadar(name, job) {
 
 // 治療、淨奶、化羽只給素問，焚骨只給九靈，清泉只給潮光；職業選「全部」時這些欄位不能當軸
 function playerQuadrantAxisOptions(jobFilter) {
-  return PROFESSION_TABLE_COLUMNS
+  return PLAYER_QUADRANT_COLUMNS
     .filter(column => column.key && !PLAYER_QUADRANT_NON_AXIS_KEYS.includes(column.key))
     .filter(column => !PROFESSION_JOB_ONLY_COLUMNS[column.key] || PROFESSION_JOB_ONLY_COLUMNS[column.key] === jobFilter);
 }
@@ -11706,7 +11702,7 @@ function playerQuadrantEffectiveAxes(jobFilter) {
 }
 
 function playerQuadrantAxisLabel(key) {
-  return PROFESSION_TABLE_COLUMNS.find(column => column.key === key)?.label || key;
+  return PLAYER_QUADRANT_COLUMNS.find(column => column.key === key)?.label || key;
 }
 
 function playerQuadrantShortLabel(key) {
