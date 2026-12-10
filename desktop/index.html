@@ -4555,7 +4555,7 @@
                       <th>操作</th>
                       <th>塔傷</th>
                       <th>擊殺</th>
-                      <th>吃到清泉</th>
+                      <th>吃泉</th>
                       <th>重傷</th>
                     </tr>
                   </thead>
@@ -4995,7 +4995,7 @@
                       <th>承傷</th>
                       <th>焚骨</th>
                       <th>清泉</th>
-                      <th>吃到清泉</th>
+                      <th>吃泉</th>
                       <th>化羽</th>
                     </tr>
                   </thead>
@@ -5307,6 +5307,11 @@ function receivedSpringTotal(players) {
   return sum(players, 'receivedSpringCount');
 }
 
+function averageReceivedSpring(counts) {
+  const recorded = counts.filter(Number.isInteger);
+  return recorded.length ? recorded.reduce((total, count) => total + count, 0) / recorded.length : null;
+}
+
 function formatReceivedSpring(count, format = fmtNumber) {
   return count == null ? '—' : format(count);
 }
@@ -5380,11 +5385,11 @@ function renderBattleVsCard(review, actionsHtml = '') {
       <div class="vs-rows">${rows}
         ${ownReceived != null || foeReceived != null ? `<div class="vs-row">
           <span class="vs-val own">${formatReceivedSpring(ownReceived)}</span>
-          <span class="vs-label">吃到清泉（次）</span>
+          <span class="vs-label">吃泉（次）</span>
           <span class="vs-val opp">${formatReceivedSpring(foeReceived)}</span>
         </div><div class="vs-row">
           <span class="vs-val own">${ownReceived == null ? '—' : battle.players.filter(p => p.receivedSpringCount === 0).length}</span>
-          <span class="vs-label">未吃到清泉（人）</span>
+          <span class="vs-label">未吃泉（人）</span>
           <span class="vs-val opp">${foeReceived == null ? '—' : battle.opponentPlayers.filter(p => p.receivedSpringCount === 0).length}</span>
         </div>` : ''}
       </div>
@@ -5479,7 +5484,7 @@ function reviewPlayerStats(player) {
       ...(player.job === '潮光' ? [['清泉', fmtNumber(player.saveCount)]] : []),
       ...(player.job === '鐵衣' ? [['承傷/重傷', fmtLarge(player.takenPerDeath)]] : []),
     ];
-  rows.push(['吃到清泉', formatReceivedSpring(player.receivedSpringCount)]);
+  rows.push(['吃泉', formatReceivedSpring(player.receivedSpringCount)]);
   return rows.map(([label, value]) => [label, value, flagged(label)]);
 }
 
@@ -5592,7 +5597,7 @@ const PROFESSION_TABLE_COLUMNS = [
   { label: '勝/敗', key: 'wins' },
   { label: '勝率', key: 'winRate' },
   { label: '平均擊敗', key: 'avgKill' },
-  { label: '平均吃到清泉', key: 'avgReceivedSpring' },
+  { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
@@ -5624,7 +5629,7 @@ const PLAYER_QUADRANT_DEFAULT_AXES = { x: 'avgDeath', y: 'avgKill' };
 // 越少越好的軸反過來，少的在右邊或上面：重傷（使用者要求，2026-10-22）、人傷/擊殺數（2026-10-23）
 const PLAYER_QUADRANT_REVERSED_KEYS = new Set(['avgDeath', 'avgPvpPerKill']);
 const PLAYER_QUADRANT_LARGE_KEYS = new Set(['avgPvpDamage', 'avgPvpPerKill', 'avgBuildDamage', 'avgBuildPerDeath', 'avgTakenDamage', 'avgTakenPerDeath', 'avgHeal', 'avgNetHeal']);
-const PLAYER_QUADRANT_TOOLTIP_KEYS = ['avgKill', 'avgDeath', 'avgPvpDamage', 'avgBuildDamage', 'avgTakenDamage', 'avgHeal', 'avgNetHeal', 'avgSave', 'avgBurn', 'avgSpring'];
+const PLAYER_QUADRANT_TOOLTIP_KEYS = ['avgKill', 'avgReceivedSpring', 'avgDeath', 'avgPvpDamage', 'avgBuildDamage', 'avgTakenDamage', 'avgHeal', 'avgNetHeal', 'avgSave', 'avgBurn', 'avgSpring'];
 const PLAYER_QUADRANT_LABEL_LIMIT = 120;
 let playerQuadrantAxes = { ...PLAYER_QUADRANT_DEFAULT_AXES };
 // 分界線 X、Y 一起用平均數或中位數，預設平均數（使用者決定，2026-10-23；人數少時中位數常常剛好壓在某個人身上）
@@ -5637,6 +5642,7 @@ const DPS_PROFESSION_TABLE_COLUMNS = [
   { label: '場次', key: 'battles' },
   { label: '玩家數', key: 'playerCount' },
   { label: '平均擊敗', key: 'avgKill' },
+  { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
@@ -5654,6 +5660,7 @@ const IRON_PROFESSION_TABLE_COLUMNS = [
   { label: '場次', key: 'battles' },
   { label: '玩家數', key: 'playerCount' },
   { label: '平均擊敗', key: 'avgKill' },
+  { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
@@ -5669,6 +5676,7 @@ const HEALER_PROFESSION_TABLE_COLUMNS = [
   { label: '人次', key: 'entries' },
   { label: '場次', key: 'battles' },
   { label: '玩家數', key: 'playerCount' },
+  { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
   { label: '助攻/重傷', key: 'avgAssistPerDeath' },
@@ -7022,6 +7030,7 @@ function aggregateOpponentPlayers(opponentName, battleIds = null) {
           takenDamage: 0,
           heal: 0,
           saveCount: 0,
+          receivedSpringCounts: [],
           burnCount: 0,
           netHeal: 0,
         });
@@ -7036,6 +7045,7 @@ function aggregateOpponentPlayers(opponentName, battleIds = null) {
       item.takenDamage += Number(player.takenDamage || 0);
       item.heal += Number(player.heal || 0);
       item.saveCount += Number(player.saveCount || 0);
+      item.receivedSpringCounts.push(player.receivedSpringCount);
       item.burnCount += Number(player.burnCount || 0);
       item.netHeal += Number(player.netHeal || 0);
     });
@@ -7053,6 +7063,7 @@ function aggregateOpponentPlayers(opponentName, battleIds = null) {
       avgTakenPerDeath: item.takenDamage / Math.max(item.death, 1),
       avgHeal: item.heal / Math.max(battles.length, 1),
       avgSave: item.saveCount / Math.max(battles.length, 1),
+      avgReceivedSpring: averageReceivedSpring(item.receivedSpringCounts),
       avgSpring: item.saveCount / Math.max(battles.length, 1),
       avgBurn: item.burnCount / Math.max(battles.length, 1),
       avgNetHeal: item.netHeal / Math.max(battles.length, 1),
@@ -7085,6 +7096,7 @@ function aggregateTeamPlayers(teamName, battleIds = null) {
           takenDamage: 0,
           heal: 0,
           saveCount: 0,
+          receivedSpringCounts: [],
           burnCount: 0,
           netHeal: 0,
         });
@@ -7099,6 +7111,7 @@ function aggregateTeamPlayers(teamName, battleIds = null) {
       item.takenDamage += Number(player.takenDamage || 0);
       item.heal += Number(player.heal || 0);
       item.saveCount += Number(player.saveCount || 0);
+      item.receivedSpringCounts.push(player.receivedSpringCount);
       item.burnCount += Number(player.burnCount || 0);
       item.netHeal += Number(player.netHeal || 0);
     });
@@ -7116,6 +7129,7 @@ function aggregateTeamPlayers(teamName, battleIds = null) {
       avgTakenPerDeath: item.takenDamage / Math.max(item.death, 1),
       avgHeal: item.heal / Math.max(battles.length, 1),
       avgSave: item.saveCount / Math.max(battles.length, 1),
+      avgReceivedSpring: averageReceivedSpring(item.receivedSpringCounts),
       avgSpring: item.saveCount / Math.max(battles.length, 1),
       avgBurn: item.burnCount / Math.max(battles.length, 1),
       avgNetHeal: item.netHeal / Math.max(battles.length, 1),
@@ -8245,6 +8259,7 @@ function summarizeLookupHistory(item, history, groupFilter) {
     defenseCount: countGroups('defense'),
     bodyguardCount: countGroups('bodyguard'),
     avgKill: sum(sample, 'kill') / history.length,
+    avgReceivedSpring: averageReceivedSpring(sample.map(p => p.receivedSpringCount)),
     avgAssist: sum(sample, 'assist') / history.length,
     avgDeath: sum(sample, 'death') / history.length,
     avgKillPerDeath: sum(sample, 'kill') / Math.max(sum(sample, 'death'), 1),
@@ -9134,6 +9149,21 @@ function renderPlayerFocusCards(comparisons) {
   `;
 }
 
+function receivedSpringComparison(player, cohort) {
+  const values = cohort.map(row => row.avgReceivedSpring).filter(Number.isFinite);
+  const average = values.length ? values.reduce((total, value) => total + value, 0) / values.length : null;
+  return {
+    metric: { key: 'avgReceivedSpring', label: '平均吃泉', format: value => formatReceivedSpring(value, fmtAvg) },
+    playerValue: player.avgReceivedSpring,
+    average,
+    median: values.length ? median(values) : null,
+    extreme: values.length ? Math.max(...values) : null,
+    stddev: values.length ? Math.sqrt(values.reduce((total, value) => total + (value - average) ** 2, 0) / values.length) : null,
+    na: true,
+    note: player.avgReceivedSpring == null ? '無紀錄' : '次數統計',
+  };
+}
+
 function renderPlayerCompareTable(comparisons) {
   return `
     <div class="table-wrap">
@@ -9194,7 +9224,6 @@ function professionRows(options = {}) {
         : item.history.filter(h => historyMatchesPlayerGroupFilter(groupType, h.groupType));
       if (!history.length) return null;
       const sample = history.map(h => h.raw);
-      const springSamples = sample.filter(p => Number.isInteger(p.receivedSpringCount));
       const wins = history.filter(h => h.result === 'win').length;
       const losses = history.filter(h => h.result === 'loss').length;
       const attackCount = history.filter(h => h.groupType === 'attack').length;
@@ -9225,7 +9254,7 @@ function professionRows(options = {}) {
         avgTakenPerDeath: sum(sample, 'takenDamage') / Math.max(sum(sample, 'death'), 1),
         avgNetHeal: sum(sample, 'netHeal') / history.length,
         avgBurn: sum(sample, 'burnCount') / history.length,
-        avgReceivedSpring: springSamples.length ? sum(springSamples, 'receivedSpringCount') / springSamples.length : null,
+        avgReceivedSpring: averageReceivedSpring(sample.map(p => p.receivedSpringCount)),
         avgSave: sum(sample, 'saveCount') / history.length,
         avgSpring: sum(sample, 'saveCount') / history.length,
         reviewSuggestCount: history.filter(h => ['priority', 'secondary'].includes(h.raw.level)).length,
@@ -9273,6 +9302,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
     battleIds: new Set(),
     players: new Set(),
     kill: 0,
+    receivedSpringCounts: [],
     assist: 0,
     pvpDamage: 0,
     buildDamage: 0,
@@ -9291,6 +9321,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
       bucket.battleIds.add(battle.id);
       bucket.players.add(canonicalPlayerName(player.name));
       bucket.kill += Number(player.kill || 0);
+      bucket.receivedSpringCounts.push(player.receivedSpringCount);
       bucket.assist += Number(player.assist || 0);
       bucket.pvpDamage += Number(player.pvpDamage || 0);
       bucket.buildDamage += Number(player.buildDamage || 0);
@@ -9308,6 +9339,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
       battles: row.battleIds.size,
       playerCount: row.players.size,
       avgKill: row.kill / row.entries,
+      avgReceivedSpring: averageReceivedSpring(row.receivedSpringCounts),
       avgAssist: row.assist / row.entries,
       avgDeath: row.death / row.entries,
       avgKillPerDeath: row.kill / Math.max(row.death, 1),
@@ -9327,6 +9359,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
         return sortOrder === 'asc' ? diff : -diff;
       }
       const sortKey = Object.prototype.hasOwnProperty.call(a, sortField) ? sortField : 'avgBuildDamage';
+      if ((a[sortKey] == null) !== (b[sortKey] == null)) return a[sortKey] == null ? 1 : -1;
       const av = Number(a[sortKey] || 0);
       const bv = Number(b[sortKey] || 0);
       if (av !== bv) return sortOrder === 'asc' ? av - bv : bv - av;
@@ -9346,6 +9379,7 @@ function professionAverageSummaryRow(targetJob) {
     battleIds: new Set(),
     players: new Set(),
     kill: 0,
+    receivedSpringCounts: [],
     assist: 0,
     pvpDamage: 0,
     buildDamage: 0,
@@ -9365,6 +9399,7 @@ function professionAverageSummaryRow(targetJob) {
       bucket.battleIds.add(battle.id);
       bucket.players.add(canonicalPlayerName(player.name));
       bucket.kill += Number(player.kill || 0);
+      bucket.receivedSpringCounts.push(player.receivedSpringCount);
       bucket.assist += Number(player.assist || 0);
       bucket.pvpDamage += Number(player.pvpDamage || 0);
       bucket.buildDamage += Number(player.buildDamage || 0);
@@ -9383,6 +9418,7 @@ function professionAverageSummaryRow(targetJob) {
     battles: bucket.battleIds.size,
     playerCount: bucket.players.size,
     avgKill: bucket.kill / bucket.entries,
+    avgReceivedSpring: averageReceivedSpring(bucket.receivedSpringCounts),
     avgAssist: bucket.assist / bucket.entries,
     avgDeath: bucket.death / bucket.entries,
     avgKillPerDeath: bucket.kill / Math.max(bucket.death, 1),
@@ -10343,6 +10379,7 @@ function buildPlayerDetailContext(player, options = {}) {
   const cohortRows = filterPlayerCohortRows(allRows, player, cohortFilter);
   const comparisonRows = cohortRows.length ? cohortRows : [player];
   const comparisons = comparePlayerMetrics(player, comparisonRows, allRows);
+  comparisons.push(receivedSpringComparison(player, comparisonRows));
   const strictJob = !!options.strictJob || (!!options.jobFilter && options.jobFilter !== 'all');
   const roleFitScores = buildRoleFitScoresByGroup(player, roleRows, cohortFilter, strictJob);
   const focusSet = new Set(playerFocusMetrics(player));
@@ -11036,7 +11073,7 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'dominantGroupType', label: '分工', render: row => escHtml(GROUP_LABELS[row.dominantGroupType] || GROUP_LABELS.unknown) },
     { key: 'battles', label: '場數', render: row => fmtNumber(row.battles) },
     { key: 'winRate', label: '勝率', render: row => `${(row.winRate * 100).toFixed(0)}%` },
-    { key: 'avgReceivedSpring', label: '平均吃到清泉', render: row => formatReceivedSpring(row.avgReceivedSpring, fmtAvg) },
+    { key: 'avgReceivedSpring', label: '平均吃泉', render: row => formatReceivedSpring(row.avgReceivedSpring, fmtAvg) },
   ];
   const allJobsCompact = [
     { key: 'avgKill', label: '擊敗', render: row => row.job === '素問' ? '-' : fmtAvg(row.avgKill) },
@@ -11353,7 +11390,7 @@ function renderSquadMemberDetails(row) {
           <th>承傷</th>
           <th>焚骨</th>
           <th>清泉</th>
-          <th>吃到清泉</th>
+          <th>吃泉</th>
           <th>化羽</th>
         </tr>
       </thead>
@@ -11645,7 +11682,7 @@ function renderProfessionPlayerTable(baseRows = professionRows()) {
       <td><span class="nowrap">${fmtNumber(row.wins)}/${fmtNumber(row.losses)}</span></td>
       <td><span class="nowrap">${(row.winRate * 100).toFixed(0)}%</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgKill)}</span></td>
-      <td title="只計有記錄吃到清泉的場次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
+      <td title="僅計有吃泉紀錄的場次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath || 0, 2)}</span></td>
@@ -11706,6 +11743,7 @@ function playerQuadrantShortLabel(key) {
 }
 
 function formatPlayerQuadrantValue(key, value) {
+  if (key === 'avgReceivedSpring') return formatReceivedSpring(value, fmtAvg);
   const num = Number(value);
   if (!Number.isFinite(num)) return '-';
   if (key === 'winRate') return `${(num * 100).toFixed(0)}%`;
@@ -12021,6 +12059,7 @@ function renderDpsProfessionAverageTable() {
       <td><span class="nowrap">${fmtNumber(row.battles)}</span></td>
       <td><span class="nowrap">${fmtNumber(row.playerCount)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgKill)}</span></td>
+      <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath, 2)}</span></td>
@@ -12054,6 +12093,7 @@ function renderIronProfessionAverageTable() {
       <td><span class="nowrap">${fmtNumber(row.battles)}</span></td>
       <td><span class="nowrap">${fmtNumber(row.playerCount)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgKill)}</span></td>
+      <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath, 2)}</span></td>
@@ -12085,6 +12125,7 @@ function renderHealerProfessionAverageTable() {
       <td><span class="nowrap">${fmtNumber(row.entries)}</span></td>
       <td><span class="nowrap">${fmtNumber(row.battles)}</span></td>
       <td><span class="nowrap">${fmtNumber(row.playerCount)}</span></td>
+      <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgAssistPerDeath, 2)}</span></td>
@@ -12283,7 +12324,7 @@ function renderFocusBattleOptions() {
   box.innerHTML = `
     <div class="focus-battle-count">${escHtml(teamName)} vs ${escHtml(opponentName)}：共 ${fmtNumber(battles.length)} 場對局</div>
     <table class="focus-battle-table">
-      <thead><tr><th>選</th><th>日期</th><th>場次</th><th>結果</th><th>人數</th></tr></thead>
+      <thead><tr><th>選</th><th>日期</th><th>場次</th><th>結果</th><th>人數</th><th>吃泉（己／敵）</th></tr></thead>
       <tbody>
         ${battles.map(battle => `
           <tr class="${battle.id === activeId ? 'is-current' : ''}">
@@ -12292,6 +12333,7 @@ function renderFocusBattleOptions() {
             <td>${escHtml(battle.sourceLabel || '-')}</td>
             <td>${battleResultChipHtml(battle) || '<span class="subtle">未填</span>'}</td>
             <td>${fmtNumber(battle.players?.length || 0)} vs ${fmtNumber(battle.opponentPlayers?.length || 0)}</td>
+            <td>${formatReceivedSpring(receivedSpringTotal(battle.players))}／${formatReceivedSpring(receivedSpringTotal(battle.opponentPlayers))}</td>
           </tr>
         `).join('')}
       </tbody>
@@ -12399,7 +12441,7 @@ function matchupRosterMetricLabel(player, key) {
 }
 
 function matchupRosterMetricConfig(player) {
-  const received = ['吃到清泉', 'receivedSpringCount'];
+  const received = ['吃泉', 'receivedSpringCount'];
   if (player.job === '素問') {
     return [
       ['化羽', 'saveCount'],
@@ -12650,7 +12692,6 @@ function syncMatchupTableWidthToRoster() {
 function renderMatchupAggregateTable(myList, foeList, rows = matchupDpsGroupMetricsRows(), options = {}) {
   const weakPct = Math.max(1, Number(options.weakPct || 10));
   const strongPct = options.strongPct != null ? Math.max(1, Number(options.strongPct)) : null;
-  if ([...myList, ...foeList].some(player => player.receivedSpringCount != null)) rows = [...rows, ['吃到清泉', 'receivedSpringCount']];
   return `
     <div class="matchup-compare-table-wrap">
     <table class="matchup-compare-table">
@@ -12671,7 +12712,7 @@ function renderMatchupAggregateTable(myList, foeList, rows = matchupDpsGroupMetr
         </tr>
       </thead>
       <tbody>
-        ${rows.map(([label, key, lists]) => {
+        ${[...rows, ['吃泉', 'receivedSpringCount']].map(([label, key, lists]) => {
           const rowMy = lists?.myList || myList;
           const rowFoe = lists?.foeList || foeList;
           const wTotal = matchupNeedsWeakMark(key, 'total', rowMy, rowFoe, { ...options, weakPct });
@@ -13220,13 +13261,13 @@ function renderMatchupJobCountCard(battle, myPlayers, foePlayers, jobs) {
         <div class="vs-side own">
           <span class="vs-tag">己方</span>
           <span class="vs-name">${escHtml(battle?.teamName || '己方')}</span>
-          <span class="vs-sub">上場 ${fmtNumber(myPlayers.length)} 人</span>
+          <span class="vs-sub">上場 ${fmtNumber(myPlayers.length)} 人・吃泉 ${formatReceivedSpring(receivedSpringTotal(myPlayers))} 次</span>
         </div>
         <div class="vs-mid"><span class="vs-vs">VS</span></div>
         <div class="vs-side opp">
           <span class="vs-tag">對手</span>
           <span class="vs-name">${escHtml(battle?.opponent || '未填對手')}</span>
-          <span class="vs-sub">上場 ${fmtNumber(foePlayers.length)} 人</span>
+          <span class="vs-sub">上場 ${fmtNumber(foePlayers.length)} 人・吃泉 ${formatReceivedSpring(receivedSpringTotal(foePlayers))} 次</span>
         </div>
       </div>
       <div class="matchup-count-sections">
@@ -13392,6 +13433,7 @@ function buildOpponentMetricText(row, metricKey) {
     parts.push(`重傷 ${fmtAvg(row.avgDeath)}`);
   }
   if (row.job === '九靈') parts.push(`焚骨 ${fmtAvg(row.avgBurn)}`);
+  parts.push(`平均吃泉 ${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}`);
   return parts.join(' / ');
 }
 
