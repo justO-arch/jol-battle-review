@@ -1,7 +1,7 @@
 {
   "app": "battle_review",
   "version": 1,
-  "exported_at": "2026-12-12T12:58:53.726Z",
+  "exported_at": "2026-12-12T14:27:17.083Z",
   "state": {
     "battles": [
       {
@@ -349,10 +349,10 @@
             "death": 10,
             "saveCount": 0,
             "burnCount": 0,
-            "groupType": "unknown",
-            "subgroup": "未定替補",
+            "groupType": "defense",
+            "subgroup": "防守二隊(塔前右)",
             "specialRoles": [],
-            "assignmentConfidence": "low"
+            "assignmentConfidence": "high"
           },
           {
             "name": "真正的壞狗狗",
