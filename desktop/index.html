@@ -3422,6 +3422,43 @@
   .data-menu[hidden] {
     display: none;
   }
+  .data-menu-panel { max-height: 75vh; overflow-y:auto; }
+  .batch-menu summary, .review-settings summary, .audit-box summary { cursor:pointer; font-weight:700; padding:7px 0; }
+  .batch-menu summary { color:var(--tk-fg-b42318); }
+  .batch-menu .settings-strip { display:grid; grid-template-columns:1fr; }
+  body.public-readonly .batch-menu, .stats-field [hidden], #squad_performance_table [hidden], .squad-floating-header-table [hidden] { display:none!important; }
+  .review-settings { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .audit-box { background:var(--tk-bg-fbf7f0); border:1px solid var(--line); border-radius:10px; padding:5px 12px; margin-bottom:10px; }
+  .audit-box button { margin-bottom:5px; }
+  #assignment_body tr:focus-within td { background:#fff1c9; }
+  .review-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:8px; margin-top:12px; }
+  .review-groups .btn-ghost { display:grid; gap:4px; padding:10px 14px; text-align:left; font-weight:400; font-size:13px; font-variant-numeric:tabular-nums; }
+  .review-groups b { color:var(--accent); }
+  .stats-presets,.squad-views { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .stats-presets button,.squad-views button { padding:6px 10px; font-size:13px; }
+  .squad-views { margin-bottom:8px; }
+  .stats-presets [aria-expanded=true], .squad-views [aria-pressed=true] { background:var(--accent); color:white; }
+  [data-columns]:not([data-columns=all]) :is(#squad_performance_table,#squad_floating_header_table) { min-width:0; }
+  @media screen and (max-width:720px) {
+    body:not(.print-export) .hero-top { flex-wrap:wrap; gap:6px; }
+    .hero-tools .inline-actions { flex-wrap:wrap; gap:5px; }
+    .hero-tools .inline-actions > button,.hero-tools .data-menu-toggle { padding:6px 8px; font-size:12px; }
+    .hero-meta { font-size:11px; }
+    body:not(.print-export) .tab-btn { font-size:13px; padding:8px; }
+    .current-battle-tools { gap:6px; }
+    #current_battle_select { flex:1; min-width:110px; }
+    .stats-presets button,.squad-views button { padding:7px; font-size:12px; }
+    #squad_highlights { grid-template-columns:1fr 1fr; gap:5px; }
+    #squad_highlights .squad-highlight { padding:6px; }
+    [data-columns] :is(#squad_performance_table,#squad_floating_header_table) :is(td,th) { padding:7px 5px; font-size:12px; }
+    [data-columns] :is(#squad_performance_table,#squad_floating_header_table) :is(td,th):nth-child(2) {
+      position:sticky; left:0; z-index:1; background:var(--tk-bg-fbf7f0); min-width:86px; max-width:118px; white-space:normal; overflow-wrap:anywhere;
+    }
+    #squad_performance_table .squad-bar-cell { min-width:68px; }
+    #squad_performance_table :is(.squad-name-cell,.squad-player-btn) { font-size:12px; white-space:normal; }
+    [data-columns=brief] :is(#squad_performance_table,#squad_floating_header_table) tr > :is(td.squad-detail-toggle-cell,th:first-child) { min-width:38px; width:38px; padding:2px; }
+    [data-columns] .squad-detail-toggle { padding:5px; font-size:12px; }
+  }
   .data-menu-toggle::after {
     content: "";
     width: 7px;
@@ -3836,6 +3873,15 @@
     .review-note { margin-left: 0; white-space: normal; text-align: left; }
     .vs-card { padding: 16px; gap: 16px; }
     .vs-head { gap: 8px; }
+    #battle_summary .vs-head { grid-template-columns: 1fr minmax(84px,auto) 1fr; align-items:start; }
+    #battle_summary .vs-mid { display:contents; }
+    #battle_summary .vs-side { grid-row:1/3; }
+    #battle_summary .vs-side.own { grid-column:1; }
+    #battle_summary .vs-side.opp { grid-column:3; }
+    #battle_summary .vs-mid > * { grid-column:2; justify-self:center; }
+    #battle_summary .vs-mid .vs-sub { grid-column:1/-1; grid-row:3; }
+    #battle_summary .vs-mid .vs-vs { letter-spacing:0; }
+    .current-battle-tools #btn_toggle_battle_meta_editor { font-size:12px; padding:7px; }
     .vs-name { font-size: 20px; }
     .vs-sub { font-size: 11px; }
     .vs-result { padding: 2px 10px; font-size: 13px; }
@@ -4351,6 +4397,27 @@
                 <button class="btn-secondary" id="btn_copy_page_link" type="button" hidden>複製本頁連結</button>
                 <button class="btn-secondary" id="btn_export_snapshot">批量匯出目前所有資料</button>
                 <button class="btn-danger" id="btn_import_snapshot">批量匯入目前所有資料</button>
+                <button class="btn-danger" id="btn_delete_current_battle">刪除目前場次</button>
+                <details class="batch-menu"><summary style="color:var(--tk-fg-b42318); margin-bottom:10px;">依日期批量刪除場次</summary>
+              <div class="note-box" id="review_batch_delete_controls">
+
+                <div class="settings-strip" style="margin-bottom:8px;">
+                  <div class="field">
+                    <label>開始日期（包含）</label>
+                    <input id="review_delete_date_from" type="date">
+                  </div>
+                  <div class="field">
+                    <label>結束日期（包含）</label>
+                    <input id="review_delete_date_to" type="date">
+                  </div>
+                  <div class="field">
+                    <label>&nbsp;</label>
+                    <button class="btn-danger" id="btn_delete_battles_by_date" type="button">刪除日期範圍場次</button>
+                  </div>
+                </div>
+                <div class="subtle">起訖日期都必須填寫；按下後會先顯示符合場數並要求確認。</div>
+              </div>
+                </details>
                 <div class="hero-tools-note">匯入時可以選擇只加入缺少的場次，或整份覆蓋。</div>
               </div>
             </div>
@@ -4487,7 +4554,7 @@
                 <option value="">尚未加入場次</option>
               </select>
               <button class="btn-secondary" id="btn_toggle_battle_meta_editor" type="button">編輯場次資訊</button>
-              <button class="btn-danger" id="btn_delete_current_battle">刪除目前場次</button>
+
             </div>
           </div>
           <div id="battle_meta_editor" class="battle-meta-editor" hidden></div>
@@ -4496,6 +4563,7 @@
               <div class="readonly-note" id="public_readonly_note" hidden>公開唯讀模式：可查看分工與報表，但不能修改分工、metadata、刪除場次或匯入 CSV。若要編輯，請先建立本機副本。</div>
               <div class="assignment-alert">分工和指揮名單可修改<span class="assignment-alert-detail">（目前是電腦判讀幫戰排表，可能誤判。都可以改變分組或指揮名單。在特殊職責欄勾「指揮」就算指揮；勾「lag」則這場不列入自動覆盤名單；其他職責寫在旁邊的文字框）</span></div>
               <div class="assignment-commander-box" id="assignment_commander_box">目前沒有標記為指揮的玩家。</div>
+              <div id="assignment_audit"></div>
               <div class="assignment-commander-box" id="assignment_unknown_box" style="margin-top:-2px;">目前沒有分工未知的玩家。</div>
               <div class="assignment-role-file">
                 <button class="btn-secondary" id="btn_import_assignment_csv" type="button">匯入分工表</button>
@@ -4561,7 +4629,7 @@
 
             <div class="public-loading-note" id="public_loading_note" role="status" hidden>正在載入公開資料…</div>
             <div class="tab-panel active" data-tab-panel="review">
-              <div class="review-topbar">
+              <details class="review-settings"><summary>判讀設定</summary>
                 <div class="settings-strip">
                   <div class="field">
                     <label>後段門檻 %</label>
@@ -4572,26 +4640,7 @@
                     <input id="death_pct" type="number" min="1" max="50" step="1" value="30">
                   </div>
                 </div>
-              </div>
-              <div class="note-box" id="review_batch_delete_controls">
-                <div style="font-weight:800; color:var(--tk-fg-b42318); margin-bottom:10px;">依日期批量刪除場次</div>
-                <div class="settings-strip" style="margin-bottom:8px;">
-                  <div class="field">
-                    <label>開始日期（包含）</label>
-                    <input id="review_delete_date_from" type="date">
-                  </div>
-                  <div class="field">
-                    <label>結束日期（包含）</label>
-                    <input id="review_delete_date_to" type="date">
-                  </div>
-                  <div class="field">
-                    <label>&nbsp;</label>
-                    <button class="btn-danger" id="btn_delete_battles_by_date" type="button">刪除日期範圍場次</button>
-                  </div>
-                </div>
-                <div class="subtle">起訖日期都必須填寫；按下後會先顯示符合場數並要求確認。</div>
-              </div>
-              <div style="height:14px;"></div>
+              </details>
               <div class="summary-grid" id="battle_summary"></div>
               <div style="height:14px;"></div>
               <div class="screening-grid" id="screening_grid"></div>
@@ -4640,8 +4689,8 @@
             </div>
 
             <div class="tab-panel" data-tab-panel="players">
-              <div class="panel" style="margin-bottom:12px;">
-                <div class="panel-title">玩家別名合併</div>
+              <details style="margin-bottom:12px;">
+                <summary style="cursor:pointer">玩家別名合併</summary>
                 <div class="subtle alias-edit-row" style="margin-bottom:10px;">只影響累積統計，不會改單場原始戰報名字。設定後會記住，下次打開頁面仍會自動套用。</div>
                 <div class="grid-4 alias-edit-row">
                   <div class="field">
@@ -4661,7 +4710,7 @@
                   <summary>已設定別名合併 <span id="alias_list_count">0 筆</span></summary>
                   <div id="alias_list" class="note-box">尚未設定別名合併。</div>
                 </details>
-              </div>
+              </details>
               <div class="grid-4">
                 <div class="field">
                   <label>玩家名稱搜尋</label>
@@ -4974,6 +5023,13 @@
               </div>
               <div style="height:12px;"></div>
               <div class="squad-highlights" id="squad_highlights"></div>
+              <div class="squad-views" role="group" aria-label="小隊顯示欄位">
+                <button class="btn-ghost" data-view="brief">簡易</button>
+                <button class="btn-ghost" data-view="attack">輸出</button>
+                <button class="btn-ghost" data-view="heal">治療</button>
+                <button class="btn-ghost" data-view="guard">防守</button>
+                <button class="btn-ghost" data-view="all">完整</button>
+              </div>
               <div class="table-wrap" id="squad_table_wrap">
                 <table id="squad_performance_table" class="metric-table">
                   <thead>
@@ -6943,13 +6999,11 @@ function applyRoleRowsToBattle(battle, roleRows) {
     const role = roleMap.get(player.name);
     if (!role) return;
     matched += 1;
-    if (role.job && player.job && role.job !== player.job) {
-      // keep battle job as source of truth, only note mismatch via subgroup note field if needed later
-    }
+    const mismatch = role.job && player.job && role.job !== player.job ? `分工表職業「${role.job}」，戰報「${player.job}」` : '';
     player.groupType = role.groupType || player.groupType || 'unknown';
     player.subgroup = role.subgroup || player.subgroup || '';
     player.specialRoles = Array.isArray(role.specialRoles) ? [...role.specialRoles] : [];
-    player.assignmentNote = role.note || '';
+    player.assignmentNote = [mismatch, role.note].filter(Boolean).join('；');
     player.assignmentConfidence = role.confidence || '';
   });
   return {
@@ -9683,7 +9737,7 @@ function renderCurrentBattleSelect() {
     return;
   }
   select.innerHTML = state.battles.map(battle => {
-    const label = battleDisplayLabel(battle);
+    const label = [battle.date, battle.opponent, battle.sourceLabel, battle.teamName].filter(Boolean).join('｜');
     return `<option value="${escHtml(battle.id)}">${escHtml(label)}</option>`;
   }).join('');
   select.value = state.activeBattleId || state.battles[0].id;
@@ -9781,6 +9835,42 @@ function updateBattleMetadata(field, value) {
   refreshAll();
 }
 
+function assignmentAudit(battle, players) {
+  const roster = battle.assignmentRosterNames || [];
+  const names = new Set(players.map(p => p.name));
+  const missing = roster.filter(name => !names.has(name));
+  const mixed = players.some(p => battle.opponentPlayers?.includes(p));
+  const outside = roster.length && !mixed ? (battle.players || []).filter(p => !names.has(p.name)) : [];
+  const squads = new Map();
+  const alerts = [];
+  const flag = (player, reason) => alerts.push(`<button type="button" class="btn-ghost" data-audit-player="${escHtml(player.name)}">${escHtml(player.name)} · ${escHtml(reason)}</button>`);
+  for (const player of players) {
+    const team = (player.subgroup || '').trim();
+    if (!team || /^(未分組|未定|進攻|防守|保鑣)$/.test(team) || team.startsWith('自動推論-')) flag(player, '小隊未定');
+    else {
+      if (!squads.has(team)) squads.set(team, []);
+      squads.get(team).push(player);
+    }
+    const mismatch = player.assignmentNote?.match(/^分工表職業「.*?」，戰報「.*?」/);
+    if (mismatch) flag(player, mismatch[0]);
+    if (['low','medium'].includes(player.assignmentConfidence) || /推定|待確認/.test(player.assignmentNote || '')) flag(player, '推定或待確認');
+  }
+  let full = 0;
+  for (const [team, members] of squads) {
+    if (members.length === 6) full++;
+    else flag(members[0], `${team} ${members.length}/6`);
+    if (new Set(members.map(p => p.groupType)).size > 1) flag(members[0], `${team} 團別不一致`);
+  }
+  const teamCount = Math.max(squads.size, Math.ceil(Math.max(roster.length, players.length, names.size + outside.length) / 6));
+  const matching = roster.length ? `姓名匹配 ${names.size}/${roster.length}${mixed ? '（跨陣營）' : ''}` : `戰報 ${players.length} 人`;
+  return `<details class="audit-box" ${missing.length || outside.length || full !== squads.size ? 'open' : ''}>
+    <summary>分工檢查　${matching}　滿編 ${full}/${teamCount} 隊　待查 ${alerts.length + missing.length + outside.length} 項</summary>
+    ${missing.length ? `<div>分工表有、戰報缺少　${escHtml(missing.join('、'))}</div>` : ''}
+    ${outside.length ? `<div>己方未列入分工表　${escHtml(outside.map(p => p.name).join('、'))}</div>` : ''}
+    ${alerts.join(' ') || (!missing.length && !outside.length ? '未發現分隊異常' : '')}
+  </details>`;
+}
+
 function renderAssignmentTable() {
   const tbody = document.getElementById('assignment_body');
   const stats = document.getElementById('assignment_stats');
@@ -9790,11 +9880,15 @@ function renderAssignmentTable() {
   if (!battle) {
     tbody.innerHTML = '<tr><td colspan="11" class="empty">請先加入並選取一場戰報。</td></tr>';
     if (stats) stats.innerHTML = '';
+    const audit = document.getElementById('assignment_audit');
+    if (audit) audit.innerHTML = '';
     if (commanderBox) commanderBox.textContent = '請先加入並選取一場戰報。';
     if (unknownBox) unknownBox.textContent = '請先加入並選取一場戰報。';
     return;
   }
   const players = assignmentPlayers(battle);
+  const audit = document.getElementById('assignment_audit');
+  if (audit) audit.innerHTML = assignmentAudit(battle, players);
   const counts = {
     attack: players.filter(player => player.groupType === 'attack').length,
     defense: players.filter(player => player.groupType === 'defense').length,
@@ -9864,11 +9958,30 @@ function renderBattleSummary(review) {
     container.innerHTML = '<div class="empty">尚未選取場次。</div>';
     return;
   }
-  if (!hasBattleAssignments(review.battle || activeBattle())) {
+  const battle = review.battle || activeBattle();
+  if (!hasBattleAssignments(battle)) {
     container.innerHTML = '<div class="empty">若沒有分工，則無法提供本頁覆盤數據。請先匯入分工 CSV 或在分工頁完成分組。</div>';
     return;
   }
   container.innerHTML = renderBattleVsCard(review, '<span class="summary-head-actions"><button class="btn-primary" type="button" id="btn_export_review_pdf" onclick="exportBattleReviewPdf()">匯出 PDF</button></span>');
+  const roster = assignmentPlayers(battle);
+  const groups = ['attack','bodyguard','defense'].map(group => {
+    const members = roster.filter(p => p.groupType === group);
+    if (!members.length) return '';
+    const sum = key => members.reduce((v,p) => v + Number(p[key] || 0), 0);
+    return `<button class="btn-ghost" onclick="openReviewSquads('${group}')">
+      <b>${SQUAD_GROUP_TITLES[group]} · ${members.length} 人　查看小隊 →</b>
+      <span>擊敗 ${sum('kill')}　重傷 ${sum('death')}　吃泉 ${formatReceivedSpring(receivedSpringTotal(members))}</span>
+      <span>人傷 ${fmtLarge(sum('pvpDamage'))}　塔傷 ${fmtLarge(sum('buildDamage'))}</span>
+    </button>`;
+  }).join('');
+  if (groups) container.innerHTML += `<div class="review-groups" style="grid-column:1/-1">${roster.some(p => battle.opponentPlayers?.includes(p)) ? '<b style="grid-column:1/-1">分工名單（跨陣營）</b>' : ''}${groups}</div>`;
+}
+
+function openReviewSquads(group) {
+  shareStatsSelection('squad','current');
+  switchTab('squad');
+  document.querySelector(`#squad_performance_body .squad-group-row.${group}`)?.scrollIntoView({block:'center'});
 }
 
 function renderScreenings(review) {
@@ -11458,6 +11571,7 @@ function renderSquadPerformanceTable() {
   renderSquadHighlights(rows);
   if (!rows.length) {
     body.innerHTML = `<tr><td colspan="${colspan}"><div class="empty">目前沒有符合條件的小隊資料。</div></td></tr>`;
+    applySquadView(body.closest?.('.tab-panel'));
     return;
   }
   const maxPvp = Math.max(0, ...rows.map(row => Number(row.pvpDamage || 0)));
@@ -11510,6 +11624,7 @@ function renderSquadPerformanceTable() {
       battleIds,
     }));
   });
+  applySquadView(body.closest?.('.tab-panel'));
   syncSquadFloatingHeader();
 }
 
@@ -13636,7 +13751,15 @@ function updateBattleScopeStatus(selectId) {
   const inputs = [...(document.querySelectorAll?.(`#${selectId} input[type="checkbox"]`) || [])];
   const checked = inputs.filter(input => input.checked).length;
   const emptyText = selectId === 'squad_battle_select' ? '都沒勾＝最新一場' : `都沒勾＝全部 ${inputs.length} 場`;
-  status.textContent = !inputs.length ? '' : checked ? `已勾 ${checked}／${inputs.length} 場` : emptyText;
+  const single = checked === 1 && selectId !== 'player_battle_select' ? state.battles.find(b => b.id === inputs.find(el => el.checked).value) : null;
+  status.textContent = !inputs.length ? '無符合場次' : checked ? `已勾 ${checked}／${inputs.length} 場` + (single ? ` · ${single.date} ${single.opponent}` : '') : emptyText;
+  const day = status.parentElement?.querySelector?.('[data-preset="day"]');
+  if (day) {
+    const date = activeBattle()?.date;
+    const today = new Set(state.battles.filter(b => b.date === date).map(b => b.id));
+    day.disabled = !date || !inputs.some(el => today.has(el.value));
+    day.title = `目前單場覆盤日期 ${date || '未填'}`;
+  }
   status.classList?.toggle?.('is-empty', !checked);
 }
 
@@ -14550,6 +14673,103 @@ const STATS_TAB_BATTLE_SCOPES = [
   { selectId: 'squad_battle_select', scope: 'squad' },
 ];
 
+// 三個統計頁共用場次和交戰雙方。玩家查詢保留獨立的出場篩選。
+function shareStatsSelection(scope, preset = '') {
+  const source = scope + '_battle_select';
+  const filters = currentReviewFiltersForBattleSelect(source);
+  const active = activeBattle();
+  let ids = checkedBattleIds(source);
+  if (preset === 'current' && active) {
+    resetPlayerCompare();
+    checkOnlyBattleInStatsTabs(active);
+    return;
+  }
+  if (preset) {
+    const eligible = sortBattlesByDateDescending(state.battles.filter(b =>
+      battleMatchesReviewFilters(b, filters.ownTeamFilter, filters.opponentFilter)));
+    ids = (preset === 'day' ? eligible.filter(b => b.date && b.date === active?.date)
+      : eligible.slice(0, Number(preset))).map(b => b.id);
+    if (!ids.length) return;
+  }
+  // 舊版空選時小隊取最新一場、其他頁取全部。把實際選擇明列，避免換頁改變樣本。
+  if (!ids.length) ids = scope === 'squad' ? selectedSquadBattleIds() : selectedReviewBattleIds(source);
+  STATS_TAB_BATTLE_SCOPES.forEach(({selectId, scope: dest}) => {
+    if (scope !== dest) {
+      document.getElementById(dest + '_own_team_filter').value = filters.ownTeamFilter;
+      document.getElementById(dest + '_opponent_filter').value = filters.opponentFilter;
+      renderBattleFilterOptions(selectId);
+    }
+    if (scope !== dest || preset) setBattleCheckboxesByIds(selectId, ids);
+  });
+  resetPlayerCompare();
+  squadOpenDetailKeys.clear();
+  renderSquadPerformanceTable();
+  renderProfessionTable();
+}
+
+function initStatsControls() {
+  STATS_TAB_BATTLE_SCOPES.forEach(({selectId, scope}) => {
+    const list = document.getElementById(selectId);
+    const field = list?.closest?.('.field');
+    if (!field) return;
+    const label = field.querySelector('label');
+    const status = document.getElementById(selectId + '_status');
+    const bar = document.createElement('div');
+    bar.className = 'stats-presets';
+    bar.innerHTML = [['current','本場'],['day','當日'],['5','最近 5 場'],['10','最近 10 場'],['custom','自訂']]
+      .map(([value,text]) => `<button type="button" class="btn-ghost" data-preset="${value}">${text}</button>`).join('');
+    bar.append(status);
+    label.replaceWith(bar);
+    field.classList.add('stats-field');
+    const toggle = bar.querySelector('[data-preset="custom"]');
+    toggle.setAttribute('aria-controls', selectId);
+    toggle.setAttribute('aria-expanded', 'false');
+    const custom = field.querySelectorAll('.checklist-box, .battle-scope-actions, .squad-selection-hint');
+    custom.forEach(el => el.hidden = true);
+    bar.addEventListener('click', e => {
+      const preset = e.target.dataset.preset;
+      if (preset === 'custom') {
+        const open = list.hidden;
+        custom.forEach(el => el.hidden = !open);
+        toggle.setAttribute('aria-expanded', String(open));
+      } else if (preset) shareStatsSelection(scope, preset);
+    });
+    field.addEventListener('change', e => {
+      if (list.contains(e.target) || [scope+'_own_team_filter',scope+'_opponent_filter'].includes(e.target.id)) shareStatsSelection(scope);
+    });
+    field.querySelector('.battle-scope-actions').addEventListener('click', e => {
+      if (e.target.id.endsWith('check_all')) shareStatsSelection(scope);
+    });
+  });
+  const controls = document.querySelector('.squad-views');
+  if (!controls?.closest) return;
+  const panel = controls.closest('.tab-panel');
+  if (!panel) return;
+  const showView = view => {
+    panel.dataset.columns = view;
+    const columns = { brief:[5,6,7,9], attack:[5,6,7,9,11], heal:[6,8,12,13,14], guard:[5,6,7,10,13] }[view];
+    controls.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === view)));
+    panel.querySelectorAll('#squad_performance_table th').forEach((el,i) => el.hidden = !!columns && i >= 2 && !columns.includes(i+1));
+    applySquadView(panel);
+    scheduleSquadFloatingHeaderSync();
+  };
+  controls.addEventListener('click', e => { if (e.target.dataset.view) showView(e.target.dataset.view); });
+  showView(window.innerWidth <= 720 ? 'brief' : 'all');
+}
+
+function applySquadView(panel) {
+  const table = panel?.querySelector?.('#squad_performance_table');
+  if (!table?.tHead) return;
+  const headers = [...table.tHead.rows[0].cells];
+  for (const row of table.tBodies[0].rows) {
+    if (row.cells.length === 1) row.cells[0].colSpan = headers.filter(h => !h.hidden).length;
+    else for (const cell of row.cells) {
+      const index = cell.cellIndex + (row.cells.length === 13 && cell.cellIndex > 2 ? 1 : 0);
+      cell.hidden = headers[index].hidden;
+    }
+  }
+}
+
 function checkOnlyBattleInStatsTabs(battle) {
   if (!battle?.id) return;
   STATS_TAB_BATTLE_SCOPES.forEach(({ selectId, scope }) => {
@@ -14706,6 +14926,14 @@ if (typeof document.addEventListener === 'function') {
     }
   });
 }
+document.getElementById('assignment_audit')?.addEventListener('click', event => {
+  const name = event.target.dataset.auditPlayer;
+  if (!name) return;
+  const row = [...document.querySelectorAll('#assignment_body .assign-check')].find(el => el.value === name)?.closest('tr');
+  row?.scrollIntoView({ block: 'center' });
+  row?.querySelector('select')?.focus({ preventScroll: true });
+});
+
 function handlePlayerBattleScopeChange() {
   renderBattleFilterOptions('player_battle_select');
   refreshPlayerLookupAfterControlChange();
@@ -14948,6 +15176,7 @@ document.getElementById('import_opponent').addEventListener('change', () => { sy
 document.getElementById('import_date').addEventListener('change', renderImportNote);
 document.getElementById('current_battle_select').addEventListener('change', event => setActiveBattle(event.target.value));
 document.getElementById('btn_toggle_battle_meta_editor').addEventListener('click', toggleBattleMetaEditor);
+initStatsControls();
 document.getElementById('btn_delete_current_battle').addEventListener('click', () => {
   const battle = activeBattle();
   if (battle) deleteBattle(battle.id);

@@ -221,7 +221,16 @@
   .quick-rate-bar select { width: auto; }
   .quick-rate-bar p, .quick-rate-caption span { color: var(--ink-800); font-size: 13px; }
   .quick-rate-key { color: var(--red-seal); }
+  .quick-target { display:flex; gap:6px; align-items:center; font-size:13px; }
+  .quick-target input { width:82px; padding:6px; border:1px solid #d2c5ae; border-radius:6px; }
+  .quick-target-note { color:#35607a; min-height:2.7em; font-size:13px; line-height:1.4; }
   .quick-rate-inputs, .quick-rate-charts { display: grid; gap: 16px; }
+  @media (max-width:600px) {
+    #tab-quick-rates.active { display:flex!important; flex-direction:column; gap:10px; }
+    #quick-rate-inputs,#quick-rate-charts { display:contents; }
+    #tab-quick-rates .section { min-width:0; }
+    .quick-target-note { min-height:1.4em; }
+  }
   .quick-rate-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .quick-rate-inputs .section, .quick-rate-charts .section { margin: 0; }
   .quick-rate-inputs .section-body { display: grid; gap: 12px; }
@@ -713,6 +722,29 @@
     font-size: 13px; color: #4f4538;
   }
   .result-summary:empty { display: none; }
+  .ng-tools,.ng-gains { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; width:100%; }
+  .ng-tools { border-top:1px solid #e9dfcf; padding-top:6px; }
+  .ng-tools label { display:flex; align-items:center; gap:5px; }
+  .ng-tools select { width:auto; min-width:90px; max-width:175px; }
+  .ng-tools input[type=checkbox] { margin:0; }
+  .ng-gains { font-variant-numeric:tabular-nums; }
+  .ng-gains > span { display:inline-flex; gap:8px; align-items:center; padding:4px 8px; background:#f6f0e6; border-radius:5px; }
+  .ng-gains b { max-width:13em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ng-gains .up { color:#236080; }
+  .ng-gains .down { color:#a93d39; }
+  .ng-tools small { color:#786443; font-size:12px; }
+  #ng_panel > summary { cursor:pointer; }
+  #ng_panel > summary::after { content:'展開 ▾'; margin-left:auto; font-size:12px; }
+  #ng_panel[open] > summary::after { content:'收合 ▴'; }
+  #tab-optimize #opt_float_nav { display:none; }
+  @media (max-width:720px) {
+    .ng-gains > span { flex-wrap:wrap; font-size:12px; gap:5px; }
+    #tab-optimize .optimize-jump-nav { padding:6px; gap:4px; }
+    #tab-optimize .optimize-jump-nav a { padding:6px; }
+    #tab-optimize .optimize-jump-nav-label { display:none; }
+  }
+  .result-summary .sum-rates { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .sum-rates .sum-item { white-space: nowrap; }
   .result-summary .sum-item b { color: #7a5320; font-size: 15px; }
   @media (min-width: 769px) {
     .result-summary { position: sticky; top: calc(var(--tabbar-h, 124px) + 8px); z-index: 4; }
@@ -1631,6 +1663,7 @@
     </div>
     <p><span class="quick-rate-key" aria-hidden="true">●</span> 紅點為輸入值，橫軸差值為我方減敵方。</p>
   </div>
+  <p id="quick-rate-marginal" class="formula-note" hidden></p>
   <div id="quick-rate-inputs" class="quick-rate-inputs" oninput="updateQuickRates()"></div>
   <p id="quick-rate-save-error" role="status" hidden>瀏覽器無法儲存這次輸入。</p>
   <div id="quick-rate-charts" class="quick-rate-charts" oninput="updateQuickRates()"></div>
@@ -1650,8 +1683,8 @@
   <div class="result-summary" id="neigong_result_summary" aria-live="polite"></div>
 
   <!-- 面板屬性 -->
-  <div class="section">
-    <div class="section-title">面板屬性</div>
+  <details class="section" id="ng_panel" open>
+    <summary class="section-title">面板屬性</summary>
     <div class="section-body">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
         <select id="ng_tpl_source" title="裸面板是最佳化用的基底，用來驗算最佳化的推薦；數值面板是身上穿戴都算進去的遊戲面板" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;">
@@ -1792,10 +1825,10 @@
         <div id="ng_cls_warning" style="color:#d93025;font-size:12px;display:none;margin-bottom:6px;">已達 2 個上限</div>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- 內功配置 -->
-  <div class="section">
+  <div class="section" id="ng_config">
     <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
       <span>內功配置</span>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -1815,7 +1848,7 @@
     </div>
   </div>
 
-  <div class="section">
+  <div class="section" id="ng_results">
     <div class="section-title">計算結果</div>
     <div class="section-body">
       <div id="ng_fullcalc_note" style="font-size:12px;color:#666666;margin-bottom:10px;"></div>
@@ -2048,6 +2081,7 @@
         <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('lower', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('lower', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
+        <label>可承受次數 ≥ <input type="number" id="opt_filter_hits_min" placeholder="不限" min="0" step="0.1" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('lower', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('lower', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
         <span style="color:#7b6a4e;">空白＝不限；填好按「篩選」或 Enter 套用</span>
       </div>
@@ -2115,6 +2149,7 @@
         <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_upper_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('upper', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_upper_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('upper', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
+        <label>可承受次數 ≥ <input type="number" id="opt_upper_filter_hits_min" placeholder="不限" min="0" step="0.1" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('upper', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('upper', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
         <span style="color:#7b6a4e;">空白＝不限；填好按「篩選」或 Enter 套用</span>
       </div>
@@ -2185,6 +2220,7 @@
         <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_joint_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('joint', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_joint_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('joint', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
+        <label>可承受次數 ≥ <input type="number" id="opt_joint_filter_hits_min" placeholder="不限" min="0" step="0.1" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('joint', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('joint', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
         <span style="color:#7b6a4e;">空白＝不限；填好按「篩選」或 Enter 套用</span>
       </div>
@@ -2375,6 +2411,7 @@
         <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_ng_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('ng', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_ng_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('ng', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
+        <label>可承受次數 ≥ <input type="number" id="opt_ng_filter_hits_min" placeholder="不限" min="0" step="0.1" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('ng', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('ng', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
         <span style="color:#7b6a4e;">空白＝不限；填好按「篩選」或 Enter 套用。執行時只保留區間內的組合，數字改了要重新執行（結果上方會提醒）</span>
       </div>
@@ -2454,6 +2491,7 @@
         <span>結果篩選</span>
         <label>我方期望 ≥ <input type="number" id="opt_final_filter_my_min" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('final', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <label>對手期望 ≤ <input type="number" id="opt_final_filter_opp_max" placeholder="不限" step="100" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('final', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
+        <label>可承受次數 ≥ <input type="number" id="opt_final_filter_hits_min" placeholder="不限" min="0" step="0.1" onkeydown="if (event.key === 'Enter') applyOptimizeResultFilter('final', this.closest('div').querySelector('button'))" style="width:110px;background:#ffffff;border:1px solid #cccccc;color:#333333;padding:4px 6px;border-radius:4px;font-size:12px;box-sizing:border-box;"></label>
         <button type="button" onclick="applyOptimizeResultFilter('final', this)" style="background:#ffffff;border:1px solid #1a7c2a;color:#1a7c2a;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;">篩選</button>
         <span style="color:#7b6a4e;">空白＝不限；填好按「篩選」或 Enter，會重新執行（約 1～2 秒）</span>
       </div>
@@ -3764,23 +3802,55 @@ const QUICK_RATE_METRICS = [
 ];
 const QUICK_RATE_STORAGE = STORAGE_KEY + '_quick_rates';
 
+// 以現行公式找達標的最小整數點數，圖表範圍不限制反推。
+function quickRateThreshold(metric, coefficients, enemy, percent) {
+  const meets = own => metric.rate(own - enemy, coefficients) * 100 >= percent - 1e-10;
+  if (meets(0)) return 0;
+  let lo = 0, hi = Math.max(1, Math.ceil(enemy));
+  while (!meets(hi)) {
+    if (hi >= Number.MAX_SAFE_INTEGER) return null;
+    hi = Math.min(hi * 2, Number.MAX_SAFE_INTEGER);
+  }
+  while (lo + 1 < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    if (meets(mid)) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+}
+
+function quickTargetText(metric, coefficients, own, enemy, target, complete) {
+  const cap = metric.rate(Number.MAX_SAFE_INTEGER, coefficients) * 100;
+  const goal = target.value === '' ? cap : target.valueAsNumber;
+  if (target.validity.badInput || goal < 0 || goal > cap + 1e-10) return `請輸入 0 至 ${pct(cap)} 的目標`;
+  if (!complete) return `上限 ${pct(cap)} · 輸入雙方數值後反推`;
+  const need = quickRateThreshold(metric, coefficients, enemy, goal);
+  if (need == null) return '目前公式下無法達標';
+  const delta = need - own;
+  const note = delta > 0 ? `還需 ${Math.ceil(delta).toLocaleString()} 點`
+    : delta <= -1 ? `可減 ${Math.floor(-delta).toLocaleString()} 點` : '已達標';
+  return `${goal === cap ? '滿值' : '達標'}需 ${metric.own} ${need.toLocaleString()} · ${note}`;
+}
+
 function renderQuickRates() {
   const inputs = document.getElementById('quick-rate-inputs');
   if (!inputs.children.length) {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(QUICK_RATE_STORAGE)); } catch {}
     document.getElementById('quick-rate-mode').value = saved?.mode === 'pve' ? 'pve' : 'pvp';
-    inputs.innerHTML = QUICK_RATE_METRICS.map(({id, name, own, enemy}) => {
+    inputs.innerHTML = QUICK_RATE_METRICS.map(({id, name, own, enemy}, index) => {
       const field = (side, label) => `<div class="field"><label for="qr-${id}-${side}">${label}</label>
         <input type="number" id="qr-${id}-${side}" min="0" max="${Number.MAX_SAFE_INTEGER}" step="any" placeholder="未填"></div>`;
-      return `<section class="section"><div class="section-body">
+      return `<section class="section" style="order:${index*2+1}"><div class="section-body">
         <div class="quick-rate-heading"><h3>${name}</h3><button class="db-btn" type="button" aria-label="清空${name}" onclick="clearQuickRate('${id}')">清空</button></div>
         <output id="qr-${id}-value" for="qr-${id}-own qr-${id}-enemy" aria-label="${name}">—</output>
         <div class="quick-rate-pair">${field('own', '我方' + own)}${field('enemy', '敵方' + enemy)}</div>
+        <label class="quick-target">目標${name}<input id="qr-${id}-target" type="number" min="0" max="100" step="any" placeholder="滿值">%</label>
+        <div class="quick-target-note" id="qr-${id}-need" aria-live="polite"></div>
       </div></section>`;
     }).join('');
-    document.getElementById('quick-rate-charts').innerHTML = QUICK_RATE_METRICS.map(({id, name}) => `
-      <figure class="section">
+    document.getElementById('quick-rate-charts').innerHTML = QUICK_RATE_METRICS.map(({id, name}, index) => `
+      <figure class="section" style="order:${index*2+2}">
         <figcaption class="quick-rate-caption"><strong>${name}</strong>
           <label class="quick-rate-adjust" for="qr-${id}-adjust">增減點數
             <input type="number" id="qr-${id}-adjust" aria-label="${name}增減點數" step="any" placeholder="例如 −500">
@@ -3790,7 +3860,7 @@ function renderQuickRates() {
         <div id="qr-${id}-plot"></div>
       </figure>`).join('');
     for (const {id} of QUICK_RATE_METRICS) {
-      for (const side of ['own', 'enemy', 'adjust']) {
+      for (const side of ['own', 'enemy', 'adjust', 'target']) {
         document.getElementById(`qr-${id}-${side}`).value = saved?.[id]?.[side] ?? '';
       }
     }
@@ -3803,6 +3873,7 @@ function clearQuickRate(id) {
   own.value = '';
   document.getElementById(`qr-${id}-enemy`).value = '';
   document.getElementById(`qr-${id}-adjust`).value = '';
+  document.getElementById(`qr-${id}-target`).value = '';
   updateQuickRates();
   own.focus();
 }
@@ -3811,14 +3882,18 @@ function updateQuickRates(save = true) {
   const mode = document.getElementById('quick-rate-mode').value;
   const coefficients = mode === 'pve' ? PVE_CONST : PVP_CONST;
   const snapshot = { mode };
+  const changes = [];
   for (const metric of QUICK_RATE_METRICS) {
     const own = document.getElementById(`qr-${metric.id}-own`);
     const enemy = document.getElementById(`qr-${metric.id}-enemy`);
     const adjust = document.getElementById(`qr-${metric.id}-adjust`);
-    snapshot[metric.id] = { own: own.value, enemy: enemy.value, adjust: adjust.value };
+    const target = document.getElementById(`qr-${metric.id}-target`);
+    snapshot[metric.id] = { own: own.value, enemy: enemy.value, adjust: adjust.value, target: target.value };
     const complete = own.value !== '' && enemy.value !== '' && own.validity.valid && enemy.validity.valid;
+    document.getElementById(`qr-${metric.id}-need`).textContent = quickTargetText(metric, coefficients, own.valueAsNumber, enemy.valueAsNumber, target, complete);
     const delta = complete ? own.valueAsNumber - enemy.valueAsNumber : null;
     const rate = complete ? metric.rate(delta, coefficients) : NaN;
+    if (complete) changes.push([metric.own, (metric.rate(delta + 100, coefficients) - rate) * 100]);
     document.getElementById(`qr-${metric.id}-value`).value = Number.isFinite(rate) ? pct(rate * 100) : '—';
     const next = complete && adjust.value !== '' && adjust.validity.valid
       ? metric.rate(delta + adjust.valueAsNumber, coefficients) : NaN;
@@ -3833,6 +3908,10 @@ function updateQuickRates(save = true) {
     comparison.textContent = [description, change].filter(Boolean).join(' · ');
     document.getElementById(`qr-${metric.id}-plot`).innerHTML = quickRateChart(metric, coefficients, delta);
   }
+  const marginal = document.getElementById('quick-rate-marginal');
+  marginal.hidden = changes.length < 2;
+  marginal.textContent = '各加 100 點的比率變化（百分點）　' + changes.sort((a,b) => b[1]-a[1])
+    .map(([name,value]) => `${name} ${value > 0 ? '+' : ''}${value.toFixed(3)}`).join('　');
   if (save) document.getElementById('quick-rate-save-error').hidden = trySetItem(QUICK_RATE_STORAGE, JSON.stringify(snapshot));
 }
 
@@ -4153,7 +4232,7 @@ const TAB_INPUT_IDS = {
             'ng_belemres','ng_bbossres','ng_bstyleres','ng_banticrit','ng_bTraitDefPct','ng_bhp','ng_bStyleResPct','ng_bAllSkillRedPct',
             'ng_cls_shenxiang','ng_cls_longyin','ng_cls_suimeng',
             'ng_cls_xuanji','ng_cls_jiuling','ng_cls_xuehe','ng_cls_chaoguang'],
-  optimize: ['opt_sort','opt_upper_sort','opt_joint_sort','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_require_effect2']
+  optimize: ['opt_sort','opt_upper_sort','opt_joint_sort','opt_ng_sort','opt_ng_prefilter_enabled','opt_ng_prefilter_limit','opt_ng_req1_elem','opt_ng_req1_min','opt_ng_req2_elem','opt_ng_req2_min','opt_final_sort','opt_filter_my_min','opt_filter_opp_max','opt_filter_hits_min','opt_upper_filter_my_min','opt_upper_filter_opp_max','opt_upper_filter_hits_min','opt_joint_filter_my_min','opt_joint_filter_opp_max','opt_joint_filter_hits_min','opt_ng_filter_my_min','opt_ng_filter_opp_max','opt_ng_filter_hits_min','opt_final_filter_my_min','opt_final_filter_opp_max','opt_final_filter_hits_min','opt_final_require_effect2']
 };
 
 // PVE 最佳化的搜尋條件另存一份（2026-12-08 最佳化拆成 PVP、PVE 兩個分頁）
@@ -5074,7 +5153,11 @@ function dbLoadSet(ctx, selId) {
   const name = document.getElementById(selId)?.value; if (!name) return;
   const entry = DB.set.find(e => e.name === name); if (!entry) return;
   const map = ctx === 'ng_my' ? ngSetFieldMap() : DB_SET_FULL_ID_MAPS[ctx];
-  _dbWriteDOM(map, foldSetMultipliers(normalizeSetData(entry.data)), calcNeigong);
+  const previous = ngLoadedPanel?.snapshot === ngPanelSnapshot() ? ngLoadedPanel.sets || {} : {};
+  _dbWriteDOM(map, foldSetMultipliers(normalizeSetData(entry.data)));
+  const sets = { ...previous, [ctx]: name };
+  ngLoadedPanel = { sets, snapshot:ngPanelSnapshot(), label:`${sets.ng_my || '我方面板'} vs ${sets.ng_opp || '對手面板'}` };
+  calcNeigong();
 }
 
 // 內功/裝備
@@ -6488,6 +6571,7 @@ function updateOptimizeSearchControls() {
         ['damageRatio', '傷害比值最高'],
         ['hitGap', '次數差距最大'],
         ['myExpected', '我方期望傷害最高'],
+        ['myHits', '可承受次數最高（含氣血）'],
         ['oppExpected', '我方受到傷害最低'],
       ]
     : [
@@ -6511,6 +6595,7 @@ function updateUpperOptimizeSearchControls() {
         ['damageRatio', '傷害比值最高'],
         ['hitGap', '次數差距最大'],
         ['myExpected', '我方期望傷害最高'],
+        ['myHits', '可承受次數最高（含氣血）'],
         ['oppExpected', '我方受到傷害最低'],
       ]
     : [
@@ -6535,6 +6620,7 @@ function updateNgOptimizeSearchControls() {
         ['damageRatio', '傷害比值最高'],
         ['hitGap', '次數差距最大'],
         ['myExpected', '我方期望傷害最高'],
+        ['myHits', '可承受次數最高（含氣血）'],
         ['oppExpected', '我方受到傷害最低'],
       ]
     : [
@@ -6558,6 +6644,7 @@ function updateJointOptimizeSearchControls() {
         ['damageRatio', '傷害比值最高'],
         ['hitGap', '次數差距最大'],
         ['myExpected', '我方期望傷害最高'],
+        ['myHits', '可承受次數最高（含氣血）'],
         ['oppExpected', '我方受到傷害最低'],
       ]
     : [
@@ -6579,6 +6666,7 @@ function updateFinalOptimizeSearchControls() {
         ['damageRatio', '傷害比值最高'],
         ['hitGap', '次數差距最大'],
         ['myExpected', '我方期望傷害最高'],
+        ['myHits', '可承受次數最高（含氣血）'],
         ['oppExpected', '我方受到傷害最低'],
       ]
     : [
@@ -7486,7 +7574,7 @@ function renderOptimizeBaseBox() {
     const problems = templateCompareProblems(buildTemplateCompareContext(mode));
     if (!source.useTemplate) {
       const empty = problems.filter(text => text.endsWith('面板是空的'));
-      return `<div class="tplcmp-warning"><b>${label} 最佳化</b>：${label} 模板還沒設定好（${empty.join('、')}），改用內功/裝備比較頁的我方與${mode === 'pvp' ? '對手' : '首領'}。那裡填的如果是穿著裝備的遊戲面板，基底已經包含裝備，再加上候選會重複計算，結果偏高。<div>${escHtml(describeOptimizeBase(mode, source))}</div></div>`;
+      return `<div class="tplcmp-warning"><b>${label} 最佳化 · 比較頁預覽</b>：${label} 模板還沒設定好（${empty.join('、')}），改用內功/裝備比較頁的我方與${mode === 'pvp' ? '對手' : '首領'}。那裡填的如果是穿著裝備的遊戲面板，基底已經包含裝備，再加上候選會重複計算，結果偏高。<div>${escHtml(describeOptimizeBase(mode, source))}</div></div>`;
     }
     const cls = source.tpl.cls.map(key => TEMPLATE_CLS_LABELS[key]).join('、') || '沒有勾';
     const missing = problems.filter(text => !text.endsWith('面板是空的'));
@@ -7644,6 +7732,7 @@ function getOptimizeScore(mode, sort, result) {
   if (mode === 'pvp') {
     if (sort === 'hitGap') return result.hitGap;
     if (sort === 'myExpected') return result.myExpected;
+    if (sort === 'myHits') return Number.isFinite(result.myHits) ? result.myHits : -Infinity;
     if (sort === 'oppExpected') return isFinite(result.oppExpected) ? -result.oppExpected : -Infinity;
     if (sort === 'enemyHits') return isFinite(result.enemyHits) ? -result.enemyHits : -Infinity;
     return result.damageRatio;
@@ -7788,17 +7877,19 @@ function getOptimizeResultFilter(kind, mode = optimizeMode) {
   };
   const myMin = read('filter_my_min');
   const oppMax = read('filter_opp_max');
+  const hitsMin = read('filter_hits_min');
   const requireEffect2 = kind === 'final' && !!document.getElementById('opt_final_require_effect2')?.checked;
-  return myMin === null && oppMax === null && !requireEffect2 ? null : { myMin, oppMax, requireEffect2 };
+  return myMin === null && oppMax === null && hitsMin === null && !requireEffect2 ? null : { myMin, oppMax, requireEffect2, ...(hitsMin === null ? {} : { hitsMin }) };
 }
 
 function passesOptimizeResultFilter(filter, result) {
   return !filter || ((filter.myMin === null || result.myExpected >= filter.myMin) && (filter.oppMax === null || result.oppExpected <= filter.oppMax)
+    && (filter.hitsMin == null || (Number.isFinite(result.myHits) && result.myHits >= filter.hitsMin))
     && (!filter.requireEffect2 || !!result.effect2));
 }
 
 function optimizeResultFilterText(filter) {
-  return [filter.requireEffect2 && '上半效果二：有', filter.myMin !== null && `我方期望 ≥ ${fmt(filter.myMin)}`, filter.oppMax !== null && `對手期望 ≤ ${fmt(filter.oppMax)}`].filter(Boolean).join('、');
+  return [filter.hitsMin != null && `可承受 ≥ ${filter.hitsMin} 下`, filter.requireEffect2 && '上半效果二：有', filter.myMin !== null && `我方期望 ≥ ${fmt(filter.myMin)}`, filter.oppMax !== null && `對手期望 ≤ ${fmt(filter.oppMax)}`].filter(Boolean).join('、');
 }
 
 // 結果都被篩掉或忽略時的提示
@@ -10410,6 +10501,75 @@ function readNeigongPanel() {
       bCritRes:d.bCritRes, bQiShield:d.bQiShield, bElemRes:d.bElemRes, bBossRes:d.bBossRes, antiCrit:d.antiCrit||0 }).expected;
   return { isPVP, myAtk, oppDef, oppAtk, myDef, myHp, getOut, cls: readNgCls() };
 }
+let ngBaseline = '';
+let ngOnlyDifferences = false;
+let ngLoadedPanel = null;
+
+function ngPanelSnapshot() {
+  return JSON.stringify([tabInputSnapshot('neigong'), combatBuffState.pages.neigong, PVP_CONST, PVE_CONST]);
+}
+
+function ngJump(id) {
+  const el = document.getElementById(id);
+  if (id === 'ng_panel') el.open = true;
+  const tray = document.getElementById('neigong_result_summary');
+  const offset = document.querySelector('.tab-bar').offsetHeight +
+    (getComputedStyle(tray).position === 'sticky' ? tray.offsetHeight : 0) + 18;
+  window.scrollBy({ top: el.getBoundingClientRect().top - offset, behavior:'smooth' });
+}
+
+function filterNgInputs(only) {
+  if (!only && !ngOnlyDifferences) return;
+  ngOnlyDifferences = only;
+  const rows = document.getElementById('ng_input_tbody')?.rows;
+  if (!rows?.length) return;
+  let group, visible = false;
+  for (const row of rows) {
+    if (row.cells.length === 1) {
+      if (group) group.hidden = only && !visible;
+      group = row;
+      visible = false;
+      continue;
+    }
+    const values = [...row.cells].slice(1).map(cell => cell.querySelector('input')?.valueAsNumber || 0);
+    row.hidden = only && !row.contains(document.activeElement) && values.every(v => v === values[0]);
+    if (!row.hidden) visible = true;
+  }
+  if (group) group.hidden = only && !visible;
+}
+
+function ngComparisonSummary(columns, values, isPVP) {
+  const loaded = ngLoadedPanel && ngLoadedPanel.snapshot === ngPanelSnapshot() ? ngLoadedPanel : null;
+  const refs = columns.map((col,i) => ({ key:col.key || '', name:col.name, ...values[i] }));
+  if (loaded?.equipped) refs.push(loaded.equipped);
+  const ref = refs.find(c => c.key === ngBaseline) || refs[0];
+  ngBaseline = ref.key;
+  const signed = (label, value, unit='%', invert=false) => {
+    if (value == null || !Number.isFinite(value)) return `<span>${label} —</span>`;
+    const rounded = Number(value.toFixed(2));
+    const good = invert ? -rounded : rounded;
+    return `<span class="${good > 0 ? 'up' : good < 0 ? 'down' : ''}">${label} ${rounded > 0 ? '+' : ''}${rounded.toFixed(2)}${unit}</span>`;
+  };
+  const gains = refs.filter(c => c.key !== ref.key && c.key !== 'equipped').map(c => {
+    const atk = templatePct(c.myExpected, ref.myExpected);
+    const def = c.myHits > 0 ? templatePct(c.myHits, ref.myHits) : null;
+    const hits = c.enemyHits && ref.enemyHits ? c.enemyHits - ref.enemyHits : null;
+    const extra = isPVP ? signed('防',def) + signed('合計',atk == null || def == null ? null : atk+def) + signed('擊倒',hits,' 下',true) : '';
+    return `<span><b title="${escHtml(c.name)}">${escHtml(c.name)}</b>${signed('攻',atk)}${extra}</span>`;
+  }).join('');
+  const source = loaded?.label || '目前輸入面板';
+  return `<div class="ng-tools">
+    <button class="db-btn" onclick="ngJump('ng_panel')">面板</button>
+    <button class="db-btn" onclick="ngJump('ng_config')">內功／裝備</button>
+    <button class="db-btn" onclick="ngJump('ng_results')">結果</button>
+    <label>摘要基準 <select class="db-sel" id="ng_baseline" onchange="ngBaseline=this.value;calcNeigong()">
+      ${refs.map(c => `<option value="${c.key}" ${c.key===ref.key?'selected':''}>${escHtml(c.name)}</option>`).join('')}
+    </select></label>
+    <label><input type="checkbox" id="ng_diff_only" ${ngOnlyDifferences?'checked':''} onchange="filterNgInputs(this.checked)"> 只看不同詞條</label>
+    <small>${isPVP?'PVP':'PVE'} · ${escHtml(source)}</small>
+  </div><div class="ng-gains" title="攻為期望傷害變化，防為可承受次數變化，合計為兩者相加。擊倒為我打倒對手的次數差。">${gains}</div>`;
+}
+
 function calcNeigong() {
   ngSaveCurrentVals();
   refreshNeigongDerivedHints();
@@ -10618,11 +10778,25 @@ function calcNeigong() {
   ).join('');
 
   const b = values[0];
-  setResultSummary('neigong', isPVP
+  const damageSummary = isPVP
     ? `<span class="sum-item">我方期望傷害 <b>${fmt(b.myExpected)}</b></span>`
       + `<span class="sum-item">對手期望傷害 <b>${fmt(b.oppExpected)}</b></span>`
       + `<span class="sum-item">我打倒對手 <b>${fmtF(b.enemyHits, 2)} 下</b>・對手打倒我 <b>${fmtF(b.myHits, 2)} 下</b></span>`
-    : `<span class="sum-item">${escHtml(PVE_BOSSES[Number(document.getElementById('ng_boss_preset')?.value)]?.name || '首領')} 輸出期望 <b>${fmt(b.myExpected)}</b></span>`);
+    : `<span class="sum-item">${escHtml(PVE_BOSSES[Number(document.getElementById('ng_boss_preset')?.value)]?.name || '首領')} 輸出期望 <b>${fmt(b.myExpected)}</b></span>`;
+  const rates = [
+    ['我方會心率', base.my.critRate, '我方命中後造成會心的機率'],
+    ['命中率', base.my.hitRate, '我方攻擊的命中率'],
+    ['防穿率', base.my.pen, '我方的防禦穿透率'],
+    ['元忽率', base.my.elemPen, '我方忽視元抗後的元素穿透率'],
+  ];
+  if (isPVP) rates.push(
+    ['被會心率', base.opp.critRate, '對手命中我方後造成會心的機率'],
+    ['格擋率', 1 - base.opp.hitRate, '我方格擋對手攻擊的機率（1 − 對手命中率）'],
+  );
+  const rateSummary = rates.map(([label, rate, title]) =>
+    `<span class="sum-item" title="${title}">${label} <b>${pct(rate * 100)}</b></span>`).join('');
+  setResultSummary('neigong', damageSummary + `<div class="sum-rates">${rateSummary}</div>` + ngComparisonSummary(columns, values, isPVP));
+  filterNgInputs(ngOnlyDifferences);
   const breakdown = document.getElementById('ng_breakdown');
   if (breakdown) breakdown.innerHTML = isPVP
     ? `我方打對手：<br>${breakdownText(base.my)}<br>對手打我方：<br>${breakdownText(base.opp)}`
@@ -10698,6 +10872,15 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     if (el) el.checked = tpl.cls.includes(key);
   });
   enforceNgCls();
+  const current = buildTemplateCompareContext(mode);
+  const preview = !templateCanRank(current);
+  const before = current.before;
+  const equipped = !preview && kind === 'bare' ? {
+    key:'equipped', name:'模板目前穿戴', myExpected:before.myExpected ?? before.expected,
+    myHits:before.myHits, enemyHits:before.myExpected > 0 ? n('ng_bhp') / before.myExpected : 0
+  } : null;
+  ngLoadedPanel = { snapshot:ngPanelSnapshot(), label:`模板${kind === 'bare' ? '裸面板' : '數值面板'}${preview?' · 資料待查，僅供預覽':''}`, equipped };
+  ngBaseline = equipped ? 'equipped' : '';
   calcNeigong();
   const notes = [`已帶入 ${label} 模板的${kind === 'bare' ? '裸面板' : '數值面板'}與${mode === 'pvp' ? '敵方' : '首領'}，職業標籤也改成模板的`];
   if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制 (小數)、防禦特性、流派抵禦 (小數)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
@@ -12237,6 +12420,12 @@ function templateCompareProblems(ctx) {
 }
 
 // 只比設定好的模板：面板是空的那一邊，% 沒有意義（2026-10-24）
+function templateCanRank(ctx) {
+  const bare = computeTemplateBare(ctx.mode, ctx.tpl);
+  return !templateCompareProblems(ctx).length && !bare.missing.length && !bare.negative.length && !bare.routines.length
+    && (ctx.mode !== 'pvp' || (ctx.tpl.self.hp > 0 && ctx.tpl.enemy.hp > 0));
+}
+
 function templateCompareReadyIndexes(panelOk) {
   return [...(panelOk.pvp ? [0, 1] : []), ...(panelOk.pve ? [2] : [])];
 }
@@ -12410,8 +12599,9 @@ function renderTemplateCompareSummary(contexts) {
     const buffs = [ctx.tpl.buffs.buff && '藥', ctx.tpl.buffs.tongxin && '同心一力'].filter(Boolean).join('、') || '無';
     const pvpEmpty = mode === 'pvp' && !templatePanelHasValues(ctx.tpl.enemy);
     return `<div class="tplcmp-summary-item">
-      <b>${TEMPLATE_MODE_LABELS[mode]} 模板</b>：身上裝備 ${ctx.gear.length} 件、內功 ${ctx.ng.length} 顆；裸面板 ${attackWithSkillEnhText(bare.atk, bare.skillEnh, fmtTemplateValue)}、氣血 ${fmtTemplateValue(bare.hp)}；增益 ${buffs}
+      <b>${TEMPLATE_MODE_LABELS[mode]} 模板 · ${!isTemplateModeReady(mode, ctx.tpl) ? '缺面板，暫無收益' : !templateCanRank(ctx) ? '資料待查，僅預覽' : '可排名'}</b>：身上裝備 ${ctx.gear.length} 件、內功 ${ctx.ng.length} 顆；裸面板 ${attackWithSkillEnhText(bare.atk, bare.skillEnh, fmtTemplateValue)}、氣血 ${fmtTemplateValue(bare.hp)}；增益 ${buffs}
       ${warnings ? `<span class="tpl-warn">（模板頁有 ${warnings} 項提醒）</span>` : ''}
+      ${mode === 'pvp' && !(ctx.tpl.self.hp > 0 && ctx.tpl.enemy.hp > 0) ? '<span class="tpl-warn">（請補齊雙方氣血）</span>' : ''}
       ${pvpEmpty ? '<span class="tpl-warn">（敵方面板是空的，防禦算不出來）</span>' : ''}
     </div>`;
   }).join('');
@@ -12427,7 +12617,7 @@ function renderTemplateCompareWarning(contexts, view = 'all') {
   const dominanceText = ready.length === 2 ? ''
     : ready.length === 0 ? '「可拆」與「明顯較…差」也不判斷。'
     : `「可拆」與「明顯較…差」只比 ${ready[0] === 'pvp' ? 'PVP 攻擊、防禦' : 'PVE 攻擊'}。`;
-  return `<div class="tplcmp-warning">${lines.join('')}<div>模板還沒設定好：身上沒填的那一格只能算「直接加上」，不顯示較好、較差；數值面板或 PVP 敵方是空的那一邊，數字沒有意義，不判斷較好較差。${dominanceText}請先到模板頁設定。</div></div>`;
+  return `<div class="tplcmp-warning">${lines.join('')}<div>模板還沒設定好：身上沒填的那一格只能算「直接加上」，不顯示較好、較差；數值面板或 PVP 敵方是空的那一邊，收益顯示「—」。穿戴未齊時僅預覽，不參與收益排序。${dominanceText}請先到模板頁設定。</div></div>`;
 }
 
 function renderTemplateComparePage() {
@@ -12437,9 +12627,10 @@ function renderTemplateComparePage() {
   if (!TEMPLATE_COMPARE_VIEWS[filter.view]) filter.view = 'all';
   const view = filter.view;
   const modes = view === 'all' ? ['pvp', 'pve'] : [view];
-  const sorts = TEMPLATE_COMPARE_VIEW_SORTS[view];
-  if (!sorts.includes(filter.sort)) filter.sort = sorts[0];
-  const { rows, contexts } = computeTemplateCompareRows(filter.kind);
+  const { rows, contexts, panelOk } = computeTemplateCompareRows(filter.kind);
+  const ranked = mode => templateCanRank(contexts[mode]);
+  const sorts = TEMPLATE_COMPARE_VIEW_SORTS[view].filter(key => ranked(key === 'pveAtk' ? 'pve' : 'pvp'));
+  if (!sorts.includes(filter.sort)) filter.sort = sorts[0] || '';
   // 指定的那件已經不在身上（或不在那個部位）時改回自動
   TEMPLATE_MODES.forEach(mode => {
     const ctx = contexts[mode];
@@ -12459,7 +12650,7 @@ function renderTemplateComparePage() {
   const labelKeys = [...TEMPLATE_COMPARE_LABEL_ORDER, TEMPLATE_COMPARE_NO_LABEL].filter(label => rows.some(row => templateCompareRowLabels(row, view).includes(label)));
   filter.groups = groupKeys.filter(key => filter.groups.includes(key));
   filter.labels = labelKeys.filter(label => filter.labels.includes(label));
-  templateComparePageData = { rows, contexts, view, modes, groupKeys, groupLabels, labelKeys };
+  templateComparePageData = { rows, contexts, panelOk, view, modes, groupKeys, groupLabels, labelKeys };
   const kindLabel = filter.kind === 'ng' ? '核心' : '部位';
   const excluded = templateCompareExcluded(filter.kind);
   const unit = filter.kind === 'ng' ? '顆' : '件';
@@ -12541,6 +12732,7 @@ function renderTemplateComparePage() {
           ${groupMenu}
           ${labelMenu}
           <select id="tplcmp_sort" class="db-sel tplcmp-select" onchange="setTemplateCompareFilter('sort', this.value)">
+            ${sorts.length ? '' : '<option value="">預覽 · 暫不排名</option>'}
             ${sorts.map(key => `<option value="${key}" ${filter.sort === key ? 'selected' : ''}>依 ${TEMPLATE_COMPARE_SORTS[key]} 排序</option>`).join('')}
           </select>
           ${excluded.unregistered.length ? `<span class="tpl-warn">沒補登完、不列入：${nameList(excluded.unregistered)}（到資料庫頁的補登區補齊類別與${filter.kind === 'ng' ? '五行' : '部位'}）</span>` : ''}
@@ -12564,12 +12756,12 @@ function renderTemplateCompareTable() {
   const area = document.getElementById('tplcmp_table_area');
   if (!data || !area) return;
   const filter = templateCompareFilter;
-  const { rows, contexts, view, modes, groupKeys, groupLabels } = data;
+  const { rows, contexts, panelOk, view, modes, groupKeys, groupLabels } = data;
   const shownRows = filterTemplateCompareRows(rows, filter);
   // 只看 PVP 或 PVE 時，欄位、判讀、換掉誰、周天／件數變化與換上按鈕都只顯示那一邊
   const metricColumns = [
-    ...(modes.includes('pvp') ? [['PVP 攻擊', row => row.pvp.metrics?.atk], ['PVP 防禦', row => row.pvp.metrics?.def]] : []),
-    ...(modes.includes('pve') ? [['PVE 攻擊', row => row.pve.metrics?.atk]] : []),
+    ...(modes.includes('pvp') ? [['PVP 攻擊', row => panelOk.pvp ? row.pvp.metrics?.atk : null], ['PVP 防禦', row => panelOk.pvp ? row.pvp.metrics?.def : null]] : []),
+    ...(modes.includes('pve') ? [['PVE 攻擊', row => panelOk.pve ? row.pve.metrics?.atk : null]] : []),
   ];
   const showDelete = filter.kind === 'ng';
   const columnCount = metricColumns.length + 5 + Number(showDelete);
@@ -12577,7 +12769,7 @@ function renderTemplateCompareTable() {
   const tableRows = groupKeys.map(key => {
     const groupRows = shownRows.filter(row => row.group === key).sort((a, b) => {
       if (equippedHere(a) !== equippedHere(b)) return equippedHere(a) ? -1 : 1;
-      return templateCompareSortValue(b, filter.sort) - templateCompareSortValue(a, filter.sort);
+      return filter.sort ? templateCompareSortValue(b, filter.sort) - templateCompareSortValue(a, filter.sort) : 0;
     });
     if (!groupRows.length) return '';
     const total = rows.filter(row => row.group === key).length;
