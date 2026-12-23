@@ -1,7 +1,7 @@
 {
   "app": "battle_review",
   "version": 1,
-  "exported_at": "2026-12-23T14:25:24.506Z",
+  "exported_at": "2026-12-23T14:48:58.314Z",
   "state": {
     "battles": [
       {
@@ -46,9 +46,9 @@
             "saveCount": 0,
             "burnCount": 37,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "淡鹿鹿鹿",
@@ -67,7 +67,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "天才少女笑笑",
@@ -86,7 +86,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "鳩杰倫",
@@ -105,7 +105,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小建",
@@ -122,9 +122,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "attack",
-            "subgroup": "進攻一-1隊",
+            "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "王嘉鵝",
@@ -143,7 +143,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小阿嬤丶",
@@ -162,7 +162,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "周猩哲",
@@ -179,9 +179,9 @@
             "saveCount": 8,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "魚兒派丶",
@@ -200,7 +200,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "冷語",
@@ -217,7 +217,7 @@
             "saveCount": 16,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -238,7 +238,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "衛宮家的飯",
@@ -257,7 +257,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "霜泥馬步霜了",
@@ -274,9 +274,9 @@
             "saveCount": 9,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "希希哈囉",
@@ -293,9 +293,9 @@
             "saveCount": 8,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "亦安",
@@ -312,9 +312,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "因為我很好色",
@@ -333,7 +333,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "云晏",
@@ -350,9 +350,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "師清漪",
@@ -371,7 +371,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "清麟",
@@ -390,7 +390,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "艾迪",
@@ -409,7 +409,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "穆紫嫣",
@@ -428,7 +428,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "冖灬冖",
@@ -447,7 +447,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "卿燼",
@@ -464,9 +464,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "樂優",
@@ -483,9 +483,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "真正的壞狗狗",
@@ -502,9 +502,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "attack",
-            "subgroup": "進攻二-1隊",
+            "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小墨子",
@@ -523,7 +523,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "雪糕好好吃",
@@ -542,7 +542,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "頌崴龍",
@@ -561,7 +561,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "夭夭丶",
@@ -599,7 +599,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "羊超越",
@@ -616,9 +616,9 @@
             "saveCount": 7,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "柚梨就夠",
@@ -635,9 +635,9 @@
             "saveCount": 0,
             "burnCount": 49,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "宵宸",
@@ -654,9 +654,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小雷丶",
@@ -675,7 +675,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "煙雨心",
@@ -694,7 +694,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "萌萌小蕉",
@@ -713,7 +713,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "今晚等木楓哄睡",
@@ -729,10 +729,10 @@
             "death": 5,
             "saveCount": 0,
             "burnCount": 0,
-            "groupType": "bodyguard",
-            "subgroup": "進攻一-3隊(保鑣)",
+            "groupType": "attack",
+            "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "嘻丶",
@@ -749,7 +749,7 @@
             "saveCount": 0,
             "burnCount": 49,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -789,7 +789,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "不見",
@@ -808,7 +808,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "檸檬哈囉",
@@ -825,9 +825,9 @@
             "saveCount": 11,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "今晚陪魚條失眠",
@@ -846,7 +846,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "玥泥馬步玥了",
@@ -865,7 +865,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "陳猥蜓",
@@ -882,9 +882,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "李豬恩",
@@ -903,7 +903,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "煙雨綿綿",
@@ -920,7 +920,7 @@
             "saveCount": 12,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -939,9 +939,9 @@
             "saveCount": 0,
             "burnCount": 34,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "眷恋丶",
@@ -960,7 +960,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "我不是姜念念",
@@ -979,7 +979,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小瘦几",
@@ -995,10 +995,10 @@
             "death": 9,
             "saveCount": 0,
             "burnCount": 0,
-            "groupType": "attack",
-            "subgroup": "進攻一-1隊",
+            "groupType": "bodyguard",
+            "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "蟹新達",
@@ -1015,9 +1015,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "蔡虛鯤",
@@ -1034,9 +1034,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "閃光皮皮憨",
@@ -1053,9 +1053,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "芋泥派丶",
@@ -1072,7 +1072,7 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -1093,7 +1093,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "我不是宋管訓",
@@ -1110,9 +1110,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "緣結哈囉",
@@ -1129,9 +1129,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "丶冬眠",
@@ -1148,9 +1148,9 @@
             "saveCount": 11,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           }
         ],
         "opponentPlayers": [
@@ -2246,66 +2246,66 @@
           "totalTaken": 3375378952
         },
         "assignmentRosterNames": [
-          "小建",
-          "彼岸乄",
-          "小瘦几",
-          "穆紫嫣",
-          "今晚陪魚條失眠",
-          "不見",
-          "小墨子",
-          "夭夭丶",
-          "因為我很好色",
-          "眷恋丶",
-          "師清漪",
-          "天才少女笑笑",
           "今晚等木楓哄睡",
-          "我不是姜念念",
+          "不見",
+          "真正的壞狗狗",
+          "彼岸乄",
+          "今晚陪魚條失眠",
+          "穆紫嫣",
+          "小墨子",
+          "因為我很好色",
+          "夭夭丶",
+          "師清漪",
+          "眷恋丶",
+          "天才少女笑笑",
+          "金初一",
           "小雷丶",
           "龍猫",
-          "金初一",
+          "小瘦几",
+          "我不是姜念念",
           "淡鹿鹿鹿",
-          "蔡虛鯤",
-          "羊超越",
-          "丶冬眠",
-          "嘻丶",
-          "蟹新達",
-          "卿燼",
-          "宵宸",
-          "周猩哲",
-          "云晏",
-          "陳猥蜓",
-          "冷語",
-          "任秋狸",
           "艾迪",
-          "玥泥馬步玥了",
-          "真正的壞狗狗",
-          "防禦塔",
           "煙雨心",
+          "小建",
+          "玥泥馬步玥了",
+          "防禦塔",
           "洛绾顏",
-          "小阿嬤丶",
-          "冖灬冖",
-          "魚兒派丶",
-          "萌萌小蕉",
           "清麟",
           "予妳丶",
-          "李豬恩",
-          "王嘉鵝",
-          "鳩杰倫",
+          "冖灬冖",
+          "小阿嬤丶",
+          "魚兒派丶",
+          "萌萌小蕉",
           "衛宮家的飯",
           "頌崴龍",
+          "鳩杰倫",
+          "王嘉鵝",
+          "李豬恩",
           "雪糕好好吃",
-          "希希哈囉",
+          "我不是宋管訓",
+          "緣結哈囉",
+          "亦安",
           "檸檬哈囉",
           "柚梨就夠",
-          "亦安",
-          "緣結哈囉",
-          "我不是宋管訓",
-          "依恋丶",
-          "樂優",
-          "霜泥馬步霜了",
+          "希希哈囉",
           "芋泥派丶",
           "閃光皮皮憨",
-          "煙雨綿綿"
+          "樂優",
+          "霜泥馬步霜了",
+          "依恋丶",
+          "煙雨綿綿",
+          "蔡虛鯤",
+          "蟹新達",
+          "卿燼",
+          "丶冬眠",
+          "嘻丶",
+          "羊超越",
+          "云晏",
+          "宵宸",
+          "陳猥蜓",
+          "周猩哲",
+          "任秋狸",
+          "冷語"
         ],
         "teamTowers": 6,
         "opponentTowers": 6
@@ -2352,9 +2352,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "淡鹿鹿鹿",
@@ -2373,7 +2373,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "天才少女笑笑",
@@ -2392,7 +2392,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "防禦塔",
@@ -2411,7 +2411,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小建",
@@ -2428,9 +2428,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "attack",
-            "subgroup": "進攻一-1隊",
+            "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "王嘉鵝",
@@ -2449,7 +2449,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小阿嬤丶",
@@ -2468,7 +2468,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "魚兒派丶",
@@ -2487,7 +2487,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "冷語",
@@ -2504,7 +2504,7 @@
             "saveCount": 13,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -2525,7 +2525,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "柚梨就夠",
@@ -2542,9 +2542,9 @@
             "saveCount": 0,
             "burnCount": 36,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "周猩哲",
@@ -2561,9 +2561,9 @@
             "saveCount": 12,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "因為我很好色",
@@ -2582,7 +2582,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "云晏",
@@ -2599,9 +2599,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "師清漪",
@@ -2620,7 +2620,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "亦安",
@@ -2637,9 +2637,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "穆紫嫣",
@@ -2658,7 +2658,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "冖灬冖",
@@ -2677,7 +2677,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "卿燼",
@@ -2694,9 +2694,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "真正的壞狗狗",
@@ -2713,9 +2713,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "attack",
-            "subgroup": "進攻二-1隊",
+            "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小墨子",
@@ -2734,7 +2734,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "雪糕好好吃",
@@ -2753,7 +2753,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "依恋丶",
@@ -2770,9 +2770,9 @@
             "saveCount": 0,
             "burnCount": 31,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "樂優",
@@ -2789,9 +2789,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "頌崴龍",
@@ -2810,7 +2810,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "今晚陪魚條失眠",
@@ -2829,7 +2829,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "彼岸乄",
@@ -2848,7 +2848,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "霜泥馬步霜了",
@@ -2865,9 +2865,9 @@
             "saveCount": 10,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "希希哈囉",
@@ -2884,9 +2884,9 @@
             "saveCount": 12,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "蔡虛鯤",
@@ -2903,9 +2903,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "宵宸",
@@ -2922,9 +2922,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小雷丶",
@@ -2943,7 +2943,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "煙雨心",
@@ -2962,7 +2962,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "今晚等木楓哄睡",
@@ -2978,10 +2978,10 @@
             "death": 4,
             "saveCount": 0,
             "burnCount": 0,
-            "groupType": "bodyguard",
-            "subgroup": "進攻一-3隊(保鑣)",
+            "groupType": "attack",
+            "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "羊超越",
@@ -2998,9 +2998,9 @@
             "saveCount": 8,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "清麟",
@@ -3019,7 +3019,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "嘻丶",
@@ -3036,7 +3036,7 @@
             "saveCount": 0,
             "burnCount": 42,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -3057,7 +3057,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "檸檬哈囉",
@@ -3074,9 +3074,9 @@
             "saveCount": 9,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "鳩杰倫",
@@ -3095,7 +3095,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "玥泥馬步玥了",
@@ -3114,7 +3114,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "陳猥蜓",
@@ -3131,9 +3131,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "不見",
@@ -3152,7 +3152,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "李豬恩",
@@ -3171,7 +3171,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻二-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "煙雨綿綿",
@@ -3188,7 +3188,7 @@
             "saveCount": 11,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -3226,9 +3226,9 @@
             "saveCount": 0,
             "burnCount": 29,
             "groupType": "defense",
-            "subgroup": "防守二隊(雙碎)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "眷恋丶",
@@ -3247,7 +3247,7 @@
             "groupType": "attack",
             "subgroup": "進攻一-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "我不是姜念念",
@@ -3266,7 +3266,7 @@
             "groupType": "bodyguard",
             "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "萌萌小蕉",
@@ -3285,7 +3285,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-2隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "小瘦几",
@@ -3301,10 +3301,10 @@
             "death": 12,
             "saveCount": 0,
             "burnCount": 0,
-            "groupType": "attack",
-            "subgroup": "進攻一-1隊",
+            "groupType": "bodyguard",
+            "subgroup": "進攻一-3隊(保鑣)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "蟹新達",
@@ -3321,9 +3321,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "閃光皮皮憨",
@@ -3340,9 +3340,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "芋泥派丶",
@@ -3359,7 +3359,7 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守二隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "medium"
           },
@@ -3399,7 +3399,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "緣結哈囉",
@@ -3416,9 +3416,9 @@
             "saveCount": 0,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守一隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "艾迪",
@@ -3437,7 +3437,7 @@
             "groupType": "attack",
             "subgroup": "進攻二-1隊",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           },
           {
             "name": "丶冬眠",
@@ -3454,9 +3454,9 @@
             "saveCount": 11,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守一隊(雙神)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
-            "assignmentConfidence": "medium"
+            "assignmentConfidence": "high"
           }
         ],
         "opponentPlayers": [
@@ -4552,66 +4552,66 @@
           "totalTaken": 3390664238
         },
         "assignmentRosterNames": [
-          "小建",
-          "彼岸乄",
-          "小瘦几",
-          "穆紫嫣",
-          "今晚陪魚條失眠",
-          "不見",
-          "小墨子",
-          "夭夭丶",
-          "因為我很好色",
-          "眷恋丶",
-          "師清漪",
-          "天才少女笑笑",
           "今晚等木楓哄睡",
-          "我不是姜念念",
+          "不見",
+          "真正的壞狗狗",
+          "彼岸乄",
+          "今晚陪魚條失眠",
+          "穆紫嫣",
+          "小墨子",
+          "因為我很好色",
+          "夭夭丶",
+          "師清漪",
+          "眷恋丶",
+          "天才少女笑笑",
+          "金初一",
           "小雷丶",
           "龍猫",
-          "金初一",
+          "小瘦几",
+          "我不是姜念念",
           "淡鹿鹿鹿",
-          "蔡虛鯤",
-          "羊超越",
-          "丶冬眠",
-          "嘻丶",
-          "蟹新達",
-          "卿燼",
-          "宵宸",
-          "周猩哲",
-          "云晏",
-          "陳猥蜓",
-          "冷語",
-          "任秋狸",
           "艾迪",
-          "玥泥馬步玥了",
-          "真正的壞狗狗",
-          "防禦塔",
           "煙雨心",
+          "小建",
+          "玥泥馬步玥了",
+          "防禦塔",
           "洛绾顏",
-          "小阿嬤丶",
-          "冖灬冖",
-          "魚兒派丶",
-          "萌萌小蕉",
           "清麟",
           "予妳丶",
-          "李豬恩",
-          "王嘉鵝",
-          "鳩杰倫",
+          "冖灬冖",
+          "小阿嬤丶",
+          "魚兒派丶",
+          "萌萌小蕉",
           "衛宮家的飯",
           "頌崴龍",
+          "鳩杰倫",
+          "王嘉鵝",
+          "李豬恩",
           "雪糕好好吃",
-          "希希哈囉",
+          "我不是宋管訓",
+          "緣結哈囉",
+          "亦安",
           "檸檬哈囉",
           "柚梨就夠",
-          "亦安",
-          "緣結哈囉",
-          "我不是宋管訓",
-          "依恋丶",
-          "樂優",
-          "霜泥馬步霜了",
+          "希希哈囉",
           "芋泥派丶",
           "閃光皮皮憨",
-          "煙雨綿綿"
+          "樂優",
+          "霜泥馬步霜了",
+          "依恋丶",
+          "煙雨綿綿",
+          "蔡虛鯤",
+          "蟹新達",
+          "卿燼",
+          "丶冬眠",
+          "嘻丶",
+          "羊超越",
+          "云晏",
+          "宵宸",
+          "陳猥蜓",
+          "周猩哲",
+          "任秋狸",
+          "冷語"
         ],
         "teamTowers": 5,
         "opponentTowers": 7
