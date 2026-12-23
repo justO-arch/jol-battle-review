@@ -2637,7 +2637,7 @@
     <div class="section-title">BOSS 預設值</div>
     <div class="section-body">
       <div style="font-size:12px;color:#0066cc;margin-bottom:10px;letter-spacing:1px;">PVE BOSS</div>
-      <p class="formula-note">苦海普通的首領抵禦暫採參考值 44,950，氣盾未提供，預設為 0。</p>
+      <p class="formula-note">苦海、淨土普通採 3.1.1 團本木樁屬性表；表上沒有氣盾，預設為 0。</p>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:600px;margin-bottom:16px;">
           <thead>
@@ -2654,12 +2654,21 @@
           <tbody>
             <tr>
               <td style="padding:4px 8px;"><input type="text" id="set_boss_pve_5_name" value="六道冥途・苦海・普通" style="width:100%;min-width:150px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#0066cc;padding:4px 6px;font-size:12px;"></td>
-              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_def" value="45910" style="width:80px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_def" value="45931" style="width:80px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
               <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_block" value="8930" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
               <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_critRes" value="8930" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
               <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_qiShield" value="0" style="width:60px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
               <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_elemRes" value="8930" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
-              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_bossRes" value="44950" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_5_bossRes" value="44914" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+            </tr>
+            <tr>
+              <td style="padding:4px 8px;"><input type="text" id="set_boss_pve_6_name" value="六道冥途・淨土・普通" style="width:100%;min-width:150px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#0066cc;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_def" value="50365" style="width:80px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_block" value="9792" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_critRes" value="9792" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_qiShield" value="0" style="width:60px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_elemRes" value="9792" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
+              <td style="padding:4px 8px;"><input type="number" id="set_boss_pve_6_bossRes" value="47548" style="width:70px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#333333;padding:4px 6px;font-size:12px;"></td>
             </tr>
             <tr>
               <td style="padding:4px 8px;"><input type="text" id="set_boss_pve_0_name" value="南海亂墟·普通" style="width:100%;min-width:150px;background:#ffffff;border:1px solid #cccccc;border-radius:3px;color:#0066cc;padding:4px 6px;font-size:12px;"></td>
@@ -3053,7 +3062,8 @@ const PVE_BOSSES = [
   { name: '天機英雄',   def: 17182, block: 3568, critRes: 3280, qiShield: 0, elemRes: 3310, bossRes: 14040 },
   { name: '幫會外塔',   def: 1100,  block: 300,  critRes: 150,  qiShield: 0, elemRes: 0,    bossRes: 0 },
   { name: '南海亂墟·淺海·英雄', def: 31556, block: 6310, critRes: 6133, qiShield: 0, elemRes: 6130, bossRes: 27400 },
-  { name: '六道冥途・苦海・普通', def: 45910, block: 8930, critRes: 8930, qiShield: 0, elemRes: 8930, bossRes: 44950 }
+  { name: '六道冥途・苦海・普通', def: 45931, block: 8930, critRes: 8930, qiShield: 0, elemRes: 8930, bossRes: 44914 },
+  { name: '六道冥途・淨土・普通', def: 50365, block: 9792, critRes: 9792, qiShield: 0, elemRes: 9792, bossRes: 47548 }
 ];
 
 // 攻克括號內的固定基底：2026-12-05 用兩組 PVP 面板的元素占比反推（第一組要 4467～4601、第二組 4345～4463），取交會的 4465；PVE 依使用者決定用同一個值
@@ -3122,25 +3132,31 @@ const COMBAT_BUFF_STORAGE_KEY = `${STORAGE_KEY}_combat_buffs`;
 const COMBAT_BUFF_PAGES = {
   neigong: { title: '內功/裝備比較', calc: 'calcNeigong' }
 };
+// 3.1.1 同心一力 1 級（2026-12-23 使用者提供的遊戲畫面）；流派克制、流派抵禦是滄瀾提供的，只有 PVP 算
 const TONGXIN_BUFF_DELTA = {
-  hit: 532,
-  crit: 480,
-  elemAtk: 171,
-  breakDef: 400,
-  bDef: 1600,
-  bBlock: 532,
-  bCritRes: 320,
-  bElemRes: 552,
-  hp: 12801
+  hit: 1400,
+  crit: 1680,
+  elemAtk: 1350,
+  breakDef: 4208,
+  styleOver: 2336,
+  bDef: 4208,
+  bBlock: 1400,
+  bCritRes: 1680,
+  bElemRes: 1448,
+  bStyleRes: 2340,
+  hp: 44944
 };
+const TONGXIN_BUFF_VERSION = '3.1.1';
+const TONGXIN_BUFF_PRIOR = { hit: 532, crit: 480, elemAtk: 171, breakDef: 400, bDef: 1600, bBlock: 532, bCritRes: 320, bElemRes: 552, hp: 12801 };
 const TONGXIN_BUFF_FIELDS = [
-  ['hit', '命中'], ['crit', '會心'], ['elemAtk', '元素攻擊'], ['breakDef', '破防'],
-  ['bDef', '防禦'], ['bBlock', '格擋'], ['bCritRes', '抗會心'], ['bElemRes', '元素抗性'], ['hp', '氣血']
+  ['hit', '命中'], ['crit', '會心'], ['elemAtk', '元素攻擊'], ['breakDef', '破防'], ['styleOver', '流派克制'],
+  ['bDef', '防禦'], ['bBlock', '格擋'], ['bCritRes', '抗會心'], ['bElemRes', '元素抗性'], ['bStyleRes', '流派抵禦'], ['hp', '氣血']
 ];
 
 function defaultCombatBuffState() {
   return {
     values: { base: 0, crit: 0, atk: 0, tongxin: { ...TONGXIN_BUFF_DELTA } },
+    tongxinVersion: TONGXIN_BUFF_VERSION,
     pages: {
       neigong: { buff: false, tongxin: false }
     }
@@ -3154,9 +3170,11 @@ function normalizeCombatBuffState(data) {
     const v = parseFloat(data.values?.[key]);
     if (Number.isFinite(v)) base.values[key] = v;
   });
+  // 存檔會蓋掉內建值：3.1.1 之前的存檔，仍等於舊內建值的欄位換成新的，自己改過的保留
+  const priorTongxin = data.tongxinVersion ? {} : TONGXIN_BUFF_PRIOR;
   Object.keys(TONGXIN_BUFF_DELTA).forEach(key => {
     const v = parseFloat(data.values?.tongxin?.[key]);
-    if (Number.isFinite(v)) base.values.tongxin[key] = v;
+    if (Number.isFinite(v) && v !== priorTongxin[key]) base.values.tongxin[key] = v;
   });
   Object.keys(base.pages).forEach(pageKey => {
     base.pages[pageKey].buff = !!data.pages?.[pageKey]?.buff;
@@ -3288,7 +3306,7 @@ function recalcCombatBuffPages() {
 }
 
 function zeroCombatBuffDelta() {
-  return { atk:0, hit:0, crit:0, elemAtk:0, breakDef:0, bDef:0, bBlock:0, bCritRes:0, bElemRes:0, hp:0 };
+  return { atk:0, hit:0, crit:0, elemAtk:0, breakDef:0, styleOver:0, bDef:0, bBlock:0, bCritRes:0, bElemRes:0, bStyleRes:0, hp:0 };
 }
 
 function isZeroCombatBuffDelta(delta) {
@@ -3346,20 +3364,24 @@ function getCombatBuffFieldMap(pageKey) {
       ng_crit: 'crit',
       ng_elementatk: 'elemAtk',
       ng_breakdef: 'breakDef',
+      ng_styleover: 'styleOver',
       ng_mydef: 'bDef',
       ng_myblock: 'bBlock',
       ng_mycritres: 'bCritRes',
       ng_myelemres: 'bElemRes',
+      ng_mystyleres: 'bStyleRes',
       ng_myhp: 'hp',
       ng_eatk: 'atk',
       ng_ehit: 'hit',
       ng_ecrit: 'crit',
       ng_eelemAtk: 'elemAtk',
       ng_ebreakdef: 'breakDef',
+      ng_estyleover: 'styleOver',
       ng_bdef: 'bDef',
       ng_bblock: 'bBlock',
       ng_bcritres: 'bCritRes',
       ng_belemres: 'bElemRes',
+      ng_bstyleres: 'bStyleRes',
       ng_bhp: 'hp'
     });
   }
@@ -4154,6 +4176,13 @@ function isNanHaiPveConstSavedAsPvp(c) {
   return (c.bCrit === 0 || c.bCrit === 165) && isLegacyNanHaiNormalConst({ ...c, bCrit: 0 });
 }
 
+// 3.1.1 之前的苦海普通（防禦 45910、首領抵禦 44950）；六項都沒改過才算舊內建值。值的順序是防禦、格檔、會心抗性、氣盾、元素抗性、首領抵禦
+const KUHAI_BOSS_INDEX = 5;
+const KUHAI_PRIOR_VALUES = [45910, 8930, 8930, 0, 8930, 44950];
+function isPriorKuhaiValues(values) {
+  return values.every((v, i) => parseFloat(v) === KUHAI_PRIOR_VALUES[i]);
+}
+
 function migrateLegacySettings() {
   if (isLegacyJiuGuangConst(PVE_CONST) || isLegacyNanHaiNormalConst(PVE_CONST)) Object.assign(PVE_CONST, DEFAULT_PVE_CONST);
   if (isLegacyJiuGuangConst(PVP_CONST) || isNanHaiPveConstSavedAsPvp(PVP_CONST)) Object.assign(PVP_CONST, DEFAULT_PVP_CONST);
@@ -4170,7 +4199,7 @@ function migrateLegacySettings() {
 
 function currentSettingsPayload() {
   return {
-    formulaVersion: 3,
+    formulaVersion: 4,
     pve: Object.assign({}, PVE_CONST), pvp: Object.assign({}, PVP_CONST),
     pveBosses: PVE_BOSSES.map(b => Object.assign({}, b)),
     xuanji: Object.fromEntries(Object.keys(XUANJI_DEFAULTS).map(id => [id, n(id)])),
@@ -4191,7 +4220,7 @@ function loadSavedSettings() {
     });
     // 舊係數以前只在載入時改，存檔與匯出檔一直是舊值（C-34）；改到了就寫回存檔，公式設定頁提示一次
     const version = d.formulaVersion || 0;
-    if (version < 3) {
+    if (version < 4) {
       if (!version) migrateLegacySettings();
       // 第一版的 PVP 曾沿用苦海擬合值。逐欄保留玩家已調整的設定。
       const previousPvp = { aPen: 40812.5, aElem: 10210.961, cCrit: 5867.205, cHit: 23006.496, baseCrit: 0.05 };
@@ -4201,14 +4230,20 @@ function loadSavedSettings() {
         }
       }
       // 第 3 版（2026-11-29）：基礎會心率改為 0，額外的會心率填在各面板。只改仍是舊預設 5% 的設定
-      for (const c of [PVE_CONST, PVP_CONST]) {
-        if (c.baseCrit === 0.05) c.baseCrit = 0;
+      if (version < 3) {
+        for (const c of [PVE_CONST, PVP_CONST]) {
+          if (c.baseCrit === 0.05) c.baseCrit = 0;
+        }
       }
+      // 第 4 版（2026-12-23）：3.1.1 的苦海普通數值；改過的名稱保留
+      const kuhai = PVE_BOSSES[KUHAI_BOSS_INDEX];
+      const kuhaiUpdated = isPriorKuhaiValues([kuhai.def, kuhai.block, kuhai.critRes, kuhai.qiShield, kuhai.elemRes, kuhai.bossRes]);
+      if (kuhaiUpdated) Object.assign(kuhai, DEFAULT_PVE_BOSSES[KUHAI_BOSS_INDEX], { name: kuhai.name });
       const saved = trySetItem(`${STORAGE_KEY}_calc_settings`, JSON.stringify(currentSettingsPayload()));
       if (!saved) { alertStorageFull('新賽年公式設定'); }
       const note = document.getElementById('settings_migrated_note');
-      if (note && saved) {
-        note.textContent = version < 2
+      if (note && saved && (version < 3 || kuhaiUpdated)) {
+        note.textContent = version === 3 ? '苦海普通的首領數值已更新為 3.1.1。' : version < 2
           ? '已更新新賽年公式設定，PVP 預設採用第三賽年公式圖原值；基礎會心率改為 0，會心率請填在各面板的「會心率 (小數)」。'
           : '基礎會心率已改為 0，會心率請填在各面板的「會心率 (小數)」。';
         note.style.display = '';
@@ -10330,7 +10365,7 @@ function getNgFullAppliedStats(baseAtk, baseDef, baseHp, applied) {
 
 // PVE 公式時對手當首領：可選公式設定裡的首領預設（2026-12-09 PVE 輸出期望、PVP 攻防計算併進本頁）；首領沒有抗會傷
 const NG_BOSS_FIELDS = ['ng_bdef', 'ng_bblock', 'ng_bcritres', 'ng_bqishield', 'ng_belemres', 'ng_bbossres'];
-const NG_BOSS_PRESET_ORDER = [5, 0, 4, 1, 2, 3];
+const NG_BOSS_PRESET_ORDER = [5, 6, 0, 4, 1, 2, 3];
 function renderNgBossPresets() {
   const sel = document.getElementById('ng_boss_preset');
   if (!sel) return;
@@ -11444,7 +11479,7 @@ const TEMPLATE_CLS_LABELS = { shenxiang: '神相', longyin: '龍吟', suimeng: '
 const TEMPLATE_ENEMY_ZHOUTIAN_KEYS = ['metal', 'wood', 'fire', 'earth'];
 const TEMPLATE_BOSS_KEYS = ['bDef', 'bBlock', 'bCritRes', 'bQiShield', 'bElemRes', 'bBossRes'];
 const TEMPLATE_BOSS_LABELS = { bDef: '防禦力', bBlock: '格檔', bCritRes: '會心抗性', bQiShield: '氣盾', bElemRes: '元素抗性', bBossRes: '首領抵禦' };
-const TEMPLATE_BOSS_BUTTON_ORDER = [5, 0, 4, 1, 2, 3];
+const TEMPLATE_BOSS_BUTTON_ORDER = [5, 6, 0, 4, 1, 2, 3];
 // 順序照遊戲的屬性面板（攻擊欄、防禦欄由上往下）；同一列的數值與百分比相鄰；遊戲面板沒有的欄位放在各段最後
 const TEMPLATE_PANEL_FIELDS = [
   ['atk', '攻擊'], ['hit', '命中'], ['crit', '會心'], ['critDmg', '會心傷害(倍率)', '0.001'], ['breakShield', '破盾'], ['elemAtk', '元素攻擊'],
@@ -11516,6 +11551,11 @@ function normalizeTemplate(mode, data) {
     TEMPLATE_BOSS_KEYS.forEach(key => {
       if (data.enemy[key] !== undefined) out.enemy[key] = templateNumber(data.enemy[key]);
     });
+    // 模板存的是首領數值的複本：六項都還是舊的苦海普通就換成新的，自己改過的保留
+    if (isPriorKuhaiValues(TEMPLATE_BOSS_KEYS.map(key => out.enemy[key]))) {
+      const boss = DEFAULT_PVE_BOSSES[KUHAI_BOSS_INDEX];
+      [boss.def, boss.block, boss.critRes, boss.qiShield, boss.elemRes, boss.bossRes].forEach((v, i) => { out.enemy[TEMPLATE_BOSS_KEYS[i]] = v; });
+    }
   }
   return out;
 }
@@ -12180,7 +12220,7 @@ function templateAttackParams(p, delta) {
 function templateDefenseParams(p, delta) {
   return {
     bDef: p.bDef + delta.bDef, bBlock: p.bBlock + delta.bBlock, bCritRes: p.bCritRes + delta.bCritRes,
-    bQiShield: p.bQiShield, bElemRes: p.bElemRes + delta.bElemRes, bStyleRes: p.bStyleRes, antiCrit: p.antiCrit,
+    bQiShield: p.bQiShield, bElemRes: p.bElemRes + delta.bElemRes, bStyleRes: p.bStyleRes + delta.bStyleRes, antiCrit: p.antiCrit,
     oppTechOver: p.techOver, bStyleResPct: p.styleResPct, traitDef: p.traitDefPct / 100, skillRed: p.skillRed || 0, bAllSkillRedPct: p.allSkillRedPct || 0,
   };
 }
@@ -12199,10 +12239,11 @@ function templatePvpParams(tpl, panel, zhoutian = NG_ZHOUTIAN_NONE) {
   const buff = getCombatBuffDeltaForToggles(tpl.buffs);
   const enemy = tpl.enemy;
   const enemyZhoutian = templateEnemyZhoutianBonus(tpl);
+  // 流派克制的增益只在這裡加：PVE 面板的 styleOver 是首領克制，不吃同心一力
   return {
-    myAtk: addNgZhoutianAttack({ ...templateAttackParams(panel, buff), styleOver: panel.styleOver, stylePct: panel.stylePct }, zhoutian),
+    myAtk: addNgZhoutianAttack({ ...templateAttackParams(panel, buff), styleOver: panel.styleOver + buff.styleOver, stylePct: panel.stylePct }, zhoutian),
     oppDef: addNgZhoutianDefense(templateDefenseParams(enemy, buff), enemyZhoutian),
-    oppAtk: addNgZhoutianAttack({ ...templateAttackParams(enemy, buff), styleOver: enemy.styleOver, stylePct: enemy.stylePct }, enemyZhoutian),
+    oppAtk: addNgZhoutianAttack({ ...templateAttackParams(enemy, buff), styleOver: enemy.styleOver + buff.styleOver, stylePct: enemy.stylePct }, enemyZhoutian),
     myDef: addNgZhoutianDefense(templateDefenseParams(panel, buff), zhoutian),
     myHp: panel.hp + buff.hp,
     enemyHp: enemy.hp + buff.hp,
