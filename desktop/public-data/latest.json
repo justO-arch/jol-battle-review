@@ -1,7 +1,7 @@
 {
   "app": "battle_review",
   "version": 1,
-  "exported_at": "2026-12-23T14:48:58.314Z",
+  "exported_at": "2026-12-23T14:51:07.096Z",
   "state": {
     "battles": [
       {
@@ -179,7 +179,7 @@
             "saveCount": 8,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守四隊(雙碎)",
+            "subgroup": "防守三隊(雙神)",
             "specialRoles": [],
             "assignmentConfidence": "high"
           },
@@ -1148,7 +1148,7 @@
             "saveCount": 11,
             "burnCount": 0,
             "groupType": "defense",
-            "subgroup": "防守三隊(雙神)",
+            "subgroup": "防守四隊(雙碎)",
             "specialRoles": [],
             "assignmentConfidence": "high"
           }
@@ -2297,13 +2297,13 @@
           "蔡虛鯤",
           "蟹新達",
           "卿燼",
-          "丶冬眠",
           "嘻丶",
           "羊超越",
+          "周猩哲",
+          "丶冬眠",
           "云晏",
           "宵宸",
           "陳猥蜓",
-          "周猩哲",
           "任秋狸",
           "冷語"
         ],
