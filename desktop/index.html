@@ -5040,6 +5040,7 @@
                       <th>人次</th>
                       <th>擊敗</th>
                       <th>重傷</th>
+                      <th>淨擊殺</th>
                       <th>人傷</th>
                       <th>治療量</th>
                       <th>塔傷</th>
@@ -5358,6 +5359,17 @@ function receivedSpringTotal(players) {
   return sum(players, 'receivedSpringCount');
 }
 
+// 重傷+吃泉、淨擊殺（使用者定義，2026-12-30）：11/28 前的戰報沒有吃泉紀錄，算不出來是 null，不能當成 0
+function deathWithSpringOf(row) {
+  return Number.isInteger(row?.receivedSpringCount) ? Number(row.death || 0) + row.receivedSpringCount : null;
+}
+
+function netKillOf(row) {
+  const lost = deathWithSpringOf(row);
+  return lost == null ? null : Number(row.kill || 0) - lost;
+}
+
+// 只平均有紀錄的人次；淨擊殺、重傷+吃泉也用這個平均
 function averageReceivedSpring(counts) {
   const recorded = counts.filter(Number.isInteger);
   return recorded.length ? recorded.reduce((total, count) => total + count, 0) / recorded.length : null;
@@ -5626,6 +5638,8 @@ const PLAYER_COMPARE_METRICS = [
   { key: 'avgKill', label: '平均擊敗', better: 'high', format: value => fmtAvg(value), applicable: player => player.job !== '素問' },
   { key: 'avgAssist', label: '平均助攻', better: 'high', format: value => fmtAvg(value) },
   { key: 'avgDeath', label: '平均重傷', better: 'low', format: value => fmtAvg(value) },
+  { key: 'avgDeathWithSpring', label: '平均重傷+吃泉', better: 'low', format: value => formatReceivedSpring(value, fmtAvg), needsSpring: true },
+  { key: 'avgNetKill', label: '平均淨擊殺', better: 'high', format: value => formatReceivedSpring(value, fmtAvg), needsSpring: true, applicable: player => player.job !== '素問' },
   { key: 'avgKillPerDeath', label: '擊殺/重傷', better: 'high', format: value => fmtF(value || 0, 2), applicable: player => player.job !== '素問' },
   { key: 'avgPvpDamage', label: '平均人傷', better: 'high', format: value => fmtLarge(value), applicable: player => player.job !== '素問' },
   { key: 'avgPvpPerKill', label: '人傷/擊殺數', better: 'low', format: value => fmtPvpPerKill(value), applicable: player => player.job !== '素問' },
@@ -5651,6 +5665,7 @@ const PROFESSION_TABLE_COLUMNS = [
   { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
+  { label: '平均淨擊殺', key: 'avgNetKill' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
   { label: '平均人傷', key: 'avgPvpDamage' },
   { label: '人傷/擊殺數', key: 'avgPvpPerKill' },
@@ -5680,7 +5695,7 @@ const PLAYER_QUADRANT_DEFAULT_AXES = { x: 'avgDeath', y: 'avgKill' };
 // 越少越好的軸反過來，少的在右邊或上面：重傷（使用者要求，2026-10-22）、人傷/擊殺數（2026-10-23）
 const PLAYER_QUADRANT_REVERSED_KEYS = new Set(['avgDeath', 'avgPvpPerKill']);
 const PLAYER_QUADRANT_LARGE_KEYS = new Set(['avgPvpDamage', 'avgPvpPerKill', 'avgBuildDamage', 'avgBuildPerDeath', 'avgTakenDamage', 'avgTakenPerDeath', 'avgHeal', 'avgNetHeal']);
-const PLAYER_QUADRANT_TOOLTIP_KEYS = ['avgKill', 'avgReceivedSpring', 'avgDeath', 'avgPvpDamage', 'avgBuildDamage', 'avgTakenDamage', 'avgHeal', 'avgNetHeal', 'avgSave', 'avgBurn', 'avgSpring'];
+const PLAYER_QUADRANT_TOOLTIP_KEYS = ['avgKill', 'avgReceivedSpring', 'avgDeath', 'avgNetKill', 'avgPvpDamage', 'avgBuildDamage', 'avgTakenDamage', 'avgHeal', 'avgNetHeal', 'avgSave', 'avgBurn', 'avgSpring'];
 const PLAYER_QUADRANT_LABEL_LIMIT = 120;
 let playerQuadrantAxes = { ...PLAYER_QUADRANT_DEFAULT_AXES };
 // 分界線 X、Y 一起用平均數或中位數，預設平均數（使用者決定，2026-10-23；人數少時中位數常常剛好壓在某個人身上）
@@ -5696,6 +5711,7 @@ const DPS_PROFESSION_TABLE_COLUMNS = [
   { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
+  { label: '平均淨擊殺', key: 'avgNetKill' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
   { label: '平均人傷', key: 'avgPvpDamage' },
   { label: '人傷/擊殺數', key: 'avgPvpPerKill' },
@@ -5714,6 +5730,7 @@ const IRON_PROFESSION_TABLE_COLUMNS = [
   { label: '平均吃泉', key: 'avgReceivedSpring' },
   { label: '平均助攻', key: 'avgAssist' },
   { label: '平均重傷', key: 'avgDeath' },
+  { label: '平均淨擊殺', key: 'avgNetKill' },
   { label: '擊殺/重傷', key: 'avgKillPerDeath' },
   { label: '平均人傷', key: 'avgPvpDamage' },
   { label: '人傷/擊殺數', key: 'avgPvpPerKill' },
@@ -8309,6 +8326,8 @@ function summarizeLookupHistory(item, history, groupFilter) {
     bodyguardCount: countGroups('bodyguard'),
     avgKill: sum(sample, 'kill') / history.length,
     avgReceivedSpring: averageReceivedSpring(sample.map(p => p.receivedSpringCount)),
+    avgDeathWithSpring: averageReceivedSpring(sample.map(deathWithSpringOf)),
+    avgNetKill: averageReceivedSpring(sample.map(netKillOf)),
     avgAssist: sum(sample, 'assist') / history.length,
     avgDeath: sum(sample, 'death') / history.length,
     avgKillPerDeath: sum(sample, 'kill') / Math.max(sum(sample, 'death'), 1),
@@ -8408,6 +8427,14 @@ function comparePlayerMetrics(player, cohortRows, sourceRows = cohortRows) {
 }
 
 function computeMetricComparison(player, cohortRows, metric) {
+  // 沒有吃泉紀錄的人不放進比較（當成 0 會變成重傷+吃泉最少）；本人沒有紀錄就不排名
+  if (metric.needsSpring) {
+    if (player?.[metric.key] == null) {
+      return { metric, playerValue: null, average: null, median: null, extreme: null, worst: null, stddev: null, rank: null, count: 0, percentile: null, averageScore: null, medianScore: null, note: '無紀錄', na: true };
+    }
+    const recorded = cohortRows.filter(row => row[metric.key] != null);
+    cohortRows = recorded.length ? recorded : [player];
+  }
   const values = cohortRows.map(row => Number(row[metric.key] || 0));
   const playerValue = Number(player?.[metric.key] || 0);
   const average = values.length ? values.reduce((acc, value) => acc + value, 0) / values.length : 0;
@@ -8738,6 +8765,17 @@ function renderRoleFitScoreCard(scores, options = {}) {
 }
 
 // 重傷軸標的是平均重傷次數，越少越好、畫在越外圈；軸名寫「生存(重傷少)」（使用者決定，2026-10-23；「生存(重傷)」「重傷」都容易誤會成重傷越多越外）
+// 重傷和吃泉合併計數（使用者要求，2026-12-30）；所選場次都沒有吃泉紀錄的人照舊只看重傷
+function survivalRadarAxis(player) {
+  return player.avgDeathWithSpring == null
+    ? { key: 'avgDeath', label: '生存(重傷少)' }
+    : { key: 'avgDeathWithSpring', label: '生存(重傷+吃泉少)', labelLines: ['生存', '重傷+吃泉少'], labelShift: -7 };
+}
+
+function isSurvivalRadarKey(key) {
+  return key === 'avgDeath' || key === 'avgDeathWithSpring';
+}
+
 function playerRadarAxes(player) {
   if (player.job === '素問') {
     return [
@@ -8746,7 +8784,7 @@ function playerRadarAxes(player) {
       { key: 'avgSave', label: '化羽' },
       { key: 'avgAssist', label: '助攻' },
       { key: 'avgTakenDamage', label: '承傷' },
-      { key: 'avgDeath', label: '生存(重傷少)' },
+      survivalRadarAxis(player),
     ];
   }
   const base = [
@@ -8755,7 +8793,7 @@ function playerRadarAxes(player) {
     { key: 'avgPvpDamage', label: '人傷' },
     { key: 'avgBuildDamage', label: '塔傷' },
     { key: 'avgTakenDamage', label: '承傷' },
-    { key: 'avgDeath', label: '生存(重傷少)' },
+    survivalRadarAxis(player),
   ];
   if (player.job === '九靈') base[4] = { key: 'avgBurn', label: '焚骨' };
   if (player.job === '潮光') base[4] = { key: 'avgSpring', label: '清泉' };
@@ -8786,7 +8824,7 @@ function fmtRadarAbsoluteValue(key, value) {
 }
 
 function showRadarAbsoluteBestValue(key) {
-  return ['avgKill', 'avgAssist', 'avgBurn', 'avgSpring', 'avgBuildDamage', 'avgSave', 'avgDeath', 'avgHeal', 'avgNetHeal', 'avgTakenDamage', 'avgPvpDamage'].includes(key);
+  return ['avgKill', 'avgAssist', 'avgBurn', 'avgSpring', 'avgBuildDamage', 'avgSave', 'avgDeath', 'avgDeathWithSpring', 'avgHeal', 'avgNetHeal', 'avgTakenDamage', 'avgPvpDamage'].includes(key);
 }
 
 function useThreeLineRadarAbsoluteLabel(key) {
@@ -8799,7 +8837,7 @@ function deathRadarBase(item) {
 
 function absoluteRadarMetricValue(axis, item, field = 'playerValue') {
   const rawValue = Number(item?.[field] || 0);
-  if (axis.key !== 'avgDeath') return rawValue;
+  if (!isSurvivalRadarKey(axis.key)) return rawValue;
   return Math.max(0, deathRadarBase(item) - rawValue);
 }
 
@@ -8820,7 +8858,7 @@ function formatRadarAxisRankText(axis, comparisons) {
   }
   return normalizeRadarAxisLabel({
     ...axis,
-    labelLines: [axis.label, `${fmtRadarDecimal(item.rank)}/${fmtRadarDecimal(item.count)}`],
+    labelLines: [...normalizeRadarAxisLabel(axis).labelLines, `${fmtRadarDecimal(item.rank)}/${fmtRadarDecimal(item.count)}`],
   });
 }
 
@@ -8836,7 +8874,7 @@ function formatRadarAxisAbsoluteText(axis, comparisons) {
     labelLines: showRadarAbsoluteBestValue(axis.key)
       ? (useThreeLineRadarAbsoluteLabel(axis.key)
         ? [axis.label, valueText, `/${bestText}`]
-        : [axis.label, `${valueText}/${bestText}`])
+        : [...normalizeRadarAxisLabel(axis).labelLines, `${valueText}/${bestText}`])
       : [axis.label, valueText],
   });
 }
@@ -8844,7 +8882,7 @@ function formatRadarAxisAbsoluteText(axis, comparisons) {
 function absoluteRadarUpperBound(axis, comparisons) {
   const item = comparisons.find(entry => entry.metric.key === axis.key);
   if (!item || item.na) return 1;
-  if (axis.key === 'avgDeath') {
+  if (isSurvivalRadarKey(axis.key)) {
     const base = deathRadarBase(item);
     const best = Math.max(0, base - Number(item.extreme || 0));
     const average = Math.max(0, base - Number(item.average || 0));
@@ -8905,7 +8943,8 @@ function renderRadarCard(title, axes, scores, color, note) {
     const x = centerX + Math.cos(angle) * (radius + 26);
     const y = centerY + Math.sin(angle) * (radius + 26);
     const lines = axis.labelLines || [axis.label];
-    const dyStart = lines.length >= 3 ? -14 : lines.length === 2 ? -7 : 0;
+    // 軸名佔兩行時往上移半行，最下面一行才不會壓到外圈的格線
+    const dyStart = (lines.length >= 3 ? -14 : lines.length === 2 ? -7 : 0) + (axis.labelShift || 0);
     return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" class="radar-axis-label">${lines.map((line, lineIndex) => `<tspan x="${x.toFixed(1)}" dy="${lineIndex === 0 ? dyStart : 14}">${escHtml(line)}</tspan>`).join('')}</text>`;
   }).join('');
   return `
@@ -9086,19 +9125,22 @@ function buildPlayerRadarCharts(player, comparisons) {
     absoluteAxes: axes.map(axis => formatRadarAxisAbsoluteText(axis, comparisons)),
     prScores,
     absoluteScores,
+    survivalNote: axes.some(axis => axis.key === 'avgDeathWithSpring')
+      ? '重傷+吃泉越少越外圈，只算有吃泉紀錄的場次。'
+      : '重傷越少越外圈。',
   };
 }
 
 // 比較對象的說明一律紅字（使用者要求，2026-10-23）；fixedCohort 是重點人物依項目指定的團別
 function renderPlayerRadarModalCharts(player, comparisons, cohortRows, sourceLabel = '職業表現', fixedCohort = null) {
-  const { prAxes, absoluteAxes, prScores, absoluteScores } = buildPlayerRadarCharts(player, comparisons);
+  const { prAxes, absoluteAxes, prScores, absoluteScores, survivalNote } = buildPlayerRadarCharts(player, comparisons);
   return `
     ${fixedCohort
       ? `<div class="radar-cohort-note">依${escHtml(sourceLabel)}勾選的場次產生，比較對象固定為${escHtml(fixedCohort.label)}，共 ${fmtNumber(cohortRows.length)} 人。${fixedCohort.outside ? `這位玩家在這些場次不在${escHtml(fixedCohort.label)}，僅供橫向參考。` : ''}</div>`
       : `<div class="radar-cohort-note">依${escHtml(sourceLabel)}目前篩選條件產生，比較對象固定為同職業，共 ${fmtNumber(cohortRows.length)} 人。</div>`}
     <div class="radar-modal-grid">
-      ${renderRadarCard('玩家能力圖（排名/人數）', prAxes, prScores, 'var(--chart-1)', '依玩家各軸 PR 畫出，外圈保留 5% 空白；重傷越少越外圈。')}
-      ${renderRadarCard('玩家絕對數值圖（玩家數值/最佳數值）', absoluteAxes, absoluteScores, 'var(--chart-2)', '依玩家目前平均數值換算；重傷越少越外圈。')}
+      ${renderRadarCard('玩家能力圖（排名/人數）', prAxes, prScores, 'var(--chart-1)', `依玩家各軸 PR 畫出，外圈保留 5% 空白；${survivalNote}`)}
+      ${renderRadarCard('玩家絕對數值圖（玩家數值/最佳數值）', absoluteAxes, absoluteScores, 'var(--chart-2)', `依玩家目前平均數值換算；${survivalNote}`)}
     </div>
   `;
 }
@@ -9112,6 +9154,7 @@ function renderPlayerRadarSection(player, comparisons, cohortRows) {
     absoluteAxes: playerAbsoluteAxes,
     prScores: playerScores,
     absoluteScores: playerAbsoluteScores,
+    survivalNote,
   } = buildPlayerRadarCharts(player, comparisons);
   const medianScores = axes.map(axis => {
     const item = map.get(axis.key);
@@ -9137,7 +9180,7 @@ function renderPlayerRadarSection(player, comparisons, cohortRows) {
       <div style="font-weight:800; color:var(--accent-2); margin-bottom:6px;">相對位置（PR）</div>
       <div style="margin-bottom:10px; color:var(--text);">排名越前面表現越好。假設你各項數據都排名接近第一，承傷高但保活也很好，就越接近滿滿的六邊形。</div>
       <div class="radar-grid">
-        ${renderRadarCard('玩家能力圖（排名/人數）', playerPrAxes, playerScores, 'var(--chart-1)', '依玩家各軸 PR 畫出，外圈保留 5% 空白；重傷越少越外圈。')}
+        ${renderRadarCard('玩家能力圖（排名/人數）', playerPrAxes, playerScores, 'var(--chart-1)', `依玩家各軸 PR 畫出，外圈保留 5% 空白；${survivalNote}`)}
         ${renderRadarCard(`比較對象中位數圖（${fmtNumber(cohortRows.length)}人）`, axes, medianScores, 'var(--chart-3)', '中位數 = 排名正中間那個人的對應數據；這張圖依比較對象中位數對應的 PR 畫出。')}
         ${renderRadarCard(`比較對象平均數圖（${fmtNumber(cohortRows.length)}人）`, axes, averageScores, 'var(--chart-2)', '依比較對象平均數對應的 PR 畫出。')}
       </div>
@@ -9145,7 +9188,7 @@ function renderPlayerRadarSection(player, comparisons, cohortRows) {
       <div style="font-weight:800; color:var(--accent-2); margin-bottom:6px;">絕對數值</div>
       <div style="margin-bottom:10px; color:var(--text);">絕對數據越接近第一名越好。假設你是擊殺第二名，但你的擊殺數據只有第一名的一半，那這個圖上看起來也不會很厲害。</div>
       <div class="radar-grid">
-        ${renderRadarCard('玩家絕對數值圖（玩家數值/最佳數值）', playerAbsoluteAxes, playerAbsoluteScores, 'var(--chart-1)', '依玩家目前平均數值換算；重傷越少越外圈。')}
+        ${renderRadarCard('玩家絕對數值圖（玩家數值/最佳數值）', playerAbsoluteAxes, playerAbsoluteScores, 'var(--chart-1)', `依玩家目前平均數值換算；${survivalNote}`)}
         ${renderRadarCard(`比較對象中位數圖（${fmtNumber(cohortRows.length)}人）`, axes, medianAbsoluteScores, 'var(--chart-3)', '中位數 = 排名正中間那個人的對應數據；這張圖依比較對象中位數換算。')}
         ${renderRadarCard(`比較對象平均數圖（${fmtNumber(cohortRows.length)}人）`, axes, averageAbsoluteScores, 'var(--chart-2)', '依比較對象平均數換算。')}
       </div>
@@ -9304,6 +9347,7 @@ function professionRows(options = {}) {
         avgNetHeal: sum(sample, 'netHeal') / history.length,
         avgBurn: sum(sample, 'burnCount') / history.length,
         avgReceivedSpring: averageReceivedSpring(sample.map(p => p.receivedSpringCount)),
+        avgNetKill: averageReceivedSpring(sample.map(netKillOf)),
         avgSave: sum(sample, 'saveCount') / history.length,
         avgSpring: sum(sample, 'saveCount') / history.length,
         reviewSuggestCount: history.filter(h => ['priority', 'secondary'].includes(h.raw.level)).length,
@@ -9328,9 +9372,9 @@ function professionRows(options = {}) {
         if (diff !== 0) return sortOrder === 'asc' ? diff : -diff;
         return a.name.localeCompare(b.name, 'zh-Hant');
       }
-      // 依治療類欄位排序時，不是該職業的列（顯示「-」）一律排在最後
-      const aFits = professionColumnApplies(sortField, a.job) && (sortField !== 'avgReceivedSpring' || a.avgReceivedSpring != null);
-      const bFits = professionColumnApplies(sortField, b.job) && (sortField !== 'avgReceivedSpring' || b.avgReceivedSpring != null);
+      // 依治療類欄位排序時，不是該職業的列（顯示「-」）一律排在最後；沒有吃泉紀錄的列（顯示「—」）也是
+      const aFits = professionColumnApplies(sortField, a.job) && a[sortField] != null;
+      const bFits = professionColumnApplies(sortField, b.job) && b[sortField] != null;
       if (aFits !== bFits) return aFits ? -1 : 1;
       const av = Number(a[sortField] || 0);
       const bv = Number(b[sortField] || 0);
@@ -9352,6 +9396,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
     players: new Set(),
     kill: 0,
     receivedSpringCounts: [],
+    netKills: [],
     assist: 0,
     pvpDamage: 0,
     buildDamage: 0,
@@ -9371,6 +9416,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
       bucket.players.add(canonicalPlayerName(player.name));
       bucket.kill += Number(player.kill || 0);
       bucket.receivedSpringCounts.push(player.receivedSpringCount);
+      bucket.netKills.push(netKillOf(player));
       bucket.assist += Number(player.assist || 0);
       bucket.pvpDamage += Number(player.pvpDamage || 0);
       bucket.buildDamage += Number(player.buildDamage || 0);
@@ -9389,6 +9435,7 @@ function dpsProfessionAverageRows(sortConfig = dpsProfessionTableSort) {
       playerCount: row.players.size,
       avgKill: row.kill / row.entries,
       avgReceivedSpring: averageReceivedSpring(row.receivedSpringCounts),
+      avgNetKill: averageReceivedSpring(row.netKills),
       avgAssist: row.assist / row.entries,
       avgDeath: row.death / row.entries,
       avgKillPerDeath: row.kill / Math.max(row.death, 1),
@@ -9429,6 +9476,7 @@ function professionAverageSummaryRow(targetJob) {
     players: new Set(),
     kill: 0,
     receivedSpringCounts: [],
+    netKills: [],
     assist: 0,
     pvpDamage: 0,
     buildDamage: 0,
@@ -9449,6 +9497,7 @@ function professionAverageSummaryRow(targetJob) {
       bucket.players.add(canonicalPlayerName(player.name));
       bucket.kill += Number(player.kill || 0);
       bucket.receivedSpringCounts.push(player.receivedSpringCount);
+      bucket.netKills.push(netKillOf(player));
       bucket.assist += Number(player.assist || 0);
       bucket.pvpDamage += Number(player.pvpDamage || 0);
       bucket.buildDamage += Number(player.buildDamage || 0);
@@ -9468,6 +9517,7 @@ function professionAverageSummaryRow(targetJob) {
     playerCount: bucket.players.size,
     avgKill: bucket.kill / bucket.entries,
     avgReceivedSpring: averageReceivedSpring(bucket.receivedSpringCounts),
+    avgNetKill: averageReceivedSpring(bucket.netKills),
     avgAssist: bucket.assist / bucket.entries,
     avgDeath: bucket.death / bucket.entries,
     avgKillPerDeath: bucket.kill / Math.max(bucket.death, 1),
@@ -11187,6 +11237,7 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'avgKill', label: '擊敗', render: row => row.job === '素問' ? '-' : fmtAvg(row.avgKill) },
     { key: 'avgAssist', label: '助攻', render: row => fmtAvg(row.avgAssist) },
     { key: 'avgDeath', label: '重傷', render: row => fmtAvg(row.avgDeath) },
+    { key: 'avgNetKill', label: '淨擊殺', render: row => row.job === '素問' ? '-' : formatReceivedSpring(row.avgNetKill, fmtAvg) },
     { key: 'avgPvpDamage', label: '人傷', render: row => row.job === '素問' ? '-' : fmtLarge(row.avgPvpDamage) },
     { key: 'avgBuildDamage', label: '塔傷', render: row => row.job === '素問' ? '-' : fmtLarge(row.avgBuildDamage) },
     { key: 'avgTakenDamage', label: '承傷', render: row => fmtLarge(row.avgTakenDamage) },
@@ -11198,6 +11249,7 @@ function professionExportColumns(jobFilter = 'all') {
     { key: 'avgKill', label: '擊敗', render: row => fmtAvg(row.avgKill) },
     { key: 'avgAssist', label: '助攻', render: row => fmtAvg(row.avgAssist) },
     { key: 'avgDeath', label: '重傷', render: row => fmtAvg(row.avgDeath) },
+    { key: 'avgNetKill', label: '淨擊殺', render: row => formatReceivedSpring(row.avgNetKill, fmtAvg) },
     { key: 'avgKillPerDeath', label: '擊殺/重傷', render: row => fmtF(row.avgKillPerDeath || 0, 2) },
     { key: 'avgPvpDamage', label: '人傷', render: row => fmtLarge(row.avgPvpDamage) },
     { key: 'avgPvpPerKill', label: '人傷/擊殺數', render: row => fmtPvpPerKill(row.avgPvpPerKill) },
@@ -11488,6 +11540,7 @@ function renderSquadMemberDetails(row, colspan) {
       <td colspan="2" class="squad-member-job">${jobIconHtml(member.job)}${escHtml(member.job || '-')}</td>
       <td>${fmtNumber(member.kill)}</td>
       <td>${fmtNumber(member.death)}</td>
+      <td>${formatReceivedSpring(netKillOf(member))}</td>
       <td>${fmtLarge(member.pvpDamage)}</td>
       <td>${fmtLarge(member.heal)}</td>
       <td>${fmtLarge(member.buildDamage)}</td>
@@ -11567,7 +11620,7 @@ function renderSquadPerformanceTable() {
   const battles = filteredBattlesByIds(battleIds);
   const rows = buildSquadPerformanceRows(battles, { scoreMap: buildSquadRoleScoreMap(battleIds) });
   const singleBattle = battleIds.length === 1;
-  const colspan = 14;
+  const colspan = 15;
   renderSquadHighlights(rows);
   if (!rows.length) {
     body.innerHTML = `<tr><td colspan="${colspan}"><div class="empty">目前沒有符合條件的小隊資料。</div></td></tr>`;
@@ -11590,6 +11643,7 @@ function renderSquadPerformanceTable() {
         <td>${fmtNumber(row.entries)}</td>
         <td>${fmtNumber(row.kill)}</td>
         <td>${fmtNumber(row.death)}</td>
+        <td>${formatReceivedSpring(netKillOf(row))}</td>
         ${squadBarCell(row.pvpDamage, maxPvp, 'pvp')}
         <td>${fmtLarge(row.heal)}</td>
         ${squadBarCell(row.buildDamage, maxBuild, 'build')}
@@ -11768,6 +11822,7 @@ function renderProfessionPlayerTable(baseRows = professionRows()) {
       <td title="僅計有吃泉紀錄的場次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
+      <td title="僅計有吃泉紀錄的場次"><span class="nowrap">${formatReceivedSpring(row.avgNetKill, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath || 0, 2)}</span></td>
       <td><span class="nowrap">${fmtLarge(row.avgPvpDamage)}</span></td>
       <td><span class="nowrap">${fmtPvpPerKill(row.avgPvpPerKill)}</span></td>
@@ -11825,7 +11880,7 @@ function playerQuadrantShortLabel(key) {
 }
 
 function formatPlayerQuadrantValue(key, value) {
-  if (key === 'avgReceivedSpring') return formatReceivedSpring(value, fmtAvg);
+  if (key === 'avgReceivedSpring' || key === 'avgNetKill') return formatReceivedSpring(value, fmtAvg);
   const num = Number(value);
   if (!Number.isFinite(num)) return '-';
   if (key === 'winRate') return `${(num * 100).toFixed(0)}%`;
@@ -11989,7 +12044,7 @@ function renderPlayerQuadrantChart(rows = professionRows()) {
   const notes = [
     `共 ${fmtNumber(points.length)} 人，每人一個點，數值是所選場次的平均。虛線是這些人的${centerLabel}：${escHtml(playerQuadrantAxisLabel(axes.x))} ${escHtml(formatPlayerQuadrantValue(axes.x, centerXValue))}、${escHtml(playerQuadrantAxisLabel(axes.y))} ${escHtml(formatPlayerQuadrantValue(axes.y, centerYValue))}。`,
     reversedAxes.length ? `${escHtml([...new Set(reversedAxes.map(([key]) => playerQuadrantAxisLabel(key)))].join('、'))}越少越好，所以軸反過來：${reversedAxes.map(([key, side]) => `越${side}${escHtml(playerQuadrantAxisLabel(key))}越少`).join('、')}。` : '',
-    data.excluded ? `另有 ${fmtNumber(data.excluded)} 人的數值無法計算（例如擊敗為 0 時的人傷/擊殺數），沒有畫出。` : '',
+    data.excluded ? `另有 ${fmtNumber(data.excluded)} 人的數值無法計算（例如擊敗為 0 時的人傷/擊殺數，或沒有吃泉紀錄），沒有畫出。` : '',
     points.length > PLAYER_QUADRANT_LABEL_LIMIT
       ? `超過 ${fmtNumber(PLAYER_QUADRANT_LABEL_LIMIT)} 人時不標名字。`
       : (hiddenLabels ? `${fmtNumber(hiddenLabels)} 人的名字和其他點重疊，沒有標出。` : ''),
@@ -12144,6 +12199,7 @@ function renderDpsProfessionAverageTable() {
       <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
+      <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgNetKill, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath, 2)}</span></td>
       <td><span class="nowrap">${fmtLarge(row.avgPvpDamage)}</span></td>
       <td><span class="nowrap">${fmtPvpPerKill(row.avgPvpPerKill)}</span></td>
@@ -12178,6 +12234,7 @@ function renderIronProfessionAverageTable() {
       <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgReceivedSpring, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgAssist)}</span></td>
       <td><span class="nowrap">${fmtAvg(row.avgDeath)}</span></td>
+      <td title="僅計有吃泉紀錄的人次"><span class="nowrap">${formatReceivedSpring(row.avgNetKill, fmtAvg)}</span></td>
       <td><span class="nowrap">${fmtF(row.avgKillPerDeath, 2)}</span></td>
       <td><span class="nowrap">${fmtLarge(row.avgPvpDamage)}</span></td>
       <td><span class="nowrap">${fmtPvpPerKill(row.avgPvpPerKill)}</span></td>
@@ -12639,8 +12696,9 @@ function matchupMetricNumericValue(list, key, mode = 'average') {
     if (mode === 'total') return sum(springPlayers, 'saveCount');
     return springPlayers.length ? sum(springPlayers, 'saveCount') / springPlayers.length : null;
   }
-  if (key === 'receivedSpringCount') {
-    const total = receivedSpringTotal(list);
+  if (key === 'receivedSpringCount' || key === 'netKill') {
+    const spring = receivedSpringTotal(list);
+    const total = key === 'netKill' ? netKillOf({ kill: sum(list, 'kill'), death: sum(list, 'death'), receivedSpringCount: spring }) : spring;
     return total == null || mode === 'total' ? total : total / list.length;
   }
   if (mode === 'total') return sum(list, key);
@@ -12651,9 +12709,9 @@ function matchupMetricNumericValue(list, key, mode = 'average') {
 function matchupValueLabel(list, key, mode = 'average') {
   if (!list.length) return '-';
   const value = matchupMetricNumericValue(list, key, mode);
-  if (value == null) return key === 'receivedSpringCount' ? '—' : '-';
+  if (value == null) return key === 'receivedSpringCount' || key === 'netKill' ? '—' : '-';
   if (key === 'burnPerKill') return fmtF(value, 2);
-  if (['kill', 'assist', 'death', 'saveCount', 'burnCount', 'springCount', 'receivedSpringCount'].includes(key)) return mode === 'total' ? fmtNumber(value) : fmtAvg(value);
+  if (['kill', 'assist', 'death', 'saveCount', 'burnCount', 'springCount', 'receivedSpringCount', 'netKill'].includes(key)) return mode === 'total' ? fmtNumber(value) : fmtAvg(value);
   return fmtLarge(value);
 }
 
@@ -12794,7 +12852,7 @@ function renderMatchupAggregateTable(myList, foeList, rows = matchupDpsGroupMetr
         </tr>
       </thead>
       <tbody>
-        ${[...rows, ['吃泉', 'receivedSpringCount']].map(([label, key, lists]) => {
+        ${[...rows, ['吃泉', 'receivedSpringCount'], ...(rows.some(([, key]) => key === 'kill') ? [['淨擊殺', 'netKill']] : [])].map(([label, key, lists]) => {
           const rowMy = lists?.myList || myList;
           const rowFoe = lists?.foeList || foeList;
           const wTotal = matchupNeedsWeakMark(key, 'total', rowMy, rowFoe, { ...options, weakPct });
@@ -13834,6 +13892,7 @@ function renderRulesExplain() {
     <div class="explain-item"><b>化羽、清泉還要比第一名少 30% 以上</b><span class="subtle">素問的化羽、潮光的清泉除了在後 30%，還要不到同組第一名的 70% 才算弱（2026-10-23）：同組數字常常很接近，例如化羽 18、18、18、16，以前 16 也算弱。後 30% 這道條件保留，所以第一名特別高時，最多回到原本只看後 30% 的結果。淨奶量照舊只看後 30%。</span></div>
     <div class="explain-item"><b>特殊職責與排除</b><span class="subtle">九靈補看焚骨：只有同側九靈焚骨最低的人（同分一起算），而且不到第二名的一半才算偏弱（不到 3 人時和第一名比，只有 1 人時不算；2026-10-23）。碎夢靠擊殺，人傷、助攻本來就比其他 DPS 低；九靈要燒屍體，擊殺本來就低。所以防守／保鑣碎夢的人傷只算後 20%，九靈的人傷只算後 20%、擊殺只算後 12%（2026-10-24；原本九靈只有擊殺算後 20%），碎夢的助攻也不拿來佐證弱項（2026-10-23）；進攻團的潮光補看清泉；鐵衣補看承傷與承傷/重傷。防守／保鑣的潮光多半打輔助，人傷、擊殺低不算弱項，改看助攻是否在同側潮光後 30%、清泉是否在後 30% 且不到同側潮光第一名的 70%：兩項都低進歡迎，再加上重傷多進優先，只有一項低時要重傷也多才進歡迎；人傷或擊殺達到同側 DPS 中位數，視為打出 DPS 水準，不進名單（2026-10-23）。清泉另有下限：清泉 0 列優先，不到同側潮光第二名的 1/3 至少列歡迎，清泉偏弱又比自己的重傷少至少列系統難以判定（2026-11-08）。潮光若清泉 > 12 或清泉位於同側同職業前 30%，且清泉數 > 自身重傷數，視為清泉有補回成本，不進單場覆盤自動名單。指揮（commander）會在單場覆盤中另外列出，不列入數據評估，建議看錄像評估決策狀況。分工未知（不確定哪團）也會另外列出，不會納入系統數據評估，建議先確認分組後再看數據。坦度門檻目前定為：承傷 > 5250萬 且 承傷/重傷 > 600萬，或承傷 > 3750萬 且 承傷/重傷 > 900萬；素問不適用，因為素問的承傷已經從淨奶量扣掉。擊殺門檻定為 >= 10 且 擊殺/重傷 >= 2，或擊殺 >= 20 且 擊殺/重傷 >= 1.5，也直接排除。塔傷門檻定為單場塔傷排名前 10 名，或單場塔傷 > 4000萬。承傷與塔傷門檻依 7/20 改版後的數值訂定。達標以上任一門檻，即使其他數據不佳也不會進入單場覆盤自動名單，且不會在單場對位個人數據中標紅。</span></div>
     <div class="explain-item"><b>素問判讀更保守</b><span class="subtle">素問主看化羽與淨奶量。單一弱項通常不直接進名單，但若再疊加高重傷仍會進待查；若化羽或淨奶量是該分組第一，則直接排除，不進自動名單。素問不適用坦度保護。需要時再由人工備註補充。</span></div>
+    <div class="explain-item"><b>淨擊殺</b><span class="subtle">淨擊殺 = 擊殺 − 吃泉 − 重傷。六角圖的生存也把重傷和吃泉合併計數，越少越外圈。戰報從 2026-11-28 起才有吃泉紀錄：沒有紀錄的場次不算進平均；全部都沒有紀錄時，淨擊殺顯示「—」，六角圖的生存只看重傷。</span></div>
     <div class="explain-item"><b>批次匯出 PDF</b><span class="subtle">在頁首的「資料」選單。</span></div>
   `;
 }
@@ -14747,7 +14806,7 @@ function initStatsControls() {
   if (!panel) return;
   const showView = view => {
     panel.dataset.columns = view;
-    const columns = { brief:[5,6,7,9], attack:[5,6,7,9,11], heal:[6,8,12,13,14], guard:[5,6,7,10,13] }[view];
+    const columns = { brief:[5,6,8,10], attack:[5,6,7,8,10,12], heal:[6,9,13,14,15], guard:[5,6,7,8,11,14] }[view];
     controls.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === view)));
     panel.querySelectorAll('#squad_performance_table th').forEach((el,i) => el.hidden = !!columns && i >= 2 && !columns.includes(i+1));
     applySquadView(panel);
@@ -14764,7 +14823,8 @@ function applySquadView(panel) {
   for (const row of table.tBodies[0].rows) {
     if (row.cells.length === 1) row.cells[0].colSpan = headers.filter(h => !h.hidden).length;
     else for (const cell of row.cells) {
-      const index = cell.cellIndex + (row.cells.length === 13 && cell.cellIndex > 2 ? 1 : 0);
+      // 成員列的職業佔場次、人次兩欄，比表頭少一格
+      const index = cell.cellIndex + (row.cells.length < headers.length && cell.cellIndex > 2 ? 1 : 0);
       cell.hidden = headers[index].hidden;
     }
   }
