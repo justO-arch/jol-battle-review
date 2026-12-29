@@ -28,8 +28,10 @@
   - 由主倉執行 `node tools/publish_pages_desktop.js` 產生：`battle_review.html` 去掉私有的「數據估算」
   - 作為桌機版入口
 - `calculator/index.html`
-  - 由 `calculator_20261128.html` 複製而來，公開網址為 https://justo-arch.github.io/jol-battle-review/calculator/
+  - 由主倉執行 `node tools/publish_pages_calculator.js` 產生（資料庫只預載裝備），公開網址為 https://justo-arch.github.io/jol-battle-review/calculator/
   - 收益頁的 Excel 下載沿用計算機內的相對路徑，發布時一併複製
+- `calculator/guide/`
+  - 計算機使用指南與無聲短片，網頁直接改這裡；短片由主倉執行 `node tools/calculator-guide/record.cjs` 重錄
 - `desktop/public-data/latest.json`
   - 公開唯讀模式的資料來源
   - 直接沿用 `battle_review_export_*.json` 格式
@@ -43,7 +45,7 @@
    - `github_pages_mobile/index.html`
 2. 在主倉執行 `node tools/publish_pages_desktop.js` 產生桌機版（不要直接複製，否則私有的數據估算分頁會公開）：
    - `github_pages_mobile/desktop/index.html`
-3. 將最新計算機同步到：
+3. 在主倉執行 `node tools/publish_pages_calculator.js` 產生計算機（不要直接複製，否則預載內功會公開）：
    - `github_pages_mobile/calculator/index.html`
 4. 若要更新公開唯讀資料，在主倉執行 `node tools/publish_public_data.js`：它把 `public-data/latest.json` 去掉內部註記後寫到下面這個檔案（不要直接複製，否則註記會公開）：
    - `github_pages_mobile/desktop/public-data/latest.json`
@@ -89,7 +91,7 @@
 5. 執行：
    - `git add index.html`
    - `git add desktop/index.html`
-   - `git add calculator/index.html`
+   - `git add calculator/index.html calculator/guide`
    - `git add "calculator/掃描/20261128_2249/3.1賽季初_破防21500收益比較.xlsx"`
    - `git add desktop/public-data/latest.json`
    - `git add docs/*.md`

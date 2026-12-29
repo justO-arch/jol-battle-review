@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九章算靈 使用指南</title>
+<style>
+  :root {
+    --ink: #15212c;
+    --ink-soft: #46586a;
+    --deep: #1c2d3c;
+    --gold: #a87a2f;
+    --gold-ink: #7a5320;
+    --line: rgba(168, 122, 47, 0.24);
+    --card: #fffbf4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: linear-gradient(180deg, #f5efe3 0%, #efe6d5 28%, #f8f3ea 62%, #f1e8d9 100%);
+    color: var(--ink);
+    font: 16px/1.8 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  a { color: var(--gold-ink); }
+  a:focus-visible, video:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  header {
+    background:
+      linear-gradient(135deg, rgba(16, 29, 40, 0.84), rgba(27, 46, 60, 0.7)),
+      url('../assets/calculator/wuxia-header-bg.jpg') center/cover no-repeat;
+    border-bottom: 1px solid rgba(197, 154, 78, 0.55);
+    color: #f8f4eb;
+  }
+  .bar { max-width: 1320px; margin: 0 auto; padding: 34px 28px 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; }
+  h1 { font-size: 32px; font-weight: 500; letter-spacing: 3px; line-height: 1.35; }
+  header p { max-width: 40em; color: rgba(248, 244, 235, 0.86); }
+  .open { flex: none; padding: 9px 24px; border-radius: 999px; border: 1px solid rgba(220, 199, 161, 0.75); color: #f8f0df; text-decoration: none; letter-spacing: 1px; }
+  .open:hover { background: rgba(168, 122, 47, 0.7); }
+
+  .page { max-width: 1320px; margin: 0 auto; padding: 30px 28px 90px; display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 36px; align-items: start; }
+  nav { position: sticky; top: 24px; }
+  nav div + div { margin-top: 20px; }
+  nav h2 { font-size: 14px; font-weight: 700; color: var(--gold-ink); margin-bottom: 4px; }
+  nav a { display: block; padding: 5px 0; color: var(--ink); text-decoration: none; line-height: 1.5; }
+  nav a:hover { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px 32px; margin-bottom: 24px; box-shadow: 0 14px 40px rgba(24, 33, 43, 0.07); }
+  section > h2 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
+  h3 { font-size: 18px; line-height: 1.5; margin-bottom: 8px; }
+  section > p { max-width: 46em; }
+  .how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 30px; align-items: start; margin-top: 18px; }
+  .how + .how, .how + .extra, .extra + .how { margin-top: 38px; }
+  .how > h3 { grid-column: 1 / -1; grid-row: 1; }
+  .how > div { grid-column: 1; grid-row: 2; }
+  .how > video { grid-column: 2; grid-row: 2; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--deep); }
+  ol { padding-left: 1.5em; }
+  li { margin-bottom: 9px; padding-left: 0.2em; }
+  li::marker { color: var(--gold); font-weight: 700; }
+  .how p { margin-top: 12px; color: var(--ink-soft); font-size: 15px; }
+
+  .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 34px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); }
+  th { font-size: 14px; color: var(--gold-ink); }
+  td:last-child { white-space: nowrap; }
+  .extra p { max-width: 46em; }
+  .labels { max-width: 760px; }
+  .labels td:first-child { width: 11em; white-space: nowrap; }
+  .labels td:last-child { white-space: normal; }
+  .labels + p { margin-top: 14px; }
+  .extra p + p { margin-top: 8px; }
+  .tag { display: inline-block; white-space: nowrap; padding: 0 9px; border-radius: 999px; border: 1px solid #ddd3c3; background: #f1ede6; color: #6b5d48; font-size: 14px; line-height: 1.7; }
+  .tag.on { background: #8b6230; border-color: #8b6230; color: #fffaf1; }
+  .tag.good { background: #e3eff6; border-color: #b6d0e0; color: #2e6d8f; }
+  .tag.mixed { background: #fbf1dc; border-color: #e6cfa0; color: #8a5a12; }
+  .tag.bad { background: #f6e4e2; border-color: #e3bcb8; color: #b24842; }
+  .tag.drop { background: #b24842; border-color: #b24842; color: #fff; }
+
+  @media (max-width: 1080px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    nav { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 28px; }
+    nav div + div { margin-top: 0; }
+  }
+  @media (max-width: 820px) {
+    .how { grid-template-columns: minmax(0, 1fr); }
+    .how > h3, .how > div, .how > video { grid-column: 1; grid-row: auto; }
+    .how > video { margin-bottom: 16px; }
+    .tables { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .bar { padding: 24px 16px 22px; }
+    h1 { font-size: 26px; }
+    .page { padding: 20px 12px 60px; }
+    nav { padding: 0 6px; }
+    section { padding: 22px 16px 24px; border-radius: 14px; }
+    section > h2 { font-size: 21px; }
+    .labels td:first-child { width: 6.6em; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div>
+      <h1>九章算靈 使用指南</h1>
+      <p>照想做的事找段落，每段有 10 到 30 秒的無聲短片，看不清楚可以放大全螢幕。短片裡的角色和數字都是編的。</p>
+    </div>
+    <a class="open" href="../index.html">打開計算機</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav aria-label="目錄">
+    <div>
+      <h2>打開就能用</h2>
+      <a href="#rates">1　會心、命中、穿透夠不夠</a>
+      <a href="#swap">2　換一件划不划算</a>
+    </div>
+    <div>
+      <h2>先放進自己的資料</h2>
+      <a href="#add">3　新增內功和裝備</a>
+      <a href="#template">4　設好模板</a>
+    </div>
+    <div>
+      <h2>模板設好之後</h2>
+      <a href="#compare">5　模板比較：哪些比較好</a>
+      <a href="#affix">6　哪條詞條最值得</a>
+      <a href="#optimize">7　幫我配一套</a>
+      <a href="#wuyun">8　武蘊怎麼點</a>
+    </div>
+    <div>
+      <h2>別忘了</h2>
+      <a href="#backup">9　備份和換電腦</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="rates">
+      <h2>1　會心、命中、穿透夠不夠？</h2>
+      <div class="how">
+        <video controls muted playsinline preload="none" poster="clips/quick-rates.jpg" src="clips/quick-rates.mp4" aria-label="短片：簡易計算"></video>
+        <div>
+          <ol>
+            <li>打開「簡易計算」，公式選 PVP 或 PVE。</li>
+            <li>左邊填自己的數字，右邊填對方的。會心率、命中率、元素穿透率、防禦穿透率各一格，只填想看的就好。</li>
+            <li>在「目標」填想要的百分比，會直接寫出還差幾點。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="swap">
+      <h2>2　換一件裝備或內功划不划算？</h2>
+      <div class="how">
+        <video controls muted playsinline preload="none" poster="clips/compare-item.jpg" src="clips/compare-item.mp4" aria-label="短片：比較兩件裝備"></video>
+        <div>
+          <ol>
+            <li>打開「內功/裝備比較」，公式選 PVP 或 PVE，填好自己和對手的面板。打首領不用填對手，直接選首領。填完按「儲存此頁」。</li>
+            <li>A 欄放身上這件：從選單載入，或直接把詞條打進去。按「減」，把它從面板扣掉。</li>
+            <li>B 欄放想換上的那件。</li>
+            <li>上面的「摘要基準」選身上這件，旁邊就寫出換上 B 差多少。「攻」是打出去的傷害，「防」是能多挨幾下。</li>
+          </ol>
+          <p>看完按 A 欄的「加」，把身上這件加回面板。只想看多一件會加多少的話，不用按「減」，直接看 A 欄的數字。</p>
+          <p>第 4 段的模板設好之後就不用重填面板：在上面選「PVP 模板・數值面板」，按「← 從模板帶入」。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="add">
+      <h2>3　新增自己的內功和裝備</h2>
+      <p>內功要自己加。裝備已經先放了一整套 139 階 PVP 裝備和 17 件獨珍，數值和你的一樣就不用再加。</p>
+
+      <div class="how">
+        <h3>新增一顆內功</h3>
+        <video controls muted playsinline preload="none" poster="clips/add-inner.jpg" src="clips/add-inner.mp4" aria-label="短片：新增一顆內功"></video>
+        <div>
+          <ol>
+            <li>在「內功/裝備比較」按上面的「內功／裝備」，到填詞條的表格，把詞條填進 A 欄，沒有的留 0。有些詞條要先換算，看下面的表。</li>
+            <li>按「存DB」，名稱寫核心加評分，例如「日月20500」，有靈韻的寫「靈韻日月20500」。同一種核心每次都要寫一樣的名字，計算機靠名字分辨是不是同核心。</li>
+            <li>到「資料庫」展開「待補登資料」，選好五個五行，按「儲存 metadata」。逢虛不用選，會自動算成六個萬能。</li>
+            <li>加下一顆之前，先按 A 欄的「清除」。</li>
+          </ol>
+          <p>稀有內功一套最多 3 顆。在「資料庫」的「稀有內功核心」勾好哪些是稀有的，之後比較和配裝才不會超過。</p>
+        </div>
+      </div>
+
+      <div class="extra tables">
+        <table>
+          <caption>內功詞條怎麼換算</caption>
+          <tr><th>遊戲裡寫的</th><th>填到這一欄</th><th>怎麼算</th></tr>
+          <tr><td>命中、會心、破防、氣血、首領克制這些</td><td>同名欄位</td><td>照填</td></tr>
+          <tr><td>最大攻擊、最小攻擊</td><td>攻擊</td><td>相加除以 2</td></tr>
+          <tr><td>元素攻擊、全元素攻擊</td><td>元素攻擊</td><td>照填</td></tr>
+          <tr><td>元素・藥王谷、元素・白帝城</td><td>元素攻擊</td><td>乘 0.75</td></tr>
+          <tr><td>元素・鐵衣、木攻擊</td><td>元素攻擊</td><td>乘 0.66</td></tr>
+          <tr><td>某個職業的克制</td><td>流派克制</td><td>除以 8</td></tr>
+          <tr><td>某個職業的抵禦</td><td>流派抵禦</td><td>除以 7</td></tr>
+          <tr><td>內功克制、外功克制</td><td>流派克制</td><td>除以 2</td></tr>
+          <tr><td>內功抵禦、外功抵禦</td><td>流派抵禦</td><td>除以 2</td></tr>
+          <tr><td>前面寫了內功或外功的防禦、格擋、氣盾、抗會心</td><td>同名欄位</td><td>除以 2</td></tr>
+          <tr><td>氣海、身法、耐力、根骨</td><td>基礎屬性</td><td>照填</td></tr>
+          <tr><td>百分比</td><td>同名欄位</td><td>3% 填 0.03</td></tr>
+        </table>
+        <table>
+          <caption>核心寫著固定加多少的，要自己加進去</caption>
+          <tr><th>核心</th><th>加多少</th></tr>
+          <tr><td>熔甲</td><td>破防 2000</td></tr>
+          <tr><td>灼鋒</td><td>攻擊 1200</td></tr>
+          <tr><td>梵鈴訣</td><td>全技能增強 1200</td></tr>
+          <tr><td>破霄摧星</td><td>會心 1200</td></tr>
+          <tr><td>凜風</td><td>會心 400</td></tr>
+          <tr><td>御千嶂</td><td>抗會心傷害 0.15</td></tr>
+          <tr><td>逢虛</td><td>攻擊 1000、元素攻擊 640</td></tr>
+          <tr><td>有靈韻的</td><td>照遊戲畫面上的數字</td></tr>
+          <tr><td>汲川</td><td>不用加，會自動算</td></tr>
+          <tr><td>周天效果</td><td>不用加，照五行自動算</td></tr>
+          <tr><td>要觸發才有的效果</td><td>不用加</td></tr>
+        </table>
+      </div>
+
+      <div class="how">
+        <h3>新增一件裝備</h3>
+        <video controls muted playsinline preload="none" poster="clips/add-gear.jpg" src="clips/add-gear.mp4" aria-label="短片：新增一件裝備"></video>
+        <div>
+          <ol>
+            <li>填在同一張表，數值照遊戲畫面，沒有的留 0。</li>
+            <li>攻擊寫成一個範圍的，取中間值，再加上詞條的「攻擊 +多少」。</li>
+            <li>內功和外功兩行數字一樣的，例如防禦、格擋、抗會心，只填一次，不用除以 2。</li>
+            <li>寫著「已提高 50%」的，照畫面上的數字填。</li>
+            <li>按「存DB」，名稱寫階數加部位，例如「141PVP戒」。</li>
+            <li>到「資料庫」展開「待補登資料」，確認類別和部位，按「儲存裝備」。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>把預載的裝備改成自己的</h3>
+        <video controls muted playsinline preload="none" poster="clips/edit-gear.jpg" src="clips/edit-gear.mp4" aria-label="短片：修改預載的裝備"></video>
+        <div>
+          <ol>
+            <li>在「資料庫」展開「已補登資料」，找到要改的那件。</li>
+            <li>點開「裝備數值」，改成自己的數字。</li>
+            <li>按「更新裝備」。</li>
+          </ol>
+          <p>同一個名稱再存一次會蓋掉舊的。不要的，在「資料庫」最下面的清單按「刪除」。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="template">
+      <h2>4　設好模板</h2>
+      <p>模板就是你現在身上這一套。計算機會拿你的面板，扣掉勾選的裝備和內功，剩下的就是換什麼都不會變的底子。所以面板、裝備、內功要是同一套，不能面板是今天的、裝備是上週的。</p>
+
+      <div class="how">
+        <h3>填自己的面板</h3>
+        <video controls muted playsinline preload="none" poster="clips/template-self.jpg" src="clips/template-self.mp4" aria-label="短片：填自己的面板，勾裝備和內功"></video>
+        <div>
+          <ol>
+            <li>打開「模板」，照抄遊戲裡的角色面板。抄的時候不要吃藥，也不要有同心一力。</li>
+            <li>百分比填小數，12% 就填 0.12。遊戲裡找不到的留 0。</li>
+            <li>職業有列在「職業標籤」的，把它勾起來。</li>
+            <li>按「選擇裝備」勾身上的 11 件，按「選擇內功」勾身上的 6 顆。</li>
+          </ol>
+          <p>填過就會自動存，可以分幾次填。想算吃藥或有同心一力的情況，勾「增益」就好，不要加進面板。</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>對手先用和自己一樣強的人</h3>
+        <video controls muted playsinline preload="none" poster="clips/template-enemy.jpg" src="clips/template-enemy.mp4" aria-label="短片：設定對手，檢查有沒有填錯"></video>
+        <div>
+          <ol>
+            <li>按自己面板的「存入套裝」，取個名字。</li>
+            <li>到下面的「敵方」選剛剛那套，按「載入套裝」。</li>
+            <li>「對手周天」照自己的選。自己的周天寫在上面的「目前狀態」。</li>
+            <li>看「裸面板」有沒有負數。有的話，就是哪一格漏填、打錯，或是裝備內功勾錯了。沒有負數也不保證全對，再看一眼攻擊和氣血合不合理。</li>
+            <li>打開「模板比較」，「PVP 模板」後面寫「可排名」就設好了。</li>
+          </ol>
+          <p>那一頁的紅字會說 PVE 模板還沒設定，沒有要算首領就不用管它。</p>
+        </div>
+      </div>
+
+      <div class="extra">
+        <h3>打首領用的 PVE 模板</h3>
+        <p>在同一頁的下半部，做法一樣，對手改成點首領的名字。預載的裝備裡沒有 PVE 裝備，要先照第 3 段加進去。</p>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>5　模板比較：手上的哪些比較好？</h2>
+      <p>「模板比較」把你加進去的每一顆內功、每一件裝備，輪流換到模板身上算一次，寫出換了會變強還是變弱、會換掉誰。要先設好第 4 段的模板。</p>
+
+      <div class="how">
+        <h3>一列怎麼看</h3>
+        <video controls muted playsinline preload="none" poster="clips/template-compare.jpg" src="clips/template-compare.mp4" aria-label="短片：模板比較的一列怎麼看"></video>
+        <div>
+          <ol>
+            <li>打開「模板比較」。一開始列的是內功，想看裝備就把左邊的「內功」改成「裝備」。</li>
+            <li>只設了 PVP 模板的，把「PVP＋PVE」改成「只看 PVP」，畫面會乾淨很多。</li>
+            <li>同一種核心排在一起，身上那顆在最上面。它的數字是它本身的貢獻，就是戴著它比沒戴多幾 %。</li>
+            <li>其他顆的數字，是換上它之後比現在多或少幾 %。「PVP 攻擊」是打出去的傷害，「PVP 防禦」是能多挨幾下，「PVE 攻擊」是打首領的傷害。</li>
+            <li>「換掉誰」寫會換下哪一顆。身上有同核心的就換那顆，沒有就換貢獻最小的那顆。裝備是換同部位的。</li>
+            <li>「周天／件數變化」寫換了之後周天會多還是少，紅字是變少。</li>
+          </ol>
+          <p>周天的效果已經算在數字裡。裝備的套裝效果沒有算，件數變少時要自己斟酌。</p>
+        </div>
+      </div>
+
+      <div class="extra">
+        <h3>「判讀」是什麼意思</h3>
+        <table class="labels">
+          <tr><td><span class="tag on">身上</span></td><td>模板現在戴著的。</td></tr>
+          <tr><td><span class="tag good">PVP 較好</span></td><td>換上去會變強。攻擊和防禦都沒變差，至少一個變好。</td></tr>
+          <tr><td><span class="tag mixed">PVP 取捨</span></td><td>攻擊和防禦一個變好、一個變差，看你比較缺哪個。</td></tr>
+          <tr><td><span class="tag bad">PVP 較差</span></td><td>換上去會變弱。攻擊和防禦都沒變好，至少一個變差。</td></tr>
+          <tr><td><span class="tag good">PVE 較好</span> <span class="tag bad">PVE 較差</span></td><td>打首領的傷害變多、變少。</td></tr>
+          <tr><td><span class="tag drop">可拆</span></td><td>同核心、同五行裡有另一顆，每一項都不比它差。</td></tr>
+          <tr><td><span class="tag">五行不同</span></td><td>同核心裡有另一顆每一項都不比它差，但五行不一樣。它可能是湊周天要用的，先別急著拆。</td></tr>
+        </table>
+        <p>「較好」是和會被換掉的那顆比，「可拆」是和同核心的其他顆比，所以一顆可以兩個都有：換上去會變強，但你手上還有更好的。</p>
+        <p>裝備也一樣，只是「可拆」改成看同部位、同類別，類別不一樣的寫「類別不同」。</p>
+      </div>
+
+      <div class="how">
+        <h3>找出能換的、能拆的</h3>
+        <video controls muted playsinline preload="none" poster="clips/compare-filter.jpg" src="clips/compare-filter.mp4" aria-label="短片：用判讀篩選，找出能換的和能拆的"></video>
+        <div>
+          <ol>
+            <li>找更好的：打開「判讀」，勾「PVP 較好」，只留下換上去會變強的。</li>
+            <li>清背包：改勾「可拆」。名稱下面的紅字「明顯較…差」寫著它輸給哪幾顆。</li>
+            <li>確定不要的，按最左邊的「刪除」。計算機會先問一次，刪了就不能復原。</li>
+            <li>只想看某幾種核心，打開旁邊的「核心」勾選。</li>
+            <li>最右邊的選單可以改成照攻擊或防禦排，排的是同一種核心裡面的先後。</li>
+          </ol>
+          <p>加了卻沒出現的，上面會寫「沒補登完、不列入」和它的名字。到「資料庫」補好五行，裝備是補部位，就會出現。</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>自己選要換掉哪一顆</h3>
+        <video controls muted playsinline preload="none" poster="clips/compare-target.jpg" src="clips/compare-target.mp4" aria-label="短片：指定要換掉哪一顆"></video>
+        <div>
+          <ol>
+            <li>身上沒有這個核心時，計算機會自動換掉貢獻最小的那顆。</li>
+            <li>想換掉別顆，在「沒有同核心時換掉」選它，數字馬上照你選的重算。</li>
+            <li>戒指和手鐲身上各有兩個。改看「裝備」之後，用「戒指換掉」、「手鐲換掉」選要換哪一個。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>換上去，再接著比</h3>
+        <video controls muted playsinline preload="none" poster="clips/compare-swap.jpg" src="clips/compare-swap.mp4" aria-label="短片：換上與復原"></video>
+        <div>
+          <ol>
+            <li>按「PVP 換上」，模板的內功和面板會一起改好，整張表照新的這一套重算，可以接著換下一顆。</li>
+            <li>想退回，按最上面的「復原上一次換上」，按一次退一步。重新整理之後就不能退了。</li>
+            <li>遊戲裡真的換好之後，拿遊戲的面板和「模板」對一下，數字不一樣就照遊戲的改。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="affix">
+      <h2>6　哪一條詞條最值得？</h2>
+      <div class="how">
+        <video controls muted playsinline preload="none" poster="clips/affix-gain.jpg" src="clips/affix-gain.mp4" aria-label="短片：攻防詞條收益"></video>
+        <div>
+          <ol>
+            <li>打開「攻防詞條收益」。左邊是攻擊詞條，右邊是防禦詞條，收益高的排在上面。這一頁照第 4 段的 PVP 模板算。</li>
+            <li>「參考值」是一條詞條常見的數字，「輸出增幅」是多這一條，打出去的傷害多幾 %。</li>
+            <li>手上那條的數字不一樣，就填進「試算增量」，旁邊會寫出它值幾 %。</li>
+            <li>「每擊減傷」是每一下少受多少傷害，「存活增幅」把氣血也算進去。要比氣血和防禦哪個好，看「存活增幅」。</li>
+          </ol>
+          <p>換過裝備或內功，排名就會變，換完再回來看一次。命中率滿了之後，再加命中會是 0%。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="optimize">
+      <h2>7　幫我配一套</h2>
+      <div class="how">
+        <video controls muted playsinline preload="none" poster="clips/optimize.jpg" src="clips/optimize.mp4" aria-label="短片：最佳化"></video>
+        <div>
+          <ol>
+            <li>打開「PVP 最佳化」，打首領用「PVE 最佳化」。</li>
+            <li>用上面的「快速跳轉」選要配哪裡：「下半」是戒指、手鐲、項鍊，「上半」是頭、身、腰、手、鞋、臂，「上下」是 11 件一起配，「內功」是 6 顆，「最終」是裝備和內功全部一起配。</li>
+            <li>按「開始最佳化」。東西多的時候要等一下。</li>
+            <li>第 1 名就是最適合的。按「帶到比較頁」，看比身上這套多幾 %。</li>
+          </ol>
+          <p>有一定要用或不想用的，先在「必選」或「排除」勾好再跑。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wuyun">
+      <h2>8　武蘊怎麼點？</h2>
+      <p>武蘊的效益是照模板算的，要先設好第 4 段的模板。</p>
+
+      <div class="how">
+        <h3>先照現在的點法點一遍</h3>
+        <video controls muted playsinline preload="none" poster="clips/wuyun-now.jpg" src="clips/wuyun-now.mp4" aria-label="短片：把現在的武蘊點法記下來"></video>
+        <div>
+          <ol>
+            <li>「總點數」填遊戲裡的數字。</li>
+            <li>照遊戲裡的點法，把中心、節點和已經開的技能格都點好。點圓盤只是選到，要再按右邊的「點一點」或「開」。</li>
+            <li>按「把目前點法設為 PVP 模板」，選「只記錄」。上面的累計會變成 0%。</li>
+          </ol>
+          <p>這一步不能省。你抄的面板裡已經有這套武蘊，沒記下來會重複算。</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>有新點數的時候</h3>
+        <video controls muted playsinline preload="none" poster="clips/wuyun-plan.jpg" src="clips/wuyun-plan.mp4" aria-label="短片：有新點數時怎麼點"></video>
+        <div>
+          <ol>
+            <li>改「總點數」。</li>
+            <li>想開技能格的話，<strong>先把技能格開好</strong>。一格 2 點，要不要開、開哪一格自己決定。這時上面會有紅字說缺前置，不用管，下一步會自動補。</li>
+            <li>剩下的點數按「照建議全部點完」。</li>
+          </ol>
+          <p>技能格算不出多幾 %，系統不會推薦，也不會替它留點數。先按建議的話，點數會全部用完，就沒得開了。</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>想整個重點</h3>
+        <video controls muted playsinline preload="none" poster="clips/wuyun-reset.jpg" src="clips/wuyun-reset.mp4" aria-label="短片：整個重點"></video>
+        <div>
+          <ol>
+            <li>按「清空目前點法」。中心和技能格也會一起清掉。</li>
+            <li><strong>先把想開的技能格開好。</strong>中心和前面的節點不用點，下一步會自動補。</li>
+            <li>按「照建議全部點完」。上面的累計，就是比現在這套多幾 %。</li>
+            <li>遊戲裡真的改好之後，再按一次「把目前點法設為 PVP 模板」，這次選「把差額加進 PVP 模板的數值面板」。這個沒有復原鍵。</li>
+          </ol>
+          <p>建議照「排序」選的目標來挑，可以只看攻擊、只看防禦或兩個一起看。它是一點一點挑當下最划算的，不保證是所有點法裡最好的。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="backup">
+      <h2>9　備份和換電腦</h2>
+      <div class="how">
+        <video controls muted playsinline preload="none" poster="clips/backup.jpg" src="clips/backup.mp4" aria-label="短片：備份和換電腦"></video>
+        <div>
+          <ol>
+            <li>資料只存在你現在用的這個瀏覽器。清除瀏覽資料就沒了，手機和電腦也不會同步。</li>
+            <li>到「公式設定」按「匯出 JSON」，檔案會存到下載資料夾。改了很多東西之後，記得匯出一份。</li>
+            <li>換電腦時，在新電腦打開計算機，按「取代式匯入」選那個檔案。</li>
+          </ol>
+          <p>旁邊的「匯入 JSON」是合併，只加入原本沒有的，同名的不會動，適合拿別人的檔案時用。只想給朋友一顆內功或一件裝備，在「資料庫」按那一筆的「分享碼」，對方按「貼上分享碼」就有了。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

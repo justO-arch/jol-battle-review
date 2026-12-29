@@ -158,6 +158,20 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(248,236,212,0.92), transparent);
   }
+  .header-guide {
+    position: absolute;
+    z-index: 1;
+    top: 24px;
+    right: 24px;
+    padding: 7px 18px;
+    border: 1px solid rgba(220, 199, 161, 0.75);
+    border-radius: 999px;
+    color: #f8f0df;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .header-guide:hover { background: rgba(168, 122, 47, 0.7); }
 
   /* Tabs */
   .tab-bar {
@@ -693,7 +707,8 @@
     .form-grid-2 .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
     .form-grid-3 { grid-template-columns: repeat(2, 1fr); }
     /* 手機：頁首縮成一行；分頁列改成單行左右滑，原本 14 個分頁排成 5 行、固定在頂端時擋掉三成畫面 */
-    .header { padding: 12px 16px; }
+    .header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .header-guide { position: relative; inset: auto; flex: none; padding: 5px 12px; font-size: 13px; }
     .header h1 { flex-direction: row; align-items: baseline; gap: 10px; }
     .header h1 .title-main { font-size: 22px; letter-spacing: 2px; }
     .header h1 .title-sub { font-size: 16px; letter-spacing: 1px; }
@@ -1640,6 +1655,7 @@
 <div class="header">
   <h1><span class="title-main">逆水寒</span><span class="title-sub">九章算靈‧新賽年</span></h1>
   <p>Justice Online · Damage Calculator · PVE / PVP / 裝備比較</p>
+  <a class="header-guide" href="https://justo-arch.github.io/jol-battle-review/calculator/guide/" target="_blank" rel="noopener">使用指南</a>
 </div>
 
 <div class="tab-bar">
@@ -1894,10 +1910,10 @@
               <tr><td>身法</td><td>102</td><td>—</td><td><input type="number" name="shenfa" step="any" inputmode="decimal" aria-label="身法增量（點數）" data-stat="base_shenfa" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="身法試算收益">—</output></td></tr>
               <tr><td>大小攻</td><td>659</td><td>—</td><td><input type="number" name="attack_range" step="any" inputmode="decimal" aria-label="大小攻增量（點數）" data-stat="atk" data-factor="0.5" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="大小攻試算收益">—</output></td></tr>
               <tr><td>元素・藥王谷</td><td>260</td><td>—</td><td><input type="number" name="yaowang" step="any" inputmode="decimal" aria-label="元素・藥王谷增量（點數）" data-stat="elemAtk" data-factor="0.75" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="元素・藥王谷試算收益">—</output></td></tr>
-              <tr><td>會心率</td><td>—</td><td>—</td><td><input type="number" name="crit_rate" step="any" inputmode="decimal" aria-label="會心率增量（小數，0.01 = 1%）" data-stat="critrate" data-factor="100" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心率試算收益">—</output></td></tr>
+              <tr><td>會心率</td><td>0.01</td><td>—</td><td><input type="number" name="crit_rate" step="any" inputmode="decimal" aria-label="會心率增量（小數，0.01 = 1%）" data-stat="critrate" data-factor="100" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心率試算收益">—</output></td></tr>
               <tr><td>內外功克制</td><td>442</td><td>—</td><td><input type="number" name="school_over" step="any" inputmode="decimal" aria-label="內外功克制增量（點數）" data-stat="styleover" data-factor="0.5" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="內外功克制試算收益">—</output></td></tr>
               <tr><td>木攻擊</td><td>260</td><td>—</td><td><input type="number" name="wood_atk" step="any" inputmode="decimal" aria-label="木攻擊增量（點數）" data-stat="elemAtk" data-factor="0.66" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="木攻擊試算收益">—</output></td></tr>
-              <tr><td>會心傷害</td><td>—</td><td>—</td><td><input type="number" name="crit_damage" step="any" inputmode="decimal" aria-label="會心傷害增量（小數，0.01 = 1%）" data-stat="critdmg" data-factor="1" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心傷害試算收益">—</output></td></tr>
+              <tr><td>會心傷害</td><td>0.01</td><td>—</td><td><input type="number" name="crit_damage" step="any" inputmode="decimal" aria-label="會心傷害增量（小數，0.01 = 1%）" data-stat="critdmg" data-factor="1" data-pct="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="會心傷害試算收益">—</output></td></tr>
               <tr><td>職業克制</td><td>386</td><td>—</td><td><input type="number" name="class_over" step="any" inputmode="decimal" aria-label="職業克制增量（點數）" data-stat="styleover" data-factor="0.125" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="職業克制試算收益">—</output></td></tr>
               <tr><td>忽視元素抗性</td><td>85</td><td>—</td><td><input type="number" name="ignore_element" step="any" inputmode="decimal" aria-label="忽視元素抗性增量（點數）" data-stat="ignoreelem" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="忽視元素抗性試算收益">—</output></td></tr>
               <tr><td>命中</td><td>220</td><td>—</td><td><input type="number" name="hit" step="any" inputmode="decimal" aria-label="命中增量（點數）" data-stat="hit" data-factor="1" oninput="updateSeasonAffixGain(this)"></td><td><output aria-label="命中試算收益">—</output></td></tr>
@@ -5214,9 +5230,9 @@ function dbSaveNG(set) {
   const values = {};
   NG_ATTR_ROWS.forEach(row => { values[row.key] = ng_vals[set][row.key] || 0; });
   let stackItems = Array.isArray(ng_db_stacks[set]) ? ng_db_stacks[set].slice() : [];
-  const name = prompt('請輸入名稱（最多 20 字）：', '');
+  const name = prompt('請輸入名稱（最多 20 字）。\n內功寫核心加評分，例如 日月20500；裝備寫上部位，例如 139PVP頭。', '');
   if (name === null || name.trim() === '') return;
-  const trimmed = name.trim().slice(0, 20);
+  let trimmed = name.trim().slice(0, 20);
   // 欄位留著舊的疊加清單、數值卻已經改成別的（例如直接打上新裝備的數值），照舊存會被當成套路：
   // 6 顆內功的清單會讓新裝備存進內功配置，模板比較與最佳化都不會把它當成一件裝備（使用者回報 133pvp鐲2，2026-10-21）
   let clearStack = false;
@@ -5226,6 +5242,13 @@ function dbSaveNG(set) {
       stackItems = [];
       clearStack = true;
     }
+  }
+  // 名稱沒有四位數字會歸到裝備配置，開頁時也照這個搬，內功就不會出現在模板。看不出是裝備的先問，是內功就補上評分（使用者 2026-12-30）
+  if (!stackItems.length && !isInnerSkillName(trimmed) && !suggestOptimizeSlot(trimmed) && !findDBEntryByName('gear', trimmed)
+    && confirm(`「${trimmed}」是內功還是裝備？\n\n按「確定」：是內功，接著填評分。\n按「取消」：是裝備。`)) {
+    const rating = String(prompt(`「${trimmed}」的評分是多少？會接在名稱後面，用來分辨同核心的內功。`, '') ?? '').trim();
+    if (!/^\d{4,6}$/.test(rating)) { alert('內功的評分要填四位以上的數字，這次沒有存。'); return; }
+    trimmed = trimmed.slice(0, 20 - rating.length) + rating;
   }
   const saved = dbAdd(isInnerSkillName(trimmed) || isInnerSkillRoutineStack(stackItems) ? 'ng' : 'gear', trimmed, { values, stackItems });
   if (saved && clearStack) clearNgStackSelection(set);
@@ -5409,16 +5432,18 @@ function suggestOptimizeSlot(name) {
   if (n.includes('腰')) return 'waist';
   if (n.includes('手')) return 'hand';
   if (n.includes('鞋')) return 'foot';
-  if (n.includes('腕')) return 'wrist';
+  if (n.includes('腕') || n.includes('臂')) return 'wrist';
   return '';
 }
 
 function getOptimizeMetaView(entry, type) {
   const meta = normalizeDBEntryMeta(entry).meta;
+  // 逢虛固定是六個萬能，補登的五行選單選不到，照核心名稱帶
+  const wildcard = type === 'ng' && getNgConflictName(getNgCoreName(entry?.name)) === '逢虛';
   return {
     category: meta.category || suggestOptimizeCategory(type, entry?.name || ''),
     slot: meta.slot || suggestOptimizeSlot(entry?.name || ''),
-    tags: hasNgTagSlots(meta.tags) ? meta.tags : ['', '', '', '', '']
+    tags: hasNgTagSlots(meta.tags) ? meta.tags : wildcard ? Array(6).fill('wild') : ['', '', '', '', '']
   };
 }
 
@@ -5599,6 +5624,11 @@ function applyOptimizeBulkMeta() {
     alert('若要批次修改內功五行，請一次補齊 5 個屬性。');
     return;
   }
+  const gearKey = category === 'inner_skill' && Array.from(optimizeSelection).find(key => key.startsWith('gear_'));
+  if (gearKey) {
+    alert(gearAsNgMessage(DB.gear[Number(gearKey.split('_')[1])]?.name || ''));
+    return;
+  }
   let changedCount = 0;
   Array.from(optimizeSelection).forEach(key => {
     const [type, indexStr] = key.split('_');
@@ -5621,9 +5651,9 @@ function applyOptimizeBulkMeta() {
     } else if (slot && optimizeCategoryNeedsSlot(effectiveCategory)) {
       nextSlot = slot;
     }
-    if (hasBulkTags && nextCategory === 'inner_skill' && !isWildcardNg(prevMeta.tags)) {
-      nextTags = bulkTags.slice();
-    }
+    const viewTags = getOptimizeMetaView(entry, type).tags;
+    if (nextCategory === 'inner_skill' && isWildcardNg(viewTags)) nextTags = viewTags;
+    else if (hasBulkTags && nextCategory === 'inner_skill') nextTags = bulkTags.slice();
     DB[type][index] = {
       ...normalized,
       meta: {
@@ -5836,14 +5866,21 @@ function updateOptimizeMetaRowControls(key) {
   if (gearEditWrap) gearEditWrap.style.display = category === 'inner_skill' ? 'none' : '';
 }
 
+// 模板與模板比較只從內功配置讀內功，裝備配置的那筆改分類也不會出現（2026-12-30）
+function gearAsNgMessage(name) {
+  return `「${name}」存在裝備配置，改分類不會出現在模板的內功清單。\n\n請到內功/裝備比較頁載入它，按「存DB」重新存成內功，再回資料庫刪掉這筆。`;
+}
+
 function saveOptimizeMeta(type, index) {
   const entry = DB[type]?.[index];
   if (!entry) return;
   const key = `${type}_${index}`;
   const category = document.getElementById(`opt_meta_category_${key}`)?.value || '';
   const slot = document.getElementById(`opt_meta_slot_${key}`)?.value || '';
-  const tags = isWildcardNg(entry.meta?.tags) ? entry.meta.tags : Array.from({ length: 5 }, (_, idx) => document.getElementById(`opt_meta_tags_${key}_${idx}`)?.value || '');
+  const viewTags = getOptimizeMetaView(entry, type).tags;
+  const tags = isWildcardNg(viewTags) ? viewTags : Array.from({ length: 5 }, (_, idx) => document.getElementById(`opt_meta_tags_${key}_${idx}`)?.value || '');
   if (!category) { alert('請先選擇類別。'); return; }
+  if (type === 'gear' && category === 'inner_skill') { alert(gearAsNgMessage(entry.name)); return; }
   if (optimizeCategoryNeedsSlot(category) && !slot) { alert('裝備請選擇部位。'); return; }
   if (category === 'inner_skill' && tags.some(tag => !tag)) { alert('內功請補齊 5 個元素標記。'); return; }
   let nextEntry = normalizeDBEntryMeta(entry);
