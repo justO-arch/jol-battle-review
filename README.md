@@ -31,7 +31,7 @@
   - 由主倉執行 `node tools/publish_pages_calculator.js` 產生（資料庫只預載裝備），公開網址為 https://justo-arch.github.io/jol-battle-review/calculator/
   - 收益頁的 Excel 下載沿用計算機內的相對路徑，發布時一併複製
 - `calculator/guide/`
-  - 計算機使用指南與無聲短片，網頁直接改這裡；短片由主倉執行 `node tools/calculator-guide/record.cjs` 重錄
+  - 計算機使用指南與短片，網頁直接改這裡；短片由主倉執行 `node tools/calculator-guide/record.cjs` 重錄，旁白用 Windows 內建語音產生
 - `desktop/public-data/latest.json`
   - 公開唯讀模式的資料來源
   - 直接沿用 `battle_review_export_*.json` 格式

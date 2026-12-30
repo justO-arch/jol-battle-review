@@ -5763,7 +5763,7 @@ function renderOptimizePage() {
     const opts = tagOptions.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
     return `<select id="opt_bulk_tag_${idx}" style="background:#ffffff;border:1px solid #cccccc;color:#333333;padding:6px 8px;border-radius:4px;font-size:12px;min-width:92px;">${opts}</select>`;
   }).join('');
-  const renderOptimizeCard = (item, saveLabel = '儲存 metadata') => {
+  const renderOptimizeCard = (item, saveLabel = '儲存分類') => {
     const key = `${item.type}_${item.index}`;
     const group = isOptimizeInnerSkillItem(item) ? 'ng' : 'gear';
     const editableGear = isEditableOptimizeGearItem(item);
@@ -5824,7 +5824,7 @@ function renderOptimizePage() {
       </div>
     </div>`;
   };
-  const renderOptimizeGroup = (title, items, emptyText, saveLabel = '儲存 metadata') => `
+  const renderOptimizeGroup = (title, items, emptyText, saveLabel = '儲存分類') => `
     <div style="margin-bottom:14px;">
       <div style="font-size:12px;color:#0066cc;margin-bottom:8px;letter-spacing:1px;">${title}（${items.length}）</div>
       ${items.length ? items.map(item => renderOptimizeCard(item, saveLabel)).join('') : `<div style="color:#7b6a4e;font-size:12px;padding:8px 0;">${emptyText}</div>`}
@@ -6925,7 +6925,7 @@ function getOptimizeRequiredGearIssue(requiredItems, candidates) {
   const candidateKeys = new Set(Object.values(candidates || {}).flat().map(item => `gear_${item.index}`));
   const missing = requiredItems.filter(item => !candidateKeys.has(item.key));
   if (missing.length) {
-    return `必選裝備不在目前模式候選中：${missing.map(item => item.name).join('、')}。請確認 PVE/PVP 模式、部位 metadata 或排除清單。`;
+    return `必選裝備不在目前模式候選中：${missing.map(item => item.name).join('、')}。請確認 PVE/PVP 模式、補登的部位或排除清單。`;
   }
   return '';
 }
