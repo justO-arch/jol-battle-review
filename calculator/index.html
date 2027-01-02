@@ -1703,7 +1703,7 @@
     <summary class="section-title">面板屬性</summary>
     <div class="section-body">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-        <select id="ng_tpl_source" title="裸面板是最佳化用的基底，用來驗算最佳化的推薦；數值面板是身上穿戴都算進去的遊戲面板" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;">
+        <select id="ng_tpl_source" title="裸面板是最佳化用的基底，用來驗算最佳化的推薦；數值面板是身上穿戴都算進去的遊戲面板，帶入時另外加上身上內功的周天" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;">
           <option value="pvp:bare">PVP 模板・裸面板</option>
           <option value="pvp:self">PVP 模板・數值面板</option>
           <option value="pve:bare">PVE 模板・裸面板</option>
@@ -10886,7 +10886,16 @@ function ngColumnZhoutianBonus(set) {
   return getNgZhoutianBonus(counts);
 }
 
-// 把模板帶到本頁。裸面板是最佳化的基底，帶入後把推薦的組合放進一欄，看「計算結果」即可驗算；數值面板是身上穿戴都算進去的遊戲面板。
+// 模板的面板不含周天、本頁沒有周天欄，帶入時併進各格，我方和對手同一套。PVE 的 stylePct 是首領克制，周天的流派克制、流派抵禦、防禦特性都不加
+function addZhoutianToPanel(panel, zhoutian, mode) {
+  const out = { ...panel, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100, critDmg: panel.critDmg + zhoutian.critDmg,
+    traitAtkPct: (panel.traitAtkPct || 0) + zhoutian.traitAtk * 100 };
+  return mode === 'pve' ? out : { ...out, stylePct: (panel.stylePct || 0) + zhoutian.stylePct,
+    traitDefPct: (panel.traitDefPct || 0) + zhoutian.traitDef * 100, styleResPct: (panel.styleResPct || 0) + zhoutian.styleResPct };
+}
+
+// 把模板帶到本頁。裸面板是最佳化的基底，帶入後把推薦的組合放進一欄，看「計算結果」即可驗算；數值面板是身上穿戴都算進去的遊戲面板，
+// 另外加上身上內功的周天（裸面板不加：放進各欄的內功會自己算周天）。
 // 模板勾的藥與同心一力直接加進數值（PVP 敵我雙方，PVE 只加我方），本頁的增益改成不勾：本頁的增益在 PVE 也會加到首領欄，和模板的算法不同
 function loadNeigongFromTemplate(modeArg, kindArg) {
   const [mode, kind] = modeArg ? [modeArg, kindArg || 'bare'] : (document.getElementById('ng_tpl_source')?.value || 'pvp:bare').split(':');
@@ -10896,7 +10905,8 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     alert(`${label} 模板還沒設定好（${mode === 'pvp' ? '我方或敵方' : '我方'}數值面板是空的），請先到模板頁設定。`);
     return null;
   }
-  const panel = kind === 'bare' ? computeTemplateBare(mode, tpl).bare : templateBeforeCoreEffects(tpl);
+  const myZhoutian = kind === 'bare' ? NG_ZHOUTIAN_NONE : computeTemplateStatus(mode, tpl).zhoutianBonus;
+  const panel = kind === 'bare' ? computeTemplateBare(mode, tpl).bare : addZhoutianToPanel(templateBeforeCoreEffects(tpl), myZhoutian, mode);
   const buffPage = combatBuffState.pages.neigong;
   const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
   if (turnedOff) {
@@ -10918,12 +10928,7 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   const zero = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
   if (mode === 'pvp') {
     write(DB_SET_FULL_ID_MAPS.ng_my, foldSetMultipliers(panel), true);
-    const ez = templateEnemyZhoutianBonus(tpl);
-    write(DB_SET_FULL_ID_MAPS.ng_opp, foldSetMultipliers({
-      ...tpl.enemy, critRatePct: tpl.enemy.critRatePct + ez.critRateAdd * 100, critDmg: tpl.enemy.critDmg + ez.critDmg,
-      traitAtkPct: tpl.enemy.traitAtkPct + ez.traitAtk * 100, stylePct: tpl.enemy.stylePct + ez.stylePct,
-      traitDefPct: tpl.enemy.traitDefPct + ez.traitDef * 100, styleResPct: tpl.enemy.styleResPct + ez.styleResPct,
-    }), true);
+    write(DB_SET_FULL_ID_MAPS.ng_opp, foldSetMultipliers(addZhoutianToPanel(tpl.enemy, templateEnemyZhoutianBonus(tpl), mode)), true);
     zero(['ng_bossover', 'ng_ebossover', 'ng_mybossres', 'ng_bbossres']);
   } else {
     // PVE 模板的「首領克制」存在套裝的 styleOver（和 PVE 頁載入套裝相同）
@@ -10955,6 +10960,12 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   ngBaseline = equipped ? 'equipped' : '';
   calcNeigong();
   const notes = [`已帶入 ${label} 模板的${kind === 'bare' ? '裸面板' : '數值面板'}與${mode === 'pvp' ? '敵方' : '首領'}，職業標籤也改成模板的`];
+  if (kind !== 'bare') {
+    const parts = getNgZhoutianBonusParts(myZhoutian, mode);
+    if (parts.length) notes.push(`模板身上內功的周天（${parts.join('、')}）已加進我方，不要再用模板頁的「從內功/裝備比較的我方帶入」帶回模板，也不要存成套裝給模板用，否則周天會算兩次`);
+    const readable = tpl.ng.filter(name => templateNgTags(name)).length;
+    if (readable < 6) notes.push(`模板身上的內功只有 ${readable}／6 顆讀得到五行，我方周天可能少算，請到模板頁補齊再帶一次`);
+  }
   if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制 (小數)、防禦特性、流派抵禦 (小數)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
   if (tpl.buffs.buff || tpl.buffs.tongxin) notes.push(`模板勾的藥、同心一力已直接加進數值${mode === 'pve' ? '（只加我方）' : ''}`);
   if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
