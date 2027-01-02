@@ -1703,14 +1703,14 @@
     <summary class="section-title">面板屬性</summary>
     <div class="section-body">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-        <select id="ng_tpl_source" title="裸面板是最佳化用的基底，用來驗算最佳化的推薦；數值面板是身上穿戴都算進去的遊戲面板，帶入時另外加上身上內功的周天" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;">
+        <select id="ng_tpl_source" title="裸面板是最佳化用的基底，用來驗算最佳化的推薦；數值面板是身上穿戴都算進去的遊戲面板，帶入時照身上的內功填好「周天」" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;">
           <option value="pvp:bare">PVP 模板・裸面板</option>
           <option value="pvp:self">PVP 模板・數值面板</option>
           <option value="pve:bare">PVE 模板・裸面板</option>
           <option value="pve:self">PVE 模板・數值面板</option>
         </select>
         <button onclick="loadNeigongFromTemplate()" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">← 從模板帶入</button>
-        <select id="ng_mode" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;" onchange="calcNeigong()">
+        <select id="ng_mode" style="background:#ffffff;border:1px solid #cccccc;color:#555555;padding:5px 8px;border-radius:3px;font-family:inherit;font-size:12px;" onchange="refreshCombatBuffFields('neigong')">
           <option value="pve">PVE 公式</option>
           <option value="pvp">PVP 公式</option>
         </select>
@@ -1727,6 +1727,16 @@
               <select class="db-sel-set db-sel" id="db_sel_set_ng_my"></select>
               <button onclick="dbLoadSet('ng_my','db_sel_set_ng_my')" class="db-btn">← 載入</button>
             </div>
+          </div>
+          <div id="ng_my_zhoutian">
+            <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 周天（照身上內功湊到的級數選，面板數字不含周天）—</div>
+            <div class="tpl-check-row">
+            <label>金 <select class="db-sel" id="ng_myZhoutian_metal" aria-label="我方周天：金" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>木 <select class="db-sel" id="ng_myZhoutian_wood" aria-label="我方周天：木" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>火 <select class="db-sel" id="ng_myZhoutian_fire" aria-label="我方周天：火" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>土 <select class="db-sel" id="ng_myZhoutian_earth" aria-label="我方周天：土" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <span id="ng_my_zhoutian_text" class="tpl-note"></span></div>
+            <div class="divider"></div>
           </div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
@@ -1779,6 +1789,16 @@
               <select class="db-sel-set db-sel" id="db_sel_set_ng_opp"></select>
               <button onclick="dbLoadSet('ng_opp','db_sel_set_ng_opp')" class="db-btn">← 載入</button>
             </div>
+          </div>
+          <div id="ng_e_zhoutian">
+            <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 周天（照對手內功湊到的級數選，面板數字不含周天）—</div>
+            <div class="tpl-check-row">
+            <label>金 <select class="db-sel" id="ng_eZhoutian_metal" aria-label="對手周天：金" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>木 <select class="db-sel" id="ng_eZhoutian_wood" aria-label="對手周天：木" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>火 <select class="db-sel" id="ng_eZhoutian_fire" aria-label="對手周天：火" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label>土 <select class="db-sel" id="ng_eZhoutian_earth" aria-label="對手周天：土" onchange="calcNeigong()"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <span id="ng_e_zhoutian_text" class="tpl-note"></span></div>
+            <div class="divider"></div>
           </div>
           <div style="font-size:12px;color:#666666;margin-bottom:4px;">— 進攻 —</div>
           <div class="form-grid">
@@ -3234,7 +3254,7 @@ function renderCombatBuffPanels() {
           <input type="checkbox" data-combat-buff-page="${pageKey}" data-combat-buff-toggle="tongxin">
           <span>同心一力增益</span>
         </label>
-        <span class="combat-buff-note">數值在公式設定頁調整</span>
+        <span class="combat-buff-note">帶入或載入面板後自己勾；存檔、存成套裝都不含增益。PVP 敵我都加，PVE 只加我方。數值在公式設定頁調整</span>
       </div>`;
   });
   // 藥與同心一力的數值全站共用一份，只在公式設定頁調整；各頁只留勾選（2026-10-21）
@@ -3371,44 +3391,29 @@ function applyCombatBuffFieldMap(fieldMap, oldDelta, newDelta) {
   });
 }
 
+const NG_BUFF_MY_FIELDS = {
+  ng_atk: 'atk', ng_hit: 'hit', ng_crit: 'crit', ng_elementatk: 'elemAtk', ng_breakdef: 'breakDef', ng_styleover: 'styleOver',
+  ng_mydef: 'bDef', ng_myblock: 'bBlock', ng_mycritres: 'bCritRes', ng_myelemres: 'bElemRes', ng_mystyleres: 'bStyleRes', ng_myhp: 'hp'
+};
+const NG_BUFF_OPPONENT_FIELDS = {
+  ng_eatk: 'atk', ng_ehit: 'hit', ng_ecrit: 'crit', ng_eelemAtk: 'elemAtk', ng_ebreakdef: 'breakDef', ng_estyleover: 'styleOver',
+  ng_bdef: 'bDef', ng_bblock: 'bBlock', ng_bcritres: 'bCritRes', ng_belemres: 'bElemRes', ng_bstyleres: 'bStyleRes', ng_bhp: 'hp'
+};
+// 目前套用的增益有沒有加在對手：PVP 敵我都加，PVE 的首領不吃增益（和模板相同）。只在 refreshCombatBuffFields 更新，扣掉時才會扣對欄位
+let ngBuffHitsOpponent = false;
+
 function getCombatBuffFieldMap(pageKey) {
-  const map = {};
-  if (pageKey === 'neigong') {
-    Object.assign(map, {
-      ng_atk: 'atk',
-      ng_hit: 'hit',
-      ng_crit: 'crit',
-      ng_elementatk: 'elemAtk',
-      ng_breakdef: 'breakDef',
-      ng_styleover: 'styleOver',
-      ng_mydef: 'bDef',
-      ng_myblock: 'bBlock',
-      ng_mycritres: 'bCritRes',
-      ng_myelemres: 'bElemRes',
-      ng_mystyleres: 'bStyleRes',
-      ng_myhp: 'hp',
-      ng_eatk: 'atk',
-      ng_ehit: 'hit',
-      ng_ecrit: 'crit',
-      ng_eelemAtk: 'elemAtk',
-      ng_ebreakdef: 'breakDef',
-      ng_estyleover: 'styleOver',
-      ng_bdef: 'bDef',
-      ng_bblock: 'bBlock',
-      ng_bcritres: 'bCritRes',
-      ng_belemres: 'bElemRes',
-      ng_bstyleres: 'bStyleRes',
-      ng_bhp: 'hp'
-    });
-  }
-  return map;
+  if (pageKey !== 'neigong') return {};
+  return { ...NG_BUFF_MY_FIELDS, ...(ngBuffHitsOpponent ? NG_BUFF_OPPONENT_FIELDS : {}) };
 }
 
 function refreshCombatBuffFields(pageKey) {
   if (!COMBAT_BUFF_PAGES[pageKey]) return;
   const oldDelta = combatBuffAppliedDeltas[pageKey] || zeroCombatBuffDelta();
   const newDelta = getCombatBuffDelta(pageKey);
-  applyCombatBuffFieldMap(getCombatBuffFieldMap(pageKey), oldDelta, newDelta);
+  applyCombatBuffFieldMap(getCombatBuffFieldMap(pageKey), oldDelta, zeroCombatBuffDelta());
+  ngBuffHitsOpponent = ngIsPvpMode();
+  applyCombatBuffFieldMap(getCombatBuffFieldMap(pageKey), zeroCombatBuffDelta(), newDelta);
   combatBuffAppliedDeltas[pageKey] = newDelta;
   const calcName = COMBAT_BUFF_PAGES[pageKey].calc;
   const fn = (typeof window !== 'undefined' && typeof window[calcName] === 'function')
@@ -4277,6 +4282,8 @@ const TAB_INPUT_IDS = {
             'ng_bossover','ng_bossOverPct','ng_styleover','ng_ignoreelem','ng_breakdef','ng_techover','ng_breakshield','ng_stylePct','ng_allSkillPct','ng_indepAtkPct',
             'ng_mydef','ng_myblock','ng_mycritres','ng_myqishield','ng_myskillred',
             'ng_myelemres','ng_mybossres','ng_mystyleres','ng_myanticrit','ng_myTraitDefPct','ng_myhp','ng_myStyleResPct','ng_myAllSkillRedPct','ng_myIndepDefPct',
+            'ng_myZhoutian_metal','ng_myZhoutian_wood','ng_myZhoutian_fire','ng_myZhoutian_earth',
+            'ng_eZhoutian_metal','ng_eZhoutian_wood','ng_eZhoutian_fire','ng_eZhoutian_earth',
             'ng_eatk','ng_eskillenh','ng_eTraitAtkPct','ng_ehit','ng_ecrit','ng_ecritRatePct','ng_ecritdmg','ng_eelemAtk','ng_eelemBonus','ng_ebreachBonus',
             'ng_ebossover','ng_estyleover','ng_eignoreelem','ng_ebreakdef','ng_etechover','ng_ebreakshield','ng_eStylePct','ng_eAllSkillPct','ng_eIndepAtkPct',
             'ng_bdef','ng_bblock','ng_bcritres','ng_bqishield','ng_bskillred',
@@ -4672,6 +4679,7 @@ function resetTabInputs(tab, recalcFn) {
   ids.forEach(id => {
     const el = document.getElementById(id); if (!el) return;
     if (el.type === 'checkbox') el.checked = el.defaultChecked;
+    else if (el.tagName === 'SELECT') el.selectedIndex = Math.max(0, [...el.options].findIndex(option => option.defaultSelected));
     else el.value = el.defaultValue;
   });
   localStorage.removeItem(`${STORAGE_KEY}_tab_${tab}`);
@@ -4882,6 +4890,8 @@ function normalizeSetData(data) {
   if (out.breakShield === undefined) out.breakShield = 0;
   if (out.styleOver === 0 && src.bossOver !== undefined) out.styleOver = src.bossOver;
   if (out.bStyleRes === 0 && src.bBossRes !== undefined) out.bStyleRes = src.bBossRes;
+  // 周天另存級數，數字不含周天；2027-01-02 以前存的套裝沒有這一項，留空才分得出「沒記」和「0 周天」
+  if (src.zhoutian && typeof src.zhoutian === 'object') out.zhoutian = normalizeTemplateEnemyZhoutian(src.zhoutian);
   return out;
 }
 
@@ -5197,7 +5207,7 @@ function _dbWriteDOM(idMap, data, recalcFn) {
 
 function dbSaveSet(ctx) {
   const map = ctx === 'ng_my' ? ngSetFieldMap() : DB_SET_FULL_ID_MAPS[ctx];
-  _dbPromptSave('set', normalizeSetData(_dbReadDOM(map)));
+  _dbPromptSave('set', normalizeSetData({ ...readNgFieldsWithoutBuff(map), zhoutian: ctx === 'ng_my' ? readNgZhoutianLevels('my') : ngIsPvpMode() ? readNgZhoutianLevels('e') : null }));
 }
 
 function dbLoadSet(ctx, selId) {
@@ -5205,10 +5215,26 @@ function dbLoadSet(ctx, selId) {
   const entry = DB.set.find(e => e.name === name); if (!entry) return;
   const map = ctx === 'ng_my' ? ngSetFieldMap() : DB_SET_FULL_ID_MAPS[ctx];
   const previous = ngLoadedPanel?.snapshot === ngPanelSnapshot() ? ngLoadedPanel.sets || {} : {};
+  // 套裝不含增益：先收起上方勾的增益，寫完再加回去
+  suspendCombatBuffFields('neigong');
   _dbWriteDOM(map, foldSetMultipliers(normalizeSetData(entry.data)));
+  writeNgZhoutianLevels(ctx === 'ng_my' ? 'my' : 'e', entry.data.zhoutian);
   const sets = { ...previous, [ctx]: name };
   ngLoadedPanel = { sets, snapshot:ngPanelSnapshot(), label:`${sets.ng_my || '我方面板'} vs ${sets.ng_opp || '對手面板'}` };
-  calcNeigong();
+  ngNoteMissingZhoutian(Object.keys(sets).filter(side => side === 'ng_my' || ngIsPvpMode()).map(side => sets[side]));
+  refreshCombatBuffFields('neigong');
+}
+
+// 2027-01-02 以前存的套裝沒記周天：載入時當 0，要講出來，否則和從模板帶入的數字對不上又看不出原因
+function ngNoteMissingZhoutian(names) {
+  const unknown = [...new Set(names)].filter(name => !DB.set.find(e => e.name === name)?.data.zhoutian);
+  const noteEl = document.getElementById('ng_tpl_note');
+  if (noteEl) noteEl.textContent = unknown.length ? `${unknown.map(name => `「${name}」`).join('、')}存檔時沒有記周天，先當 0；請在「周天」選好，再存入資料庫蓋掉舊的。` : '';
+  ngCarryNoteSet = null;
+}
+
+function ngIsPvpMode() {
+  return document.getElementById('ng_mode')?.value === 'pvp';
 }
 
 // 內功/裝備
@@ -5366,7 +5392,7 @@ function renderDB() {
     }
     el.innerHTML = displayItems.map(({ entry: e, index: i }) =>
       `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #ddd;">
-        <span style="color:#111;font-size:13px;">${escHtml(e.name || '')}</span>
+        <span style="color:#111;font-size:13px;">${escHtml(e.name || '')}${type === 'set' ? ` <span class="tpl-note">${e.data?.zhoutian ? `周天：${zhoutianLevelsText(e.data.zhoutian)}` : '沒記周天'}</span>` : ''}</span>
         <span style="display:inline-flex;gap:6px;">
           <button onclick="copyDBShareCode('${type}',${i})" title="複製這一筆的分享碼，貼給別人用「貼上分享碼」匯入" style="background:none;border:1px solid #0066cc;color:#0066cc;padding:2px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">分享碼</button>
           <button onclick="dbDelete('${type}',${i})" style="background:none;border:1px solid #d93025;color:#d93025;padding:2px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:12px;">刪除</button>
@@ -7026,6 +7052,64 @@ function getNgZhoutianBonus(counts) {
   return bonus;
 }
 
+// 直接填級數的周天：模板的對手，以及內功/裝備比較的我方、對手與整套面板欄（2027-01-02 使用者決定：面板、套裝的數字一律不含周天，級數另外存）。
+// 級數不含水（沒有效果）；單格 0～3、合計最多 7
+const NG_ZHOUTIAN_LEVEL_KEYS = ['metal', 'wood', 'fire', 'earth'];
+
+function zhoutianBonusFromLevels(levels) {
+  const bonus = { ...NG_ZHOUTIAN_NONE };
+  NG_ZHOUTIAN_LEVEL_KEYS.forEach(key => {
+    const tier = ngZhoutianEffects[key][(levels?.[key] || 0) - 1] || {};
+    Object.entries(tier).forEach(([field, value]) => { bonus[field] += value; });
+  });
+  return bonus;
+}
+
+// 級數可能來自別人的分享碼，先整理成數字才寫進畫面
+function zhoutianLevelsText(raw) {
+  const levels = normalizeTemplateEnemyZhoutian(raw);
+  return NG_ZHOUTIAN_LEVEL_KEYS.filter(key => levels[key]).map(key => `${NG_ELEMENT_LABELS[key]} ${levels[key]}`).join('、') || '無';
+}
+
+// 內功/裝備比較的周天欄位：side 是 my（我方）或 e（對手）；整套面板欄用同一組我方 id 存在 ng_panels，get 換成它的讀法
+function ngZhoutianInputId(side, key) {
+  return `ng_${side}Zhoutian_${key}`;
+}
+
+function readNgZhoutianLevels(side, get = n) {
+  return normalizeTemplateEnemyZhoutian(Object.fromEntries(NG_ZHOUTIAN_LEVEL_KEYS.map(key => [key, get(ngZhoutianInputId(side, key))])));
+}
+
+function writeNgZhoutianLevels(side, levels) {
+  const normalized = normalizeTemplateEnemyZhoutian(levels);
+  NG_ZHOUTIAN_LEVEL_KEYS.forEach(key => {
+    const el = document.getElementById(ngZhoutianInputId(side, key));
+    if (el) el.value = String(normalized[key]);
+  });
+}
+
+// 選了會讓合計超過 7 的級數不給選
+function syncZhoutianOptions(elementOf) {
+  const levels = NG_ZHOUTIAN_LEVEL_KEYS.map(key => Number(elementOf(key)?.value) || 0);
+  const total = levels.reduce((sum, level) => sum + level, 0);
+  NG_ZHOUTIAN_LEVEL_KEYS.forEach((key, i) => {
+    [...(elementOf(key)?.options || [])].forEach(option => { option.disabled = Number(option.value) > 7 - total + levels[i]; });
+  });
+}
+
+// 首領沒有周天，PVE 公式時對手那排不顯示
+function syncNgZhoutianUi(isPVP) {
+  ['my', 'e'].forEach(side => {
+    syncZhoutianOptions(key => document.getElementById(ngZhoutianInputId(side, key)));
+    const text = document.getElementById(`ng_${side}_zhoutian_text`);
+    if (text) text.textContent = getNgZhoutianBonusParts(zhoutianBonusFromLevels(readNgZhoutianLevels(side)), isPVP ? 'pvp' : 'pve').join('、') || '沒有加成';
+  });
+  ng_active.filter(set => ng_kinds[set] === 'set').forEach(set =>
+    syncZhoutianOptions(key => document.getElementById(`ng_p_${set}_${ngZhoutianInputId('my', key)}`)));
+  const opponent = document.getElementById('ng_e_zhoutian');
+  if (opponent) opponent.style.display = isPVP ? '' : 'none';
+}
+
 function getNgZhoutianBonusParts(bonus, mode) {
   return NG_ZHOUTIAN_LABELS
     .filter(([key]) => bonus?.[key] && (mode !== 'pve' || !['stylePct', 'styleResPct', 'traitDef'].includes(key)))
@@ -7581,7 +7665,7 @@ function getOptimizeBaseSource(mode, section = 'final') {
   // 下半、上半、聯合保留身上的內功，基底帶著它們的周天與核心微調（12/9 起，和模板比較相同）
   const zhoutian = getNgZhoutianBonus(counts);
   const adjust = templateCoreAdjust(mode, keptNg.map(entry => entry.name));
-  return { useTemplate: true, mode, section, tpl, panel, cls, zhoutian, adjust };
+  return { useTemplate: true, mode, section, tpl, panel, cls, zhoutian, zhoutianLevels: getNgZhoutianCounts(counts), adjust };
 }
 
 // 基底的周天加上保留內功的核心微調，加法和 evaluateTemplatePanel 相同；source.zhoutian 本身留給基底說明顯示
@@ -7622,7 +7706,7 @@ function describeOptimizeBase(mode, source) {
   // 參數裡的攻擊已經含全技能增強（templateAttackParams、getOptimizePVPBase），扣回來分開寫
   const skillEnh = source.useTemplate ? source.panel.skillEnh : n('ng_skillenh');
   const numbers = `${attackWithSkillEnhText(atk - skillEnh, skillEnh, fmt)}、破防 ${fmt(breakDef)}、氣血 ${fmt(hp)}`;
-  if (!source.useTemplate) return `內功/裝備比較頁（${numbers}，可能已包含裝備）`;
+  if (!source.useTemplate) return `內功/裝備比較頁（${numbers}，可能已包含裝備${getNgZhoutianBonusParts(zhoutianBonusFromLevels(readNgZhoutianLevels('my')), mode).length ? '，含那一頁填的我方周天' : ''}）`;
   const buffs = [source.tpl.buffs.buff && '藥', source.tpl.buffs.tongxin && '同心一力'].filter(Boolean);
   const what = OPTIMIZE_SECTION_BASE_TEXT[source.section] || OPTIMIZE_SECTION_BASE_TEXT.final;
   const zhoutian = getNgZhoutianBonusParts(source.zhoutian, mode);
@@ -7688,43 +7772,45 @@ function getOptimizePVEBase(source = getOptimizeBaseSource('pve')) {
     // 內功/裝備比較的 PVE 會算首領的抗會傷（選首領預設、帶入 PVE 模板時歸 0），這裡以前漏讀，那格不是 0 時兩頁數字不同（12/9）
     antiCrit: n('ng_banticrit')
   };
-  return { ...atkParams, ...defParams };
+  return { ...addNgZhoutianAttack(atkParams, zhoutianBonusFromLevels(readNgZhoutianLevels('my'))), ...defParams };
 }
 
 function getOptimizePVPBase(source = getOptimizeBaseSource('pvp')) {
   if (source.useTemplate) return templatePvpParams(source.tpl, source.panel, optimizeSourceZhoutian(source));
+  const myZhoutian = zhoutianBonusFromLevels(readNgZhoutianLevels('my'));
+  const oppZhoutian = zhoutianBonusFromLevels(readNgZhoutianLevels('e'));
   return {
-    myAtk: {
+    myAtk: addNgZhoutianAttack({
       atk: n('ng_atk') + n('ng_skillenh'), hit: n('ng_hit'), crit: n('ng_crit'), critRateAdd: n('ng_critRatePct')/100,
       critDmg: n('ng_critdmg'), breakShield: n('ng_breakshield'),
       elemAtk: n('ng_elementatk'), elemBonus: n('ng_elemBonus'), breachBonus: n('ng_breachBonus'), styleOver: n('ng_styleover'),
       ignoreElem: n('ng_ignoreelem'), breakDef: n('ng_breakdef'),
       techOver: n('ng_techover'), lei: 0, xinsui: 0, stylePct: n('ng_stylePct'),
       traitAtk: n('ng_traitAtkPct')/100, allSkillPct: n('ng_allSkillPct'), indepAtkLn: ngIndepAtkLn(n('ng_indepAtkPct'))
-    },
-    oppDef: {
+    }, myZhoutian),
+    oppDef: addNgZhoutianDefense({
       bDef: n('ng_bdef'), bBlock: n('ng_bblock'), bCritRes: n('ng_bcritres'),
       bQiShield: n('ng_bqishield'), bElemRes: n('ng_belemres'),
       bStyleRes: n('ng_bstyleres'), antiCrit: n('ng_banticrit'),
       oppTechOver: n('ng_etechover'), bStyleResPct: n('ng_bStyleResPct'),
       traitDef: n('ng_bTraitDefPct')/100, skillRed: n('ng_bskillred'), bAllSkillRedPct: n('ng_bAllSkillRedPct')
-    },
-    oppAtk: {
+    }, oppZhoutian),
+    oppAtk: addNgZhoutianAttack({
       atk: n('ng_eatk') + n('ng_eskillenh'), hit: n('ng_ehit'), crit: n('ng_ecrit'), critRateAdd: n('ng_ecritRatePct')/100,
       critDmg: n('ng_ecritdmg'), breakShield: n('ng_ebreakshield'),
       elemAtk: n('ng_eelemAtk'), elemBonus: n('ng_eelemBonus'), breachBonus: n('ng_ebreachBonus'), styleOver: n('ng_estyleover'),
       ignoreElem: n('ng_eignoreelem'), breakDef: n('ng_ebreakdef'),
       techOver: n('ng_etechover'), lei: 0, xinsui: 0, stylePct: n('ng_eStylePct'),
       traitAtk: n('ng_eTraitAtkPct')/100, allSkillPct: n('ng_eAllSkillPct'), indepAtkLn: ngIndepAtkLn(n('ng_eIndepAtkPct'))
-    },
-    myDef: {
+    }, oppZhoutian),
+    myDef: addNgZhoutianDefense({
       bDef: n('ng_mydef'), bBlock: n('ng_myblock'), bCritRes: n('ng_mycritres'),
       bQiShield: n('ng_myqishield'), bElemRes: n('ng_myelemres'),
       bStyleRes: n('ng_mystyleres'), antiCrit: n('ng_myanticrit'),
       oppTechOver: n('ng_techover'), bStyleResPct: n('ng_myStyleResPct'),
       traitDef: n('ng_myTraitDefPct')/100, skillRed: n('ng_myskillred'),
       bAllSkillRedPct: n('ng_myAllSkillRedPct'), bIndepDefLn: ngIndepDefLn(n('ng_myIndepDefPct'))
-    },
+    }, myZhoutian),
     myHp: n('ng_myhp'),
     enemyHp: n('ng_bhp'),
   };
@@ -9060,8 +9146,8 @@ function pickNgColumnForCarry() {
 }
 
 // PVE 的結果帶到內功/裝備比較（10/23 使用者要求更換前後對照、12/6 帶上周天；12/9 PVE 裝備比較併進本頁）：基底（上方我方）放更換前＝模板身上那套
-// （數值面板＋身上內功的核心微調，和模板比較的目前相同），一欄整套面板放更換後＝裸面板＋這組推薦＋模板身上這區沒換的部位＋核心微調。兩邊都加模板勾的增益（PVE 只加我方）與各自的周天
-// （本頁沒有周天欄，併進會心率、會心傷害、攻擊特性），首領用模板的。先用 loadNeigongFromTemplate 帶入模板（它會把本頁的增益勾選改成不勾、帶首領與職業標籤）
+// （數值面板＋身上內功的核心微調，和模板比較的目前相同），一欄整套面板放更換後＝裸面板＋這組推薦＋模板身上這區沒換的部位＋核心微調。數字都不含增益，由上方自己勾（PVE 只加我方），另外帶各自的周天
+// （填在「周天」的級數，面板數字不含），首領用模板的。先用 loadNeigongFromTemplate 帶入模板（它會帶首領與職業標籤）
 const PVE_CARRY_SET_KEYS = ['atk', 'skillEnh', 'traitAtkPct', 'critRatePct', 'hit', 'crit', 'critDmg', 'breakShield', 'elemAtk', 'elemBonus', 'breachBonus',
   'styleOver', 'ignoreElem', 'breakDef', 'techOver', 'stylePct', 'allSkillPct'];
 function carryOptimizePveResultBeforeAfter(section, result, rank) {
@@ -9087,45 +9173,44 @@ function carryOptimizePveResultBeforeAfter(section, result, rank) {
   before.stylePct = (before.stylePct || 0) + wornAdjust.bossOverPct;
   before.allSkillPct = (before.allSkillPct || 0) + wornAdjust.allSkillPct;
   before.indepAtkLn = wornAdjust.indepAtkLn;
-  const buff = getCombatBuffDeltaForToggles(tpl.buffs);
-  // 更換後的周天照最佳化：內功、最終用推薦組合的五行，下半、上半、聯合用模板身上保留的內功（含它們的核心微調）
-  const beforeZhoutian = computeTemplateStatus('pve', tpl).zhoutianBonus;
-  const afterZhoutian = section === 'ng' || section === 'final' ? getNgZhoutianBonus(result.elementCounts) : optimizeSourceZhoutian(source);
-  const withBuffAndZhoutian = (panel, zhoutian) => ({
+  // 更換前的周天由 loadNeigongFromTemplate 照身上的內功填。更換後照最佳化：內功、最終用推薦組合的五行，下半、上半、聯合用身上保留的內功（它們的核心微調加進面板）
+  const swapsNg = section === 'ng' || section === 'final';
+  const afterLevels = normalizeTemplateEnemyZhoutian(swapsNg ? getNgZhoutianCounts(result.elementCounts) : source.zhoutianLevels);
+  const withKept = (panel, kept) => ({
     ...panel,
-    atk: panel.atk + buff.atk, hit: panel.hit + buff.hit, crit: critWithJiChuan(panel.crit + buff.crit, panel.jiChuan),
-    elemAtk: panel.elemAtk + buff.elemAtk, breakDef: panel.breakDef + buff.breakDef,
-    traitAtkPct: panel.traitAtkPct + zhoutian.traitAtk * 100, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100,
-    critDmg: panel.critDmg + zhoutian.critDmg, breachBonus: panel.breachBonus || 0, stylePct: (panel.stylePct || 0) + (zhoutian.bossOverPct || 0),
-    allSkillPct: (panel.allSkillPct || 0) + (zhoutian.allSkillPct || 0), indepAtkPct: ngIndepAtkPct((panel.indepAtkLn || 0) + (zhoutian.indepAtkLn || 0) + ngIndepAtkLn(panel.lei) + ngIndepAtkLn(panel.xinsui)),
+    crit: critWithJiChuan(panel.crit, panel.jiChuan),
+    traitAtkPct: panel.traitAtkPct + kept.traitAtk * 100, breachBonus: panel.breachBonus || 0, stylePct: (panel.stylePct || 0) + kept.bossOverPct,
+    allSkillPct: (panel.allSkillPct || 0) + kept.allSkillPct, indepAtkPct: ngIndepAtkPct((panel.indepAtkLn || 0) + kept.indepAtkLn + ngIndepAtkLn(panel.lei) + ngIndepAtkLn(panel.xinsui)),
   });
-  const buffPage = combatBuffState.pages.neigong;
-  const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
   if (!loadNeigongFromTemplate('pve', 'self')) return true;
+  suspendCombatBuffFields('neigong');
   const map = ngSetFieldMap(false);
-  const beforeValues = withBuffAndZhoutian(before, beforeZhoutian);
-  const afterValues = withBuffAndZhoutian(after, afterZhoutian);
+  const beforeValues = withKept(before, emptyNgCoreAdjust());
+  const afterValues = withKept(after, swapsNg ? emptyNgCoreAdjust() : source.adjust);
   const round6 = value => Number((Number(value) || 0).toFixed(6));
   PVE_CARRY_SET_KEYS.forEach(key => setInputValue(document.getElementById(map[key]), round6(beforeValues[key])));
   setInputValue(document.getElementById('ng_indepAtkPct'), round6(beforeValues.indepAtkPct));
   ngCopyMyToPanel(set, false);
   PVE_CARRY_SET_KEYS.forEach(key => { ng_panels[set][map[key]] = round6(afterValues[key]); });
   ng_panels[set].ng_indepAtkPct = round6(afterValues.indepAtkPct);
+  NG_ZHOUTIAN_LEVEL_KEYS.forEach(key => { ng_panels[set][ngZhoutianInputId('my', key)] = afterLevels[key]; });
   if (!ng_active.includes(set)) ng_active.push(set);
   ng_kinds[set] = 'set';
   ng_db_stacks[set] = [];
   ngClearColumnVals(set);
   ng_names[set] = `${OPTIMIZE_SECTION_LABELS[section] || ''}第${rank}名`;
+  refreshCombatBuffFields('neigong');
   ngRefreshColumns();
   const kept = getOptimizeKeptTemplateEntries(tpl, section);
   const keptCount = kept.gear.length + kept.ng.length;
   const label = set.toUpperCase();
   const notes = [
     `已帶入「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」：基底（上方我方）是 PVE 模板身上那套（數值面板${hasNgCoreAdjust(wornAdjust) ? '＋身上內功的核心微調' : ''}），${label} 欄是整套面板：裸面板＋推薦的 ${resultEntries.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}${hasNgCoreAdjust(adjust) || hasNgCoreAdjust(source.adjust) ? '＋核心微調' : ''}`,
-    '兩邊都加了模板勾的增益與各自的周天（併進會心率、會心傷害、攻擊特性），首領用模板的',
+    `兩邊的數字都不含藥與同心一力，周天照各自的內功填（更換前 ${zhoutianLevelsText(readNgZhoutianLevels('my'))}；更換後 ${zhoutianLevelsText(afterLevels)}），首領用模板的`,
     `下方「計算結果」${label} 欄的輸出期望就是最佳化的數字，「相對基底輸出」是和目前身上那套比`,
   ];
-  if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
+  const mismatch = ngBuffMismatchNote(tpl.buffs);
+  if (mismatch) notes.push(mismatch);
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
   switchTab('neigong');
@@ -9151,6 +9236,7 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
     notes.push(`我方換成 ${TEMPLATE_MODE_LABELS[mode]} 模板的裸面板`);
   } else {
     document.getElementById('ng_mode').value = mode;
+    refreshCombatBuffFields('neigong');
     notes.push(`${TEMPLATE_MODE_LABELS[mode]} 模板還沒設定好，最佳化用的是本頁的我方與${mode === 'pvp' ? '對手' : '首領'}，沒有改`);
   }
   ngSaveCurrentVals();
@@ -9171,7 +9257,7 @@ function carryOptimizeResultToNeigong(section, mode, resultKey, rank = 0) {
   }
   const keptCount = kept.gear.length + kept.ng.length;
   notes.unshift(`已把「${OPTIMIZE_SECTION_LABELS[section] || ''}第 ${rank} 名」放進 ${set.toUpperCase()} 欄：推薦的 ${resultNames.length} 件${keptCount ? `＋模板身上這區沒換的 ${keptCount} 件` : ''}`);
-  notes.push(`看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
+  notes.push((source.useTemplate && ngBuffMismatchNote(source.tpl.buffs)) || `看下方「計算結果」的 ${set.toUpperCase()} 欄，數字應和最佳化結果相同`);
   if (mode === 'pve') notes.push('設定好 PVE 模板再帶，會改成更換前後對照：基底是模板身上那套，這組推薦放成一欄整套面板');
   const noteEl = document.getElementById('ng_tpl_note');
   if (noteEl) noteEl.textContent = `${notes.join('；')}。`;
@@ -9783,7 +9869,9 @@ const NG_ZONE_ROWS = [
 const NG_ZONE_KEYS = NG_ZONE_ROWS.map(row => row.key);
 const NG_COLUMN_ROWS = [...NG_ATTR_ROWS, ...NG_ZONE_ROWS];
 const NG_COLUMN_KEYS = NG_COLUMN_ROWS.map(row => row.key);
-const NG_MY_PANEL_IDS = [...Object.values(NG_PANEL_ROW_IDS), ...Object.values(NG_PANEL_EXTRA_ROWS).flat().map(row => row.panelId), ...NG_ZONE_ROWS.map(row => row.panelId)];
+// 有整套面板欄時才列：整套面板欄自己選級數，內功/裝備欄照疊加清單的五行算、只顯示
+const NG_PANEL_ZHOUTIAN_ROWS = NG_ZHOUTIAN_LEVEL_KEYS.map(key => ({ key: `p_zhoutian_${key}`, panelId: ngZhoutianInputId('my', key), label: `周天：${NG_ELEMENT_LABELS[key]}`, zhoutian: key }));
+const NG_MY_PANEL_IDS = [...Object.values(NG_PANEL_ROW_IDS), ...Object.values(NG_PANEL_EXTRA_ROWS).flat().map(row => row.panelId), ...NG_ZONE_ROWS.map(row => row.panelId), ...NG_PANEL_ZHOUTIAN_ROWS.map(row => row.panelId)];
 // 獨立乘區的欄位填小數（百分點存），公式用 ln 的和：進攻 ×(1 + x)，防守是對手打你 ×(1 − y)
 function ngIndepAtkLn(pct) { return Math.log(Math.max(0.01, 1 + (Number(pct) || 0) / 100)); }
 function ngIndepDefLn(pct) { return Math.log(Math.max(0.01, 1 - (Number(pct) || 0) / 100)); }
@@ -9988,7 +10076,8 @@ function getNgStackSummaryHtml(set) {
     const names = items.filter(name => ngStackItemKind(name) === kind);
     return names.length ? `<div><span class="ng-stack-kind">${label} ${names.length} ${unit}：</span>${escHtml(names.join('、'))}</div>` : '';
   };
-  const list = items.length ? line('ng', '內功', '顆') + line('gear', '裝備', '件') : '<span style="color:#7b6a4e;">尚未疊加</span>';
+  const zhoutian = items.some(name => ngStackItemKind(name) === 'ng') ? `<div><span class="ng-stack-kind">周天：</span>${zhoutianLevelsText(ngColumnZhoutianLevels(set))}</div>` : '';
+  const list = items.length ? line('ng', '內功', '顆') + zhoutian + line('gear', '裝備', '件') : '<span style="color:#7b6a4e;">尚未疊加</span>';
   return `<div class="ng-stack-summary">
     <div class="ng-stack-summary-head">
       <span class="ng-stack-summary-label">已疊加</span>
@@ -10133,7 +10222,7 @@ function renderNeigongInputTable() {
   const tdS  = 'padding:7px 8px;border-bottom:1px solid rgba(168,122,47,0.12);text-align:center;background:rgba(255,252,247,0.9);';
   const ltdS = 'padding:8px 12px;border-bottom:1px solid rgba(168,122,47,0.12);color:#4f4538;font-size:12px;font-weight:600;background:rgba(255,250,242,0.94);';
   let rows = '';
-  let sepBase = false, sepTrait = false, sepZone = false;
+  let sepBase = false, sepTrait = false, sepZone = false, sepZhoutian = false;
   ngRenderRows().forEach(row => {
     if (row.type === 'base' && !sepBase) {
       sepBase = true;
@@ -10147,11 +10236,22 @@ function renderNeigongInputTable() {
       sepZone = true;
       rows += `<tr><td colspan="${1+ng_active.length}" style="padding:8px 12px;color:#6d4f25;font-size:12px;letter-spacing:1.4px;background:linear-gradient(90deg, rgba(232,219,194,0.92), rgba(247,239,226,0.96));border-bottom:1px solid rgba(168,122,47,0.18);font-weight:700;">— 其他乘區（輸入 0.05 = 5%，獨立乘區直接相乘）—</td></tr>`;
     }
+    if (row.zhoutian && !sepZhoutian) {
+      sepZhoutian = true;
+      rows += `<tr><td colspan="${1+ng_active.length}" style="padding:8px 12px;color:#6d4f25;font-size:12px;letter-spacing:1.4px;background:linear-gradient(90deg, rgba(232,219,194,0.92), rgba(247,239,226,0.96));border-bottom:1px solid rgba(168,122,47,0.18);font-weight:700;">— 周天（內功/裝備欄照「+ 內功」選的五行算）—</td></tr>`;
+    }
     const bgS = (row.type === 'base' || row.type === 'trait_atk' || row.type === 'trait_def' || row.zone)
       ? 'background:rgba(247,241,231,0.92);'
       : 'background:rgba(255,252,247,0.82);';
     rows += `<tr style="${bgS}"><td style="${ltdS}">${row.label}</td>`;
     ng_active.forEach(s => {
+      if (row.zhoutian) {
+        const level = ng_kinds[s] === 'set' ? readNgZhoutianLevels('my', id => ng_panels[s][id])[row.zhoutian] : ngColumnZhoutianLevels(s)[row.zhoutian];
+        rows += ng_kinds[s] === 'set'
+          ? `<td style="${tdS}"><select class="db-sel" aria-label="${escHtml(ng_names[s])} ${row.label}" id="ng_p_${s}_${row.panelId}" onchange="ngPanelInput('${s}','${row.panelId}',this.value)">${[0, 1, 2, 3].map(i => `<option${i === level ? ' selected' : ''}>${i}</option>`).join('')}</select></td>`
+          : `<td style="${tdS}color:#8a7a63;">${level}</td>`;
+        return;
+      }
       if (ng_kinds[s] === 'set' || (row.panelId && !row.zone)) {
         const id = row.panelId || NG_PANEL_ROW_IDS[row.key];
         if (ng_kinds[s] !== 'set' || !id) {
@@ -10349,6 +10449,10 @@ function ngApplySetToMyStats(set, sign = 1) {
   const indep = (id, toLn, fromLn, pct) => setInputValue(document.getElementById(id), Math.round(fromLn(toLn(n(id)) + sign * toLn(pct)) * 1e6) / 1e6);
   indep('ng_indepAtkPct', ngIndepAtkLn, ngIndepAtkPct, parseFloat(vals.indepAtkPct) || 0);
   indep('ng_myIndepDefPct', ngIndepDefLn, ngIndepDefPct, parseFloat(vals.indepDefPct) || 0);
+  // 整套內功加進或減掉時，周天級數也跟著加減；只減其中幾顆算不出剩下的五行，要自己看一下級數
+  const levels = readNgZhoutianLevels('my');
+  const columnLevels = ngColumnZhoutianLevels(set);
+  writeNgZhoutianLevels('my', Object.fromEntries(NG_ZHOUTIAN_LEVEL_KEYS.map(key => [key, levels[key] + sign * columnLevels[key]])));
 
   calcNeigong();
 }
@@ -10495,7 +10599,8 @@ function readNgMySide(get = n) {
     bStyleResPct:get('ng_myStyleResPct'), traitDef:get('ng_myTraitDefPct')/100, skillRed:get('ng_myskillred'),
     bAllSkillRedPct:get('ng_myAllSkillRedPct'), bIndepDefLn:ngIndepDefLn(get('ng_myIndepDefPct')) };
   const myHp = get('ng_myhp');
-  return { myAtk, myDef, myHp };
+  const zhoutian = zhoutianBonusFromLevels(readNgZhoutianLevels('my', get));
+  return { myAtk: addNgZhoutianAttack(myAtk, zhoutian), myDef: addNgZhoutianDefense(myDef, zhoutian), myHp };
 }
 
 // 整套面板欄：面板本身不含戰鬥增益，讀的時候加上目前套在我方欄位上的增益（和基底一致）
@@ -10514,7 +10619,7 @@ function ngSetFieldMap(isPVP = document.getElementById('ng_mode')?.value === 'pv
 }
 function ngRenderRows() {
   if (!ng_active.some(set => ng_kinds[set] === 'set')) return NG_COLUMN_ROWS;
-  return [...NG_ATTR_ROWS.flatMap(row => [row, ...(NG_PANEL_EXTRA_ROWS[row.key] || [])]), ...NG_ZONE_ROWS];
+  return [...NG_ATTR_ROWS.flatMap(row => [row, ...(NG_PANEL_EXTRA_ROWS[row.key] || [])]), ...NG_ZONE_ROWS, ...NG_PANEL_ZHOUTIAN_ROWS];
 }
 function ngRefreshColumns() {
   persistNeigongUiState();
@@ -10539,12 +10644,15 @@ function ngLoadPanel(set) {
   const data = foldSetMultipliers(normalizeSetData(entry.data));
   ng_panels[set] = {};
   Object.entries(ngSetFieldMap()).forEach(([key, id]) => { ng_panels[set][id] = parseFloat(data[key]) || 0; });
+  NG_ZHOUTIAN_LEVEL_KEYS.forEach(key => { ng_panels[set][ngZhoutianInputId('my', key)] = data.zhoutian?.[key] || 0; });
   ng_names[set] = entry.name;
+  ngNoteMissingZhoutian([entry.name]);
   ngRefreshColumns();
 }
 function ngSavePanel(set) {
   const data = {};
   Object.entries(ngSetFieldMap()).forEach(([key, id]) => { data[key] = parseFloat(ng_panels[set]?.[id]) || 0; });
+  data.zhoutian = readNgZhoutianLevels('my', id => ng_panels[set]?.[id]);
   _dbPromptSave('set', normalizeSetData(data));
 }
 function ngPanelInput(set, id, value) {
@@ -10571,14 +10679,15 @@ function readNeigongPanel() {
   const getOut = (a, d) => isPVP ? calcPVPSideExpected(a, d).expected
     : calcPVEExpected({ ...a, bossOverPct:a.bossOverPct || 0, bDef:d.bDef, bBlock:d.bBlock,
       bCritRes:d.bCritRes, bQiShield:d.bQiShield, bElemRes:d.bElemRes, bBossRes:d.bBossRes, antiCrit:d.antiCrit||0 }).expected;
-  return { isPVP, myAtk, oppDef, oppAtk, myDef, myHp, getOut, cls: readNgCls() };
+  const oppZhoutian = zhoutianBonusFromLevels(readNgZhoutianLevels('e'));
+  return { isPVP, myAtk, oppDef: addNgZhoutianDefense(oppDef, oppZhoutian), oppAtk: addNgZhoutianAttack(oppAtk, oppZhoutian), myDef, myHp, getOut, cls: readNgCls() };
 }
 let ngBaseline = '';
 let ngOnlyDifferences = false;
 let ngLoadedPanel = null;
 
 function ngPanelSnapshot() {
-  return JSON.stringify([tabInputSnapshot('neigong'), combatBuffState.pages.neigong, PVP_CONST, PVE_CONST]);
+  return JSON.stringify([tabInputSnapshot('neigong'), PVP_CONST, PVE_CONST]);
 }
 
 function ngJump(id) {
@@ -10603,7 +10712,7 @@ function filterNgInputs(only) {
       visible = false;
       continue;
     }
-    const values = [...row.cells].slice(1).map(cell => cell.querySelector('input')?.valueAsNumber || 0);
+    const values = [...row.cells].slice(1).map(cell => parseFloat((cell.querySelector('input, select') || { value: cell.textContent }).value) || 0);
     row.hidden = only && !row.contains(document.activeElement) && values.every(v => v === values[0]);
     if (!row.hidden) visible = true;
   }
@@ -10613,7 +10722,7 @@ function filterNgInputs(only) {
 function ngComparisonSummary(columns, values, isPVP) {
   const loaded = ngLoadedPanel && ngLoadedPanel.snapshot === ngPanelSnapshot() ? ngLoadedPanel : null;
   const refs = columns.map((col,i) => ({ key:col.key || '', name:col.name, ...values[i] }));
-  if (loaded?.equipped) refs.push(loaded.equipped);
+  if (loaded?.equipped) refs.push(loaded.equipped());
   const ref = refs.find(c => c.key === ngBaseline) || refs[0];
   ngBaseline = ref.key;
   const signed = (label, value, unit='%', invert=false) => {
@@ -10647,6 +10756,7 @@ function calcNeigong() {
   refreshNeigongDerivedHints();
   const { isPVP, myAtk, oppDef, oppAtk, myDef, myHp, getOut, cls } = readNeigongPanel();
   syncNgModeUi(isPVP);
+  syncNgZhoutianUi(isPVP);
 
   const baseOut    = getOut(myAtk, oppDef);
   const baseOppOut = getOut(oppAtk, myDef);
@@ -10810,9 +10920,12 @@ function calcNeigong() {
     return { ...v, oppExpected, damageRatioPct: oppExpected > 0 ? (myExpected / oppExpected) * 100 : 0, enemyHits, myHits,
       hitGap: myHits - enemyHits, takenPct: base.opp.expected > 0 ? (oppExpected / base.opp.expected - 1) * 100 : 0 };
   });
-  fullNote.textContent = (isPVP
-    ? '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，依疊加內功的五行計入周天效果；整套面板欄直接用該欄的面板。每一欄都和對手做完整的雙向重算。'
-    : '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，依疊加內功的五行計入周天效果（PVE 不算流派克制、流派抵禦）；整套面板欄直接用該欄的面板。每一欄都對首領重算。')
+  const doubled = zhoutianLevelsText(readNgZhoutianLevels('my')) === '無' ? []
+    : ng_active.filter(set => ng_kinds[set] !== 'set' && zhoutianLevelsText(ngColumnZhoutianLevels(set)) !== '無');
+  fullNote.textContent = (doubled.length
+    ? `上方選的我方周天，會和 ${doubled.map(set => set.toUpperCase()).join('、')} 欄內功算出的周天相加；要比一整套內功，請帶入裸面板，或把我方周天改成 0。` : '') + (isPVP
+    ? '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，周天照「+ 內功」選的五行算，直接打的數字看不出五行，不算；整套面板欄直接用該欄的面板。每一欄都和對手做完整的雙向重算。'
+    : '基底是上方的面板屬性；內功/裝備欄是基底加上該欄的內功與裝備，周天照「+ 內功」選的五行算（PVE 不算流派克制、流派抵禦），直接打的數字看不出五行，不算；整套面板欄直接用該欄的面板。每一欄都對首領重算。')
     + (ng_active.some(set => ng_kinds[set] === 'set') && !isZeroCombatBuffDelta(combatBuffAppliedDeltas.neigong)
       ? '整套面板欄填的是不含戰鬥增益的面板，計算時加上上方勾的增益。' : '')
     + ngCoreOnNote(isPVP);
@@ -10876,27 +10989,36 @@ function calcNeigong() {
 }
 
 // 疊加清單裡內功的周天效果（和最佳化、模板比較相同）；直接打的數字看不出五行，不算
-function ngColumnZhoutianBonus(set) {
-  const counts = (ng_db_stacks[set] || [])
+function ngColumnZhoutianCounts(set) {
+  return (ng_db_stacks[set] || [])
     .filter(name => ngStackItemKind(name) === 'ng')
     .reduce((acc, name) => {
       const tags = templateNgTags(name);
       return tags ? templateCountsAdd(acc, tags, 1) : acc;
     }, { metal: 0, wood: 0, water: 0, fire: 0, earth: 0, wild: 0 });
-  return getNgZhoutianBonus(counts);
+}
+function ngColumnZhoutianBonus(set) {
+  return getNgZhoutianBonus(ngColumnZhoutianCounts(set));
+}
+function ngColumnZhoutianLevels(set) {
+  return getNgZhoutianCounts(ngColumnZhoutianCounts(set));
 }
 
-// 模板的面板不含周天、本頁沒有周天欄，帶入時併進各格，我方和對手同一套。PVE 的 stylePct 是首領克制，周天的流派克制、流派抵禦、防禦特性都不加
-function addZhoutianToPanel(panel, zhoutian, mode) {
-  const out = { ...panel, critRatePct: (panel.critRatePct || 0) + zhoutian.critRateAdd * 100, critDmg: panel.critDmg + zhoutian.critDmg,
-    traitAtkPct: (panel.traitAtkPct || 0) + zhoutian.traitAtk * 100 };
-  return mode === 'pve' ? out : { ...out, stylePct: (panel.stylePct || 0) + zhoutian.stylePct,
-    traitDefPct: (panel.traitDefPct || 0) + zhoutian.traitDef * 100, styleResPct: (panel.styleResPct || 0) + zhoutian.styleResPct };
+function combatBuffNames(toggles) {
+  return [toggles.buff && '「buff增益」', toggles.tongxin && '「同心一力增益」'].filter(Boolean).join('');
+}
+
+// 最佳化用模板勾的增益算，本頁用最上面勾的：兩邊不同時數字對不起來，說明要勾成什麼
+function ngBuffMismatchNote(buffs) {
+  const page = combatBuffState.pages.neigong;
+  if (!!page.buff === !!buffs.buff && !!page.tongxin === !!buffs.tongxin) return '';
+  const wanted = combatBuffNames(buffs);
+  return `最佳化是照模板頁的增益算的，本頁要自己勾：最上面${wanted ? `只勾${wanted}` : '的增益都不勾'}，數字才會和最佳化相同`;
 }
 
 // 把模板帶到本頁。裸面板是最佳化的基底，帶入後把推薦的組合放進一欄，看「計算結果」即可驗算；數值面板是身上穿戴都算進去的遊戲面板，
-// 另外加上身上內功的周天（裸面板不加：放進各欄的內功會自己算周天）。
-// 模板勾的藥與同心一力直接加進數值（PVP 敵我雙方，PVE 只加我方），本頁的增益改成不勾：本頁的增益在 PVE 也會加到首領欄，和模板的算法不同
+// 我方「周天」照身上的內功填（裸面板填 0：放進各欄的內功會自己算），對手照模板填的；數字本身不含周天，和模板相同，帶回模板或存成套裝都不會重複算。
+// 藥與同心一力不帶（使用者 2027-01-02 決定：面板數字不含增益，帶入後自己勾）；上方原本勾的照留，寫完數字再加上去
 function loadNeigongFromTemplate(modeArg, kindArg) {
   const [mode, kind] = modeArg ? [modeArg, kindArg || 'bare'] : (document.getElementById('ng_tpl_source')?.value || 'pvp:bare').split(':');
   const tpl = getTemplateState()[mode];
@@ -10905,30 +11027,16 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
     alert(`${label} 模板還沒設定好（${mode === 'pvp' ? '我方或敵方' : '我方'}數值面板是空的），請先到模板頁設定。`);
     return null;
   }
-  const myZhoutian = kind === 'bare' ? NG_ZHOUTIAN_NONE : computeTemplateStatus(mode, tpl).zhoutianBonus;
-  const panel = kind === 'bare' ? computeTemplateBare(mode, tpl).bare : addZhoutianToPanel(templateBeforeCoreEffects(tpl), myZhoutian, mode);
-  const buffPage = combatBuffState.pages.neigong;
-  const turnedOff = !!(buffPage && (buffPage.buff || buffPage.tongxin));
-  if (turnedOff) {
-    buffPage.buff = false;
-    buffPage.tongxin = false;
-    saveCombatBuffState();
-    refreshCombatBuffFields('neigong');
-    syncCombatBuffInputs();
-  }
-  const buff = getCombatBuffDeltaForToggles(tpl.buffs);
-  const buffKeys = getCombatBuffFieldMap('neigong');
-  const write = (map, values, withBuff) => Object.entries(map).forEach(([key, id]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const add = withBuff && buffKeys[id] ? (buff[buffKeys[id]] || 0) : 0;
-    const total = (parseFloat(values[key]) || 0) + add;
-    setInputValue(el, Number((key === 'crit' ? critWithJiChuan(total, values.jiChuan) : total).toFixed(6)));
+  const panel = kind === 'bare' ? computeTemplateBare(mode, tpl).bare : templateBeforeCoreEffects(tpl);
+  suspendCombatBuffFields('neigong');
+  const write = (map, values) => Object.entries(map).forEach(([key, id]) => {
+    const value = parseFloat(values[key]) || 0;
+    setInputValue(document.getElementById(id), Number((key === 'crit' ? critWithJiChuan(value, values.jiChuan) : value).toFixed(6)));
   });
   const zero = ids => ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = 0; });
   if (mode === 'pvp') {
-    write(DB_SET_FULL_ID_MAPS.ng_my, foldSetMultipliers(panel), true);
-    write(DB_SET_FULL_ID_MAPS.ng_opp, foldSetMultipliers(addZhoutianToPanel(tpl.enemy, templateEnemyZhoutianBonus(tpl), mode)), true);
+    write(DB_SET_FULL_ID_MAPS.ng_my, foldSetMultipliers(panel));
+    write(DB_SET_FULL_ID_MAPS.ng_opp, foldSetMultipliers(tpl.enemy));
     zero(['ng_bossover', 'ng_ebossover', 'ng_mybossres', 'ng_bbossres']);
   } else {
     // PVE 模板的「首領克制」存在套裝的 styleOver（和 PVE 頁載入套裝相同）
@@ -10937,10 +11045,12 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
       breakShield: 'ng_breakshield', elemAtk: 'ng_elementatk', elemBonus: 'ng_elemBonus', breachBonus: 'ng_breachBonus', styleOver: 'ng_bossover',
       ignoreElem: 'ng_ignoreelem', breakDef: 'ng_breakdef', techOver: 'ng_techover', stylePct: 'ng_bossOverPct', allSkillPct: 'ng_allSkillPct',
       lei: 'ng_indepAtkPct',
-    }, foldSetMultipliers(panel), true);
-    write({ bDef: 'ng_bdef', bBlock: 'ng_bblock', bCritRes: 'ng_bcritres', bQiShield: 'ng_bqishield', bElemRes: 'ng_belemres', bBossRes: 'ng_bbossres' }, tpl.enemy, false);
+    }, foldSetMultipliers(panel));
+    write({ bDef: 'ng_bdef', bBlock: 'ng_bblock', bCritRes: 'ng_bcritres', bQiShield: 'ng_bqishield', bElemRes: 'ng_belemres', bBossRes: 'ng_bbossres' }, tpl.enemy);
     zero(['ng_styleover', 'ng_estyleover', 'ng_mystyleres', 'ng_bstyleres', 'ng_banticrit', 'ng_myAllSkillRedPct', 'ng_eAllSkillPct', 'ng_bAllSkillRedPct', 'ng_eIndepAtkPct']);
   }
+  writeNgZhoutianLevels('my', kind === 'bare' ? null : computeTemplateStatus(mode, tpl).zhoutian);
+  writeNgZhoutianLevels('e', mode === 'pvp' ? tpl.enemyZhoutian : null);
   // 模板沒有防守的獨立乘區；進攻的獨立乘區是模板乘區1、乘區2 相乘（上面已寫入）
   zero(['ng_myIndepDefPct']);
   document.getElementById('ng_mode').value = mode;
@@ -10951,24 +11061,26 @@ function loadNeigongFromTemplate(modeArg, kindArg) {
   enforceNgCls();
   const current = buildTemplateCompareContext(mode);
   const preview = !templateCanRank(current);
-  const before = current.before;
-  const equipped = !preview && kind === 'bare' ? {
-    key:'equipped', name:'模板目前穿戴', myExpected:before.myExpected ?? before.expected,
-    myHits:before.myHits, enemyHits:before.myExpected > 0 ? n('ng_bhp') / before.myExpected : 0
+  // 「模板目前穿戴」要和本頁同一組增益才能比，勾選變了跟著重算；模板之後再改不影響這次帶入的
+  const worn = JSON.parse(JSON.stringify(tpl));
+  const equipped = !preview && kind === 'bare' ? () => {
+    const before = evaluateTemplatePanel(mode, { ...worn, buffs: combatBuffState.pages.neigong }, current.panel, current.counts, current.adjust);
+    return { key:'equipped', name:'模板目前穿戴', myExpected:before.myExpected ?? before.expected,
+      myHits:before.myHits, enemyHits:before.myExpected > 0 ? n('ng_bhp') / before.myExpected : 0 };
   } : null;
   ngLoadedPanel = { snapshot:ngPanelSnapshot(), label:`模板${kind === 'bare' ? '裸面板' : '數值面板'}${preview?' · 資料待查，僅供預覽':''}`, equipped };
   ngBaseline = equipped ? 'equipped' : '';
-  calcNeigong();
+  refreshCombatBuffFields('neigong');
   const notes = [`已帶入 ${label} 模板的${kind === 'bare' ? '裸面板' : '數值面板'}與${mode === 'pvp' ? '敵方' : '首領'}，職業標籤也改成模板的`];
-  if (kind !== 'bare') {
-    const parts = getNgZhoutianBonusParts(myZhoutian, mode);
-    if (parts.length) notes.push(`模板身上內功的周天（${parts.join('、')}）已加進我方，不要再用模板頁的「從內功/裝備比較的我方帶入」帶回模板，也不要存成套裝給模板用，否則周天會算兩次`);
+  const enemyText = mode === 'pvp' ? `，對手照模板填的（${zhoutianLevelsText(tpl.enemyZhoutian)}）` : '';
+  if (kind === 'bare') notes.push(`裸面板的我方周天是 0，放進各欄的內功會自己算${enemyText}`);
+  else {
+    notes.push(`我方周天照模板身上的內功填（${zhoutianLevelsText(readNgZhoutianLevels('my'))}）${enemyText}`);
     const readable = tpl.ng.filter(name => templateNgTags(name)).length;
-    if (readable < 6) notes.push(`模板身上的內功只有 ${readable}／6 顆讀得到五行，我方周天可能少算，請到模板頁補齊再帶一次`);
+    if (readable < 6) notes.push(`模板身上的內功只有 ${readable}／6 顆讀得到五行，我方周天可能少算，請到模板頁補齊再帶一次，或直接改級數`);
   }
-  if (mode === 'pvp' && getNgZhoutianBonusParts(templateEnemyZhoutianBonus(tpl), 'pvp').length) notes.push('模板填的對手周天已加進對手的會心率、會心傷害、攻擊特性、流派克制 (小數)、防禦特性、流派抵禦 (小數)，不要再用模板頁的「從內功/裝備比較的對手帶入」帶回模板，否則周天會算兩次');
-  if (tpl.buffs.buff || tpl.buffs.tongxin) notes.push(`模板勾的藥、同心一力已直接加進數值${mode === 'pve' ? '（只加我方）' : ''}`);
-  if (turnedOff || tpl.buffs.buff || tpl.buffs.tongxin) notes.push('本頁的增益勾選改成不勾，不要再勾，否則會重複加');
+  const ticked = combatBuffNames(combatBuffState.pages.neigong);
+  notes.push(ticked ? `數字不含藥與同心一力，最上面目前勾著${ticked}，計算時會加上` : '數字不含藥與同心一力，要算就到最上面勾「buff增益」「同心一力增益」');
   const multipliers = [panel, mode === 'pvp' ? tpl.enemy : null].some(p => p && (p.lei || p.xinsui));
   if (multipliers) notes.push('模板的乘區1、乘區2 已相乘放進獨立乘區 (小數)');
   const noteEl = document.getElementById('ng_tpl_note');
@@ -11524,7 +11636,7 @@ const TEMPLATE_MODE_LABELS = { pvp: 'PVP', pve: 'PVE' };
 const TEMPLATE_CLS_KEYS = ['shenxiang', 'longyin', 'suimeng', 'xuanji', 'jiuling', 'xuehe', 'chaoguang'];
 const TEMPLATE_CLS_LABELS = { shenxiang: '神相', longyin: '龍吟', suimeng: '碎夢', xuanji: '玄機', jiuling: '九靈', xuehe: '血河', chaoguang: '潮光' };
 // 對手周天：對手的內功看不到，由使用者在 PVP 模板直接填各五行的周天級數（水沒有效果不列），單格 0～3、合計最多 7（2026-12-04 使用者決定）
-const TEMPLATE_ENEMY_ZHOUTIAN_KEYS = ['metal', 'wood', 'fire', 'earth'];
+const TEMPLATE_ENEMY_ZHOUTIAN_KEYS = NG_ZHOUTIAN_LEVEL_KEYS;
 const TEMPLATE_BOSS_KEYS = ['bDef', 'bBlock', 'bCritRes', 'bQiShield', 'bElemRes', 'bBossRes'];
 const TEMPLATE_BOSS_LABELS = { bDef: '防禦力', bBlock: '格檔', bCritRes: '會心抗性', bQiShield: '氣盾', bElemRes: '元素抗性', bBossRes: '首領抵禦' };
 const TEMPLATE_BOSS_BUTTON_ORDER = [5, 6, 0, 4, 1, 2, 3];
@@ -11563,6 +11675,8 @@ function templateNames(list) {
 function templateSetPanel(data) {
   const panel = normalizeSetData(data);
   DB_SET_KEYS.forEach(key => { panel[key] = templateNumber(panel[key]); });
+  // 模板的周天不放在面板：我方照身上的內功算，對手存在 enemyZhoutian
+  delete panel.zhoutian;
   return panel;
 }
 
@@ -11621,12 +11735,7 @@ function normalizeTemplateEnemyZhoutian(raw) {
 
 // 效果數值和我方一樣取「周天效果微調」
 function templateEnemyZhoutianBonus(tpl) {
-  const bonus = { ...NG_ZHOUTIAN_NONE };
-  TEMPLATE_ENEMY_ZHOUTIAN_KEYS.forEach(key => {
-    const tier = ngZhoutianEffects[key][(tpl.enemyZhoutian?.[key] || 0) - 1] || {};
-    Object.entries(tier).forEach(([field, value]) => { bonus[field] += value; });
-  });
-  return bonus;
+  return zhoutianBonusFromLevels(tpl.enemyZhoutian);
 }
 
 function normalizeTemplateState(data) {
@@ -12048,32 +12157,41 @@ function loadTemplatePanelFromDB(mode, side, selId) {
   const tpl = getTemplateState()[mode];
   if (templatePanelHasValues(tpl[side]) && !confirm(`用套裝「${name}」覆蓋目前的${side === 'self' ? '我方' : '敵方'}數值面板？`)) return;
   tpl[side] = templateSetPanel(entry.data);
+  // 舊套裝沒記周天，模板填的對手周天照留
+  if (side === 'enemy' && entry.data.zhoutian) tpl.enemyZhoutian = normalizeTemplateEnemyZhoutian(entry.data.zhoutian);
   saveTemplates();
   renderTemplatePage();
 }
 
 // 我方與 PVP 敵方的數值面板可以存成套裝，在其他頁載入；PVE 敵方是首領，不存成套裝
 function saveTemplatePanelToDB(mode, side) {
-  _dbPromptSave('set', templateSetPanel(getTemplateState()[mode][side]));
+  const tpl = getTemplateState()[mode];
+  const zhoutian = side === 'self' ? computeTemplateStatus(mode, tpl).zhoutian : tpl.enemyZhoutian;
+  _dbPromptSave('set', normalizeSetData({ ...templateSetPanel(tpl[side]), zhoutian }));
 }
 
 // 內功/裝備比較頁勾選增益時，增益已經加進欄位；模板的數值面板不含增益，帶入時要扣掉
-function readNeigongPanelWithoutBuff(side) {
-  const map = DB_SET_FULL_ID_MAPS[side === 'self' ? 'ng_my' : 'ng_opp'];
+// 我方照模板的模式讀：PVE 模板的流派克制兩格存的是首領克制
+function readNeigongPanelWithoutBuff(mode, side) {
+  return templateSetPanel(readNgFieldsWithoutBuff(side === 'self' ? ngSetFieldMap(mode === 'pvp') : DB_SET_FULL_ID_MAPS.ng_opp));
+}
+
+function readNgFieldsWithoutBuff(map) {
   const values = _dbReadDOM(map);
   const delta = combatBuffAppliedDeltas.neigong || zeroCombatBuffDelta();
   const buffMap = getCombatBuffFieldMap('neigong');
   Object.entries(map).forEach(([key, id]) => {
-    const deltaKey = buffMap[id];
-    if (deltaKey) values[key] -= delta[deltaKey] || 0;
+    const amount = delta[buffMap[id]] || 0;
+    if (amount) values[key] = Number((values[key] - amount).toFixed(6));
   });
-  return templateSetPanel(values);
+  return values;
 }
 
 function loadTemplatePanelFromNeigong(mode, side) {
   const tpl = getTemplateState()[mode];
   if (templatePanelHasValues(tpl[side]) && !confirm(`用內功/裝備比較頁的${side === 'self' ? '我方' : '對手'}覆蓋目前的${side === 'self' ? '我方' : '敵方'}數值面板？`)) return;
-  tpl[side] = readNeigongPanelWithoutBuff(side);
+  tpl[side] = readNeigongPanelWithoutBuff(mode, side);
+  if (side === 'enemy') tpl.enemyZhoutian = readNgZhoutianLevels('e');
   if (side === 'self') {
     const flags = getOptimizeClassFlags();
     tpl.cls = TEMPLATE_CLS_KEYS.filter(key => flags[key]).slice(0, 2);
